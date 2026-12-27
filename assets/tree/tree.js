@@ -377,8 +377,8 @@ function createTree({ still = false, night = false } = {}) {
   const back = new THREE.DirectionalLight('#ffd9a0', 0.9); back.position.set(-4, 3.5, -5); scene.add(back);
   const T = build(small ? 0.92 : 1.15); scene.add(T.root);
 
-  const SECONDS = 6.2;
-  let mode = '', g = 0, e = 0, t = 0, last = 0, raf = 0, seen = true, whole = null, turn = 0, spin = 0, slow = 0, dark = night, frames = 0;
+  const SECONDS = 6.2, GLIDE = 0.8;
+  let mode = '', g = 0, e = 0, t = 0, last = 0, raf = 0, seen = true, whole = null, turn = 0, spin = 0, slow = 0, dark = night, frames = 0, glide = 1, t0 = 0;
   const p = new V3(), up = new V3(0, 1, 0), api = { canvas, onframe: null };
   const anchor = Object.fromEntries(Object.entries(T.tree.ends).map(([k, n]) => [k, n.p.clone()]));
   anchor.trunk = new V3(0, 0.62, 0.2); anchor.roots = new V3(0, -0.5, R0); anchor.young.set(-1.45, 2.12, 0.5); anchor.gap.set(-0.78, 3.12, 0.55); anchor.dayage.set(0.5, 3.5, 0.55); anchor.theistic.set(1.5, 2.55, 0.5);
@@ -391,28 +391,29 @@ function createTree({ still = false, night = false } = {}) {
     if (mode === 'play') {
       const land = asp > 0.9, full = land ? fit(4.9, 8.2) : fit(4.9, 7.6), k = still ? 1 : ease(clamp((g - 0.1) / 0.86)), d = mix(Math.min(full * 0.5, 6.2), full, k), y = mix(0.3, land ? 1.92 : 1.0, k);
       cam.position.set(0, y + mix(1.9, 1.15, k) * d * 0.16, d); cam.lookAt(0, y, 0);
-    } else { const d = fit(4.75, 6.35), y = 1.14; cam.position.set(0, y + d * 0.1, d); cam.lookAt(0, y, 0); }
+    } else { const d = fit(4.75, 6.35), y = 1.14; cam.position.set(0, y + d * mix(0.184, 0.1, smooth(glide)), d); cam.lookAt(0, y, 0); }     // glide: from the loading screen's height of eye to Home's
   }
   function fit() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); camera(); }
   function pose() {
     U.uG.value = g; U.uT.value = t; U.uWind.value = still ? 0 : smooth(g / 0.8);
-    const k = smooth(g / 0.85);
-    R.toneMappingExposure = mix(0.62, dark ? 0.86 : 1.06, k); sun.intensity = mix(1.5, dark ? 2.2 : 3.1, k); scene.environmentIntensity = mix(0.45, dark ? 0.5 : 0.82, k);
+    // the same light from the first shoot to the picture on Home
+    R.toneMappingExposure = dark ? 0.86 : 1.06; sun.intensity = dark ? 2.2 : 3.1; scene.environmentIntensity = dark ? 0.5 : 0.82;
     // the seedling rides the growing tip, then gives way to real leaves
     const gt = g - 0.012; let i = 1; while (i < T.line.length - 1 && T.line[i].b < gt) i++;
     const a = T.line[i - 1], b = T.line[i], q = clamp((gt - a.b) / Math.max(1e-4, b.b - a.b)); T.first.position.copy(a.p).lerp(b.p, q);
     const s = smooth((g - 0.085) / 0.09) * (1 - smooth((g - 0.3) / 0.14)); T.first.visible = s > 0.01; T.first.scale.setScalar(s * 1.05); T.first.rotation.y = g * 3;
     const air = still ? 0 : smooth((g - 1.05) / 0.2);
     T.fall.forEach((f) => { const u = (t * f.sp + f.ph) % 1; f.m.visible = air > 0 && u < 0.9; if (!f.m.visible) return; const y = mix(2.9 - (f.ph * 3 % 1) * 0.8, 0.02, u / 0.9); f.m.position.set(f.x + Math.sin(u * 14 + f.ph * 9) * 0.22 + u * 0.3, y, f.z + Math.cos(u * 11) * 0.12); f.m.rotation.set(1.2 + Math.sin(u * 17) * 0.9, u * 9, Math.cos(u * 13) * 0.8); f.m.scale.setScalar(air * smooth(u / 0.06) * (1 - smooth((u - 0.8) / 0.1))); });
-    T.root.rotation.y = mode === 'play' ? (still ? 0 : -1.15 * (1 - ease(g / 1.05))) : turn + (still ? 0 : Math.sin(t * 0.22) * 0.07);
+    T.root.rotation.y = mode === 'play' ? (still ? 0 : -1.15 * (1 - ease(g / 1.05))) : turn + (still ? 0 : Math.sin((t - t0) * 0.22) * 0.07);
   }
   function draw() { pose(); if (mode === 'play') camera(); R.render(scene, cam); if (api.onframe) api.onframe(); if (g >= END && whole) { const f = whole; whole = null; f(); } }
   function tick(ms) {
     raf = requestAnimationFrame(tick);
-    const dt = (ms - last) / 1000; if (mode === 'rest' && dt < 0.03 && !spin) return;             // at rest, 30 pictures a second are plenty
+    const dt = (ms - last) / 1000; if (mode === 'rest' && dt < 0.03 && !spin && glide === 1) return;             // at rest, 30 pictures a second are plenty
     last = ms; const s = Math.min(dt, 0.05); t += s; e += Math.min(dt, 0.3);                  // growth keeps to the clock, even on a slow device
     if (mode === 'play') { const u = clamp(e / SECONDS); g = Math.max(g, END * mix(u, smooth(u), 0.45)); }
     if (mode === 'rest' && !spin) turn *= Math.pow(0.35, s);                                       // drifts back to face front
+    if (glide < 1) { glide = Math.min(1, glide + s / GLIDE); camera(); }
     // a slow device gets a lighter picture before it gets a stuttering one
     if (++frames > 8) { slow = mix(slow, dt, 0.12); if (slow > 0.04 && ratio > 1 && mode === 'play') { ratio = Math.max(1, ratio - 0.5); R.setPixelRatio(ratio); fit(); slow = 0; frames = 0; } }
     if (mode === 'rest') { R.shadowMap.autoUpdate = false; if (frames % 3 === 0) R.shadowMap.needsUpdate = true; }
@@ -426,7 +427,7 @@ function createTree({ still = false, night = false } = {}) {
   const io = new IntersectionObserver((en) => { seen = en[en.length - 1].isIntersecting; run(); }); io.observe(canvas);
   return Object.assign(api, {
     play(el, onWhole) { put(el, 'play'); e = 0; g = still ? END : 0; whole = onWhole || null; draw(); run(); },
-    rest(el) { g = END; whole = null; put(el, 'rest'); draw(); run(); },
+    rest(el, from) { g = END; whole = null; glide = from && !still ? 0 : 1; t0 = t; put(el, 'rest'); draw(); run(); },
     finish() { g = END; e = SECONDS; draw(); },
     at(v) { mode = mode || 'play'; g = v; t = 3; cancelAnimationFrame(raf); draw(); },                                          // for looking at one moment of the growth
     turnBy(x) { spin = 1; turn = clamp(turn + x, -1.2, 1.2); if (still) { draw(); spin = 0; } }, letGo() { spin = 0; },
