@@ -381,7 +381,7 @@ function createTree({ still = false, night = false } = {}) {
   let mode = '', g = 0, e = 0, t = 0, last = 0, raf = 0, seen = true, whole = null, turn = 0, spin = 0, slow = 0, dark = night, frames = 0, glide = 1, t0 = 0;
   const p = new V3(), up = new V3(0, 1, 0), api = { canvas, onframe: null };
   const anchor = Object.fromEntries(Object.entries(T.tree.ends).map(([k, n]) => [k, n.p.clone()]));
-  anchor.trunk = new V3(0, 0.62, 0.2); anchor.roots = new V3(0, -0.5, R0); anchor.young.set(-1.45, 2.12, 0.5); anchor.gap.set(-0.78, 3.12, 0.55); anchor.dayage.set(0.5, 3.5, 0.55); anchor.theistic.set(1.5, 2.55, 0.5);
+  anchor.trunk = new V3(0, 0.62, 0.2); anchor.roots = new V3(0, -0.5, R0); anchor.old.set(0.1, 1.4, 0.1); anchor.young.set(-1.45, 2.12, 0.5); anchor.gap.set(-0.78, 3.12, 0.55); anchor.dayage.set(0.5, 3.5, 0.55); anchor.theistic.set(1.5, 2.55, 0.5);
 
   function camera() {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;

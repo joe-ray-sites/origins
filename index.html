@@ -20,7 +20,7 @@
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/vollkorn.woff2?v=9378262a" as="font" type="font/woff2" crossorigin>
-<link rel="modulepreload" href="assets/tree/tree.js?v=0f8d8d35">
+<link rel="modulepreload" href="assets/tree/tree.js?v=d628ea0b">
 <link rel="modulepreload" href="assets/tree/three.module.min.js">
 <script>
 (function (r) {
@@ -43,7 +43,7 @@
    of the tree for the four views. */
 :root {
   --page: #E3D9C9; --sky: #EAE2D3; --card: #F1EADD; --paper: #F6F1E7; --ink: #33241A; --soft: #5F4D3E; --line: #C6B79F; --field: #8C7963;
-  --accent: #7E3F24; --pen: #2C4F63; --deep: #2F3F33; --on: #F3EADB; --tint: #D8CBB4; --glow: #F2D9A0;
+  --accent: #7E3F24; --pen: #2C4F63; --deep: #2F3F33; --on: #F3EADB; --tint: #D8CBB4; --glow: #F2D9A0; --said: #1F140C; --unsaid: #6B5949;
   --open: #3A291D; --science: #6E3B24; --bible: #75561D; --branches: #4B5638; --hold: #34434A;
   --young: #3F5C35; --gap: #5C6230; --dayage: #7D5C14; --theistic: #8A4526;
   --read: Vollkorn, Georgia, serif; --ui: 'Alegreya Sans', 'Gill Sans', sans-serif; --hand: Kalam, 'Bradley Hand', cursive;
@@ -55,7 +55,7 @@
 :root.night {
   --chrome: #18221B; --chrome-pill: #344333; --metal: #C2A76C; --metal-on: #18221B;
   --page: #211A14; --sky: #2A2119; --card: #30261D; --paper: #362B21; --ink: #EDE3D2; --soft: #BBAA94; --line: #4C3E31; --field: #8F7D68;
-  --accent: #E0A472; --pen: #A9CBD8; --deep: #C9D3B4; --on: #F3EADB; --tint: #3D3126; --glow: #5B4622;
+  --accent: #E0A472; --pen: #A9CBD8; --deep: #C9D3B4; --on: #F3EADB; --tint: #3D3126; --glow: #5B4622; --said: #FFFAF0; --unsaid: #978976;
   --open: #2C1F16; --science: #532B1A; --bible: #594115; --branches: #39422A; --hold: #28343A; color-scheme: dark;
 }
 * { box-sizing: border-box; font-variant-numeric: lining-nums !important; } .times *, .speed *, .mini small, .tl small { font-variant-numeric: lining-nums tabular-nums !important; }
@@ -104,8 +104,8 @@ svg.i { width: 1.35em; height: 1.35em; fill: none; stroke: currentColor; stroke-
 .hero-text p { font: 400 1.12rem/1.4 var(--read); max-width: 24em; margin: .5em 0 0; color: var(--soft); }
 .tree { position: relative; width: 100cqw; margin-inline: calc(50% - 50cqw); height: clamp(330px, min(122cqw, 100dvh - var(--top) - var(--nav) - 268px), 560px); touch-action: pan-y; cursor: grab; }
 .tree canvas, .tree > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .tree > img { object-fit: contain; padding: 4% 6%; }
-.tag { position: absolute; z-index: 2; left: 0; top: 0; min-height: 44px; display: flex; align-items: center; text-decoration: none; color: var(--ink); font-size: .84rem; line-height: 1.1; will-change: transform; white-space: nowrap; }
-.tag span { background: var(--paper); padding: .32em .6em .28em; border-radius: 3px 9px 9px 9px; border-bottom: 3px solid var(--c, var(--open)); box-shadow: 0 2px 5px rgb(40 26 14 / .28); }
+button.tag { font-family: inherit; } .tag { position: absolute; z-index: 2; left: 0; top: 0; min-height: 44px; display: flex; align-items: center; text-decoration: none; color: var(--ink); font-size: .84rem; line-height: 1.1; will-change: transform; white-space: nowrap; }
+.tag .i { width: .72em; height: .72em; margin-right: .34em; vertical-align: -.04em; } .tag span { background: var(--paper); padding: .32em .6em .28em; border-radius: 3px 9px 9px 9px; border-bottom: 3px solid var(--c, var(--open)); box-shadow: 0 2px 5px rgb(40 26 14 / .28); }
 .tree-off .tag { will-change: auto; }
 .whole { display: flex; align-items: center; gap: 16px; padding-bottom: 34px; } .whole > div { min-width: 0; } .whole strong { font: 600 1.2rem/1.2 var(--read); display: block; } .whole small { font-size: .95rem; color: var(--soft); }
 .big { width: 66px; height: 66px; border-radius: 50%; background: var(--deep); color: var(--page); display: grid; place-items: center; flex: none; } .big svg { width: 30px; height: 30px; }
@@ -169,10 +169,10 @@ svg.i { width: 1.35em; height: 1.35em; fill: none; stroke: currentColor; stroke-
 .mini { position: fixed; z-index: 29; left: 8px; right: 8px; bottom: calc(var(--nav) + 40px); height: 62px; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 28px -10px rgb(0 0 0 / .6); display: flex; align-items: center; background: var(--open); color: var(--on); padding: 0 6px; } .mini[hidden] { display: none; } .mini button { min-width: 48px; height: 48px; display: grid; place-items: center; } .mini .mo { flex: 1; min-width: 0; grid-template-columns: minmax(0, 1fr); place-items: normal; align-content: center; text-align: left; height: 100%; } .mini strong { display: block; font: 600 1rem/1.25 var(--read); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mini small { font-size: .86rem; } .mini i { position: absolute; left: 0; top: 0; height: 3px; background: #E3C27A; }
 html.has-mini { --mini: 78px; }
 .player { position: fixed; z-index: 50; inset: 0; display: flex; flex-direction: column; background: var(--page); transform: translateY(100%); visibility: hidden; transition: transform .34s cubic-bezier(.2, .8, .3, 1), visibility 0s .34s; } .player.open { transform: none; visibility: visible; transition: transform .34s cubic-bezier(.2, .8, .3, 1); } html.playing-open { overflow: hidden; }
-.pl-head { display: flex; align-items: center; gap: 4px; padding: calc(6px + var(--sat)) 8px 6px; } .pl-head > button { width: 48px; height: 48px; display: grid; place-items: center; flex: none; } .pl-head > span { width: 48px; } .pl-head > div { flex: 1; min-width: 0; text-align: center; } .pl-head h2 { font-size: 1.16rem; } .pl-head small { color: var(--soft); font-size: .92rem; }
+.pl-head { display: flex; align-items: center; gap: 4px; padding: calc(16px + var(--sat)) 8px 6px; } .pl-head > button { width: 48px; height: 48px; display: grid; place-items: center; flex: none; } .pl-head > span { width: 48px; } .pl-head > div { flex: 1; min-width: 0; text-align: center; } .pl-head h2 { font-size: 1.16rem; } .pl-head small { color: var(--soft); font-size: .92rem; }
 .seg { display: grid; grid-template-columns: 1fr 1fr; width: min(100% - 40px, 420px); margin: 2px auto 8px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--field); } .seg button { min-height: 44px; border-radius: 10px; } .seg [aria-selected=true] { background: var(--deep); color: var(--page); font-weight: 700; }
 .stage { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; position: relative; border-top: 1px solid var(--line); } .stage:focus-visible { outline-offset: -3px; } .stage-in { width: min(100% - 40px, 660px); margin: 0 auto; padding: 24px 0 90px; position: relative; } .stage .sheet .sec { scroll-margin-top: 20px; }
-.tx h3 { font-size: 1.32rem; margin: 1.6em 0 .6em; } .tx h3:first-child { margin-top: 0; } .tx p { font: 400 1.16rem/1.68 var(--read); color: var(--soft); margin: 0 0 1em; cursor: pointer; } .tx p.past, .tx .on { color: var(--ink); } .tx .w { transition: color .2s; border-radius: 3px; } .tx .w.at { background: var(--glow); box-shadow: 0 0 0 2px var(--glow); color: var(--ink); }
+.tx h3 { font-size: 1.32rem; margin: 1.6em 0 .6em; } .tx h3:first-child { margin-top: 0; } .tx p { font: 400 1.16rem/1.68 var(--read); color: var(--unsaid); margin: 0 0 1em; cursor: pointer; } .tx .w { transition: color .2s ease, text-shadow .2s ease; } .tx .on { color: var(--said); } :root.night .tx .on { text-shadow: 0 0 14px rgb(255 255 255 / .14); }
 .follow { position: absolute; left: 50%; top: -58px; transform: translateX(-50%); z-index: 2; min-height: 44px; padding: 0 18px; border-radius: 22px; background: var(--accent); color: var(--page); font-weight: 700; white-space: nowrap; box-shadow: 0 4px 14px rgb(30 18 8 / .3); } .follow[hidden] { display: none; }
 .bar { position: relative; background: var(--open); color: var(--on); padding: 6px 0 calc(10px + env(safe-area-inset-bottom)); } .bar-in { width: min(100% - 36px, 660px); margin: 0 auto; } .ctl { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 2px; } .ctl > :last-child { justify-self: end; } .mid { display: flex; align-items: center; gap: 12px; } .mid button { width: 54px; height: 54px; display: grid; place-items: center; } .mid button svg { width: 34px; height: 34px; } .mid .pp { width: 66px; height: 66px; border-radius: 50%; background: var(--on); color: #3A291D; } .mid .pp svg { width: 30px; height: 30px; } .ctl .tp { min-height: 44px; padding: 0 10px; display: inline-flex; align-items: center; gap: 5px; } .say { min-height: 1.3em; margin: 2px 0 0; font-size: .92rem; text-align: center; } .say:empty { display: none; } .say button { text-decoration: underline; min-height: 44px; padding: 0 8px; font-weight: 700; }
 dialog { border: 0; padding: 0; color: var(--ink); background: var(--page); width: min(100vw, 620px); max-width: 100vw; max-height: calc(100dvh - 2 * var(--sat)); border-radius: 14px; } dialog::backdrop { background: rgb(28 18 10 / .66); } .dl-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 18px; background: var(--page); border-bottom: 1px solid var(--line); } .dl-head h2 { font-size: 1.24rem; } .dl-head button { width: 48px; height: 48px; display: grid; place-items: center; } .dl-in { padding: 14px 18px 24px; }
@@ -215,6 +215,7 @@ html.arriving { background: linear-gradient(var(--sky), var(--page)) fixed; } ht
 }
 @media (max-height: 760px) { .side { position: static; } }
 @container page (max-width: 859.98px) { .side { display: contents; } .side .listen { order: -1; } .side > section { order: 3; } }
+@media (max-height: 430px) { .tag { font-size: .7rem; } }
 @media (max-width: 360px) { .mid { gap: 2px; } .tag { font-size: .76rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; } }
 @media print { .top, .menu, .nav, .mini, .player, .tools, .hear, .sec-top { display: none !important; } }
@@ -336,7 +337,7 @@ html.arriving { background: linear-gradient(var(--sky), var(--page)) fixed; } ht
 <noscript><p style="padding:24px">Origins needs JavaScript to play the talk and open the worksheet.</p></noscript>
 <script>
 const TIMINGS = {"d":6900.03,"chapters":[{"title":"Welcome and prayer","t":0.0,"p":0},{"title":"Who is speaking, and why","t":62.91,"p":4},{"title":"How the evening works","t":281.675,"p":14},{"title":"Creation points to God","t":421.56,"p":21},{"title":"A faith that stands up to questions","t":594.515,"p":29},{"title":"Scientists who believed","t":861.665,"p":41},{"title":"Three who did not","t":1216.655,"p":58},{"title":"Books worth reading","t":1381.48,"p":65},{"title":"Two kinds of evolution","t":1490.62,"p":71},{"title":"The universe had a beginning","t":1618.235,"p":77},{"title":"The Big Bang and the age of the earth","t":1924.325,"p":92},{"title":"Darwin and The Origin of Species","t":2248.12,"p":107},{"title":"When a theory becomes a worldview","t":2500.72,"p":119},{"title":"The timeline science gives","t":2618.73,"p":125},{"title":"Lucy","t":2771.865,"p":133},{"title":"Questions science can’t answer","t":3049.0,"p":144},{"title":"Reading Genesis 1","t":3328.916,"p":159},{"title":"In the beginning","t":3663.516,"p":175},{"title":"The six days","t":3877.236,"p":183},{"title":"A familiar order","t":4256.891,"p":198},{"title":"What the word create tells us","t":4391.861,"p":202},{"title":"Let the land produce","t":4718.196,"p":214},{"title":"Equally true, not equally clear","t":4846.891,"p":218},{"title":"Young Earth creationism","t":4919.616,"p":221},{"title":"Gap theory","t":5416.116,"p":241},{"title":"Day-age theory","t":5609.976,"p":250},{"title":"Theistic evolution","t":5912.496,"p":261},{"title":"The tree","t":6200.856,"p":274},{"title":"Which one is right?","t":6340.836,"p":281},{"title":"By faith we understand","t":6497.436,"p":288},{"title":"What should a Christian do?","t":6624.756,"p":294},{"title":"What should a scientist do?","t":6762.216,"p":300},{"title":"In the beginning, God","t":6865.786,"p":306}],"topics":[{"id":"welcome","part":"open","title":"Welcome","t0":0.0,"t1":421.56,"p0":0,"p1":21},{"id":"signpost","part":"science","title":"Creation points to God","t0":421.56,"t1":861.665,"p0":21,"p1":41},{"id":"scientists","part":"science","title":"Scientists and faith","t0":861.665,"t1":1490.62,"p0":41,"p1":71},{"id":"evolution","part":"science","title":"Two kinds of evolution","t0":1490.62,"t1":1618.235,"p0":71,"p1":77},{"id":"beginning","part":"science","title":"A universe with a beginning","t0":1618.235,"t1":1924.325,"p0":77,"p1":92},{"id":"age","part":"science","title":"The Big Bang and the age of the earth","t0":1924.325,"t1":2248.12,"p0":92,"p1":107},{"id":"darwin","part":"science","title":"Darwin and his theory","t0":2248.12,"t1":2618.73,"p0":107,"p1":125},{"id":"timeline","part":"science","title":"The timeline science gives","t0":2618.73,"t1":2771.865,"p0":125,"p1":133},{"id":"lucy","part":"science","title":"Lucy","t0":2771.865,"t1":3049.0,"p0":133,"p1":144},{"id":"questions","part":"science","title":"Questions science can’t answer","t0":3049.0,"t1":3328.916,"p0":144,"p1":159},{"id":"genesis","part":"bible","title":"Reading Genesis 1","t0":3328.916,"t1":3663.516,"p0":159,"p1":175},{"id":"days","part":"bible","title":"The beginning and the six days","t0":3663.516,"t1":4391.861,"p0":175,"p1":202},{"id":"create","part":"bible","title":"What the word “create” tells us","t0":4391.861,"t1":4846.891,"p0":202,"p1":218},{"id":"young","part":"branches","title":"Young Earth creationism","t0":4846.891,"t1":5416.116,"p0":218,"p1":241},{"id":"gap","part":"branches","title":"Gap theory","t0":5416.116,"t1":5609.976,"p0":241,"p1":250},{"id":"dayage","part":"branches","title":"Day-age theory","t0":5609.976,"t1":5912.496,"p0":250,"p1":261},{"id":"theistic","part":"branches","title":"Theistic evolution","t0":5912.496,"t1":6200.856,"p0":261,"p1":274},{"id":"tree","part":"hold","title":"The tree","t0":6200.856,"t1":6340.836,"p0":274,"p1":281},{"id":"which","part":"hold","title":"Which one is right?","t0":6340.836,"t1":6624.756,"p0":281,"p1":294},{"id":"christian","part":"hold","title":"What should a Christian do?","t0":6624.756,"t1":6762.216,"p0":294,"p1":300},{"id":"scientist","part":"hold","title":"What should a scientist do?","t0":6762.216,"t1":6900.029,"p0":300,"p1":308}]};
-const TREE_AT = {"trunk": [50.1, 58.9], "young": [16.9, 34.9], "gap": [32.3, 18.1], "dayage": [62.0, 11.7], "theistic": [84.7, 27.7], "roots": [51.6, 82.1], "h": 1521};
+const TREE_AT = {"trunk": [50.1, 58.9], "young": [16.9, 34.9], "gap": [32.3, 18.1], "dayage": [62.0, 11.7], "theistic": [84.7, 27.7], "roots": [51.6, 82.1], "old": [52.4, 46.4], "h": 1521};
 /* The worksheet, page by page, exactly as handed out. [[answer|seconds]] is a blank: the handwritten
    answer and the moment in the whole talk, in seconds, where it is given. Each section names its topic, so a
    topic page can show just its own piece of the sheet.
@@ -941,7 +942,7 @@ const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const TP = TIMINGS.topics, T = Object.fromEntries(TP.map((t, i) => [t.id, Object.assign(t, { i })])), DUR = TIMINGS.d;
 const ART = Object.fromEntries(ARTICLES.map((a) => [a.id, a]));
 const VIEW4 = [['young', 'Young Earth', 'v-young'], ['gap', 'Gap theory', 'v-gap'], ['dayage', 'Day-age', 'v-dayage'], ['theistic', 'Theistic evolution', 'v-theistic']];
-const LIMB = { trunk: TREE_AT.trunk, roots: TREE_AT.roots, young: TREE_AT.young, gap: TREE_AT.gap, dayage: TREE_AT.dayage, theistic: TREE_AT.theistic };
+const LIMB = { trunk: TREE_AT.trunk, old: TREE_AT.old, roots: TREE_AT.roots, young: TREE_AT.young, gap: TREE_AT.gap, dayage: TREE_AT.dayage, theistic: TREE_AT.theistic };
 const topicAt = (t) => { let i = TP.length - 1; while (i > 0 && TP[i].t0 > t + 0.01) i--; return TP[i]; };
 const colour = (t) => T[t] && T[t].part === 'branches' && LIMB[t] ? 'var(--' + t + ')' : 'var(--' + T[t].part + ')';
 const SECS = {}; SHEET.forEach((p) => p.sections.forEach((s) => { SECS[s.topic] = Object.assign(s, { page: p }); }));
@@ -1068,8 +1069,8 @@ function sync(jump) {
   if (!WORDS || !$('#stageIn .tx')) return;
   const w = wordAt(t), f = WORDS.first; let i = cur; if (i < 0 || w < f[i] || w >= f[i + 1]) { i = range[0]; while (i < range[1] - 1 && f[i + 1] <= w) i++; }
   const el = split(para(i)); if (!el) return;
-  if (i !== cur) { $$('#stageIn [data-p]').forEach((p) => { const n = +p.dataset.p; p.classList.toggle('past', n < i); if (n !== i && p.firstElementChild) p.textContent = WORDS.p[n]; }); cur = i; litAt = -1; }
-  const j = Math.max(0, w - f[i]), ws = el.children; if (j !== litAt) { for (let n = 0; n < ws.length; n++) { ws[n].classList.toggle('on', n <= j); ws[n].classList.toggle('at', n === j); } litAt = j; }
+  if (i !== cur) { $$('#stageIn [data-p]').forEach((p) => { const n = +p.dataset.p; if (n === i || !p.firstElementChild) return; if (n === cur) [...p.children].forEach((x) => x.classList.remove('on')); else p.textContent = WORDS.p[n]; }); cur = i; litAt = -1; }
+  const j = Math.max(0, w - f[i]), ws = el.children; if (j !== litAt) { for (let n = 0; n < ws.length; n++) { ws[n].classList.toggle('on', n <= j); } litAt = j; }
   if (follows) { const s = $('#stage'), H = s.clientHeight, y = ws[j] ? ws[j].offsetTop + el.offsetParent.offsetTop - (el.offsetParent === s ? s.offsetTop : 0) : 0; const top = s.scrollTop; if (jump || y < top + 40 || y > top + H * 0.62) glide(Math.max(0, y - H * 0.3), jump); }
   pill();
 }
@@ -1128,6 +1129,7 @@ const PAGES = {
     const at = P.pos.talk || 0;
     return ['', '<div class="hero"><div class="wrap hero-in"><div class="hero-text"><h1 tabindex="-1">Origins</h1><p>What science and the Bible have to say about how everything began.</p></div><div class="tree" id="homeTree">' +
       [['young', 'Young Earth', 't/young'], ['gap', 'Gap theory', 't/gap'], ['dayage', 'Day-age', 't/dayage'], ['theistic', 'Theistic evolution', 't/theistic'], ['trunk', 'God created', 'study/shared'], ['roots', 'By faith we understand', 't/which']].map((x) => '<a class="tag" href="#/' + x[2] + '" data-at="' + x[0] + '"' + (LIMB[x[0]] && x[0] !== 'trunk' && x[0] !== 'roots' ? ' style="--c:var(--' + x[0] + ')"' : '') + '><span>' + x[1] + '</span></a>').join('') +
+      '<button class="tag" data-act="oldearth" data-at="old" aria-label="Old Earth: play the talk from here"><span>' + ic('play', 1) + 'Old Earth</span></button>' +
       '</div><div class="whole"><button class="big" data-act="playtalk" data-pp="talk" data-name="the whole talk" aria-label="Play the whole talk">' + ic('play', 1) + '</button><div><strong>' + (at > 5 ? 'Carry on with the talk' : 'Play the whole talk') + '</strong><small>' + (at > 5 ? long(DUR - at) + ' left' : long(DUR) + ', start to finish') + '</small></div></div></div></div>' +
       PARTS.map((p, i) => '<section class="soil" style="--b:var(--' + p[0] + ')">' + edge(i + 3, !i) + '<div class="wrap"><div><h2>' + esc(p[1]) + '</h2>' + (p[2] ? '<p>' + esc(p[2]) + '</p>' : '') + '</div><ul class="rows">' + TP.filter((t) => t.part === p[0]).map((t) => { const l = len(t.id), q = P.pos[t.id] || 0; return '<li><a href="#/t/' + t.id + '">' + esc(t.title) + '<small' + (heard[t.id] ? ' class="heard">Heard, ' : '>') + mins(l) + '</small></a><button data-act="playtopic" data-v="' + t.id + '" data-pp="' + t.id + '" data-name="' + esc(t.title) + '" aria-label="Play ' + esc(t.title) + '">' + ic('play', 1) + '</button>' + (q > 5 ? '<i class="prog" style="width:' + (q / l * 100).toFixed(1) + '%"></i>' : '') + '</li>'; }).join('') + '</ul></div></section>').join(''), 'home'];
   },
@@ -1199,6 +1201,7 @@ const ACT = {
   stop() { au.pause(); keep(); P.id = null; au.removeAttribute('src'); au.load(); ready = false; pend = null; save('listen', { id: null, rate: P.rate, pos: P.pos, tab: P.tab }); paint(); icons(); },
   by: (e, b) => seek(now() + +b.dataset.v), tab(e, b) { P.tab = b.dataset.v; follows = true; stage(); keep(); pill(); },
   playtalk() { if (P.id === 'talk' && au.getAttribute('src')) toggle(); else { start('talk'); openPlayer(); } },
+  oldearth() { start('talk', T.gap.t0); openPlayer('words'); },          // “All the other theories ... are old Earth”: her next words after Young Earth
   playtopic(e, b) { const v = b.dataset.v; if (P.id === v && au.getAttribute('src') && !au.ended) toggle(); else start(v); },
   along(e, b) { if (P.id !== b.dataset.v) start(b.dataset.v); openPlayer('words'); }, hear: (e, b) => hear(+b.dataset.v),
   mode(e, b) { const t = now(), on = playing(), id = b.dataset.v === 'talk' ? 'talk' : topicAt(t).id; if (id !== P.id && !(id !== 'talk' && P.id !== 'talk')) { track(id, t); if (on) play(); } $('#topics').close(); topicsList(); },
@@ -1220,7 +1223,7 @@ addEventListener('pagehide', keep); document.addEventListener('visibilitychange'
 
 /* ── the tree: it grows on the loading screen, then the same tree stands on Home ── */
 let tree = null, dead = false, splashing = false, hidAt = 0;
-const treeLoad = import('./assets/tree/tree.js?v=0f8d8d35').then((m) => { tree = m.createTree({ still: calm(), night: root.classList.contains('night') }); tree.canvas.setAttribute('aria-hidden', 'true'); tree.canvas.addEventListener('webglcontextlost', () => { dead = true; treeHome(); }); return tree; });
+const treeLoad = import('./assets/tree/tree.js?v=d628ea0b').then((m) => { tree = m.createTree({ still: calm(), night: root.classList.contains('night') }); tree.canvas.setAttribute('aria-hidden', 'true'); tree.canvas.addEventListener('webglcontextlost', () => { dead = true; treeHome(); }); return tree; });
 treeLoad.catch(() => { dead = true; treeHome(); });
 function tags(pt, w, h) { $$('#homeTree .tag').forEach((a) => { const p = pt[a.dataset.at]; if (!p) return; const tw = a.offsetWidth, x = Math.min(w - tw - 8, Math.max(8, p[0] - tw / 2)), y = Math.min(h - 46, Math.max(0, p[1] - 22)); a.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; }); }
 // The tree stands on Home exactly where the loading screen had it, then moves to its place.
@@ -1232,7 +1235,7 @@ function treeHome(from) {
   const el = $('#homeTree'); if (!el || splashing) return;
   if (dead) { if (!$('img', el)) { $$('canvas', el).forEach((c) => c.remove()); el.insertAdjacentHTML('afterbegin', '<img src="assets/tree/tree.webp?v=47643bff" alt="">'); } const w = el.clientWidth, h = el.clientHeight, W = w * 0.88, H = h * 0.92, k = Math.min(W / 1100, H / TREE_AT.h), pt = {}; Object.entries(LIMB).forEach(([n, p]) => { pt[n] = [w / 2 + (p[0] / 100 - 0.5) * 1100 * k, h / 2 + (p[1] / 100 - 0.5) * TREE_AT.h * k]; }); tags(pt, w, h); return; }
   if (!tree) return; tree.onframe = () => { const e = $('#homeTree'); if (e && e.contains(tree.canvas)) tags(tree.points(), e.clientWidth, e.clientHeight); }; tree.rest(el, !!from); if (from) glideFrom(from, el);
-  let down = 0; el.onpointerdown = (e) => { if (e.target.closest('a')) return; down = e.clientX; el.setPointerCapture(e.pointerId); }; el.onpointermove = (e) => { if (down) { tree.turnBy((e.clientX - down) * 0.006); down = e.clientX; } }; el.onpointerup = el.onpointercancel = () => { down = 0; tree.letGo(); };
+  let down = 0; el.onpointerdown = (e) => { if (e.target.closest('.tag')) return; down = e.clientX; el.setPointerCapture(e.pointerId); }; el.onpointermove = (e) => { if (down) { tree.turnBy((e.clientX - down) * 0.006); down = e.clientX; } }; el.onpointerup = el.onpointercancel = () => { down = 0; tree.letGo(); };
 }
 addEventListener('resize', () => { if (dead) treeHome(); });
 /* It plays each time the app is opened, and again when it is brought back after half an hour away,

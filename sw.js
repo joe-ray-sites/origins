@@ -1,7 +1,7 @@
 // Origins offline service worker. Holds the pages, the tree, the fonts and the transcript, so everything
 // but the recording works with no signal after one visit. The version in CACHE is set by tools/build.py
 // from the files themselves. Every app on this address shares one origin: only ever delete "origins-" caches.
-const CACHE = 'origins-ab89c7e099';
+const CACHE = 'origins-79fdeaf5d5';
 const PRE = [
  "./",
  "index.html",
@@ -24,7 +24,7 @@ const PRE = [
  "assets/notes/page-5.webp?v=8f7eb09f",
  "assets/notes/page-6.webp?v=8f7eb09f",
  "assets/tree/three.module.min.js",
- "assets/tree/tree.js?v=0f8d8d35",
+ "assets/tree/tree.js?v=d628ea0b",
  "assets/tree/tree.webp?v=47643bff"
 ];
 self.addEventListener('install', (e) => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then((c) => Promise.all(PRE.map((u) => c.add(new Request(u, { cache: 'reload' })).catch(() => {}))))); });
