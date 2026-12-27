@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Origins</title>
+<meta name="description" content="What science and the Bible have to say about creation: a recorded talk with its worksheet, read-along transcript and further study.">
+<meta name="theme-color" content="#1E150E">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Origins">
+<meta property="og:title" content="Origins">
+<meta property="og:description" content="What science and the Bible have to say about creation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joe-ray-sites.github.io/origins/">
+<meta property="og:image" content="https://joe-ray-sites.github.io/origins/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/vollkorn.woff2?v=9378262a" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="assets/tree/tree.js?v=d0246048">
+<link rel="modulepreload" href="assets/tree/three.module.min.js">
+<script>
+(function (r) {
+  try { var p = JSON.parse(localStorage.getItem('origins_prefs') || '{}'); if (p.theme === 'night' || (p.theme !== 'day' && matchMedia('(prefers-color-scheme: dark)').matches)) r.classList.add('night'); if (p.scale) r.style.setProperty('--scale', p.scale); } catch (e) {}
+  r.classList.add('splashing');
+})(document.documentElement);
+</script>
+<style>
+@font-face { font-family: Vollkorn; src: url(assets/fonts/vollkorn.woff2?v=9378262a) format('woff2'); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: Vollkorn; src: url(assets/fonts/vollkorn-italic.woff2?v=6fb26f22) format('woff2'); font-weight: 400 900; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Alegreya Sans'; src: url(assets/fonts/alegreya-sans.woff2?v=624ea7e8) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Alegreya Sans'; src: url(assets/fonts/alegreya-sans-bold.woff2?v=1a2f3006) format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: Kalam; src: url(assets/fonts/kalam.woff2?v=257f0129) format('woff2'); font-weight: 400; font-display: swap; }
+
+/* Natural pigments: limewash plaster above ground, a run of soils below it, and the four leaf colours
+   of the tree for the four views. */
+:root {
+  --page: #E3D9C9; --sky: #EAE2D3; --card: #F1EADD; --paper: #F6F1E7; --ink: #33241A; --soft: #5F4D3E; --line: #C6B79F; --field: #8C7963;
+  --accent: #7E3F24; --pen: #2C4F63; --deep: #2F3F33; --on: #F3EADB; --tint: #D8CBB4; --glow: #F2D9A0;
+  --open: #3A291D; --science: #6E3B24; --bible: #75561D; --branches: #4B5638; --hold: #34434A;
+  --young: #3F5C35; --gap: #5C6230; --dayage: #7D5C14; --theistic: #8A4526;
+  --read: Vollkorn, Georgia, serif; --ui: 'Alegreya Sans', 'Gill Sans', sans-serif; --hand: Kalam, 'Bradley Hand', cursive;
+  --nav: calc(60px + env(safe-area-inset-bottom)); --mini: 0px; --scale: 1; color-scheme: light;
+}
+:root.night {
+  --page: #211A14; --sky: #2A2119; --card: #30261D; --paper: #362B21; --ink: #EDE3D2; --soft: #BBAA94; --line: #4C3E31; --field: #8F7D68;
+  --accent: #E0A472; --pen: #A9CBD8; --deep: #C9D3B4; --on: #F3EADB; --tint: #3D3126; --glow: #5B4622;
+  --open: #2C1F16; --science: #532B1A; --bible: #594115; --branches: #39422A; --hold: #28343A; color-scheme: dark;
+}
+* { box-sizing: border-box; font-variant-numeric: lining-nums !important; } .times *, .speed *, .mini small, .tl small { font-variant-numeric: lining-nums tabular-nums !important; }
+html { font-size: calc(18px * var(--scale)); -webkit-text-size-adjust: 100%; background: var(--page); scroll-padding-top: 70px; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 400 1rem/1.5 var(--ui); -webkit-tap-highlight-color: transparent; overflow-wrap: break-word; }
+h1, h2, h3, h4 { font-family: var(--read); font-weight: 600; line-height: 1.14; margin: 0; text-wrap: balance; }
+p { margin: 0 0 .8em; } a { color: var(--accent); text-underline-offset: .16em; text-decoration-thickness: 1px; }
+button, select, input { font: inherit; color: inherit; } button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+.soil :focus-visible, .bar :focus-visible { outline-color: #F2D9A0; }
+[tabindex="-1"]:focus { outline: none; }
+svg.i { width: 1.35em; height: 1.35em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; } svg.i.f { fill: currentColor; stroke: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { width: min(100% - 40px, 1080px); margin-inline: auto; } .read { max-width: 660px; }
+
+/* frame */
+#view { min-height: 100vh; min-height: 100dvh; padding-bottom: calc(var(--nav) + var(--mini)); }
+.nav { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; height: var(--nav); padding-bottom: env(safe-area-inset-bottom); display: grid; grid-template-columns: repeat(4, 1fr); background: var(--card); border-top: 1px solid var(--line); }
+.nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; color: var(--soft); text-decoration: none; font-size: .8rem; }
+.nav a[aria-current] { color: var(--ink); font-weight: 700; } .nav a[aria-current] svg { stroke-width: 2.4; } .nav svg { width: 23px; height: 23px; } .nav .brand { display: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .5em; min-height: 46px; padding: .45em 1.1em; border-radius: 10px; background: var(--deep); color: var(--page); font-weight: 700; text-decoration: none; }
+.btn.line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--field); } .btn.small { min-height: 44px; padding: .3em .9em; font-size: .92rem; }
+.back { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; color: inherit; text-decoration: none; }
+
+/* home: the tree above ground, the talk below it */
+.hero { background: linear-gradient(var(--sky), var(--page)); overflow: hidden; }
+.hero-in { display: flex; flex-direction: column; }
+.hero-text { padding-top: calc(22px + env(safe-area-inset-top)); } .hero h1 { font-size: clamp(3.1rem, 15vw, 5.2rem); letter-spacing: -.025em; line-height: .95; }
+.hero-text p { font: 400 1.12rem/1.4 var(--read); max-width: 24em; margin: .5em 0 0; color: var(--soft); }
+.tree { position: relative; width: 100vw; margin-inline: calc(50% - 50vw); height: min(122vw, 560px); touch-action: pan-y; cursor: grab; }
+.tree canvas, .tree > img { position: absolute; inset: 0; width: 100%; height: 100%; display: block; } .tree > img { object-fit: contain; padding: 4% 6%; }
+.tag { position: absolute; z-index: 2; left: 0; top: 0; min-height: 44px; display: flex; align-items: center; text-decoration: none; color: var(--ink); font-size: .84rem; line-height: 1.1; will-change: transform; white-space: nowrap; }
+.tag span { background: var(--paper); padding: .32em .6em .28em; border-radius: 3px 9px 9px 9px; border-bottom: 3px solid var(--c, var(--open)); box-shadow: 0 2px 5px rgb(40 26 14 / .28); }
+.tree-off .tag { will-change: auto; }
+.whole { display: flex; align-items: center; gap: 16px; padding-bottom: 34px; } .whole > div { min-width: 0; } .whole strong { font: 600 1.2rem/1.2 var(--read); display: block; } .whole small { font-size: .95rem; color: var(--soft); }
+.big { width: 66px; height: 66px; border-radius: 50%; background: var(--deep); color: var(--page); display: grid; place-items: center; flex: none; } .big svg { width: 30px; height: 30px; }
+.soil { position: relative; background: var(--b); color: var(--on); padding: 26px 0 62px; margin-top: -1px; }
+.soil .edge { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: 30px; color: var(--b); display: block; pointer-events: none; } .soil .seam { position: absolute; left: 0; width: 100%; height: 34px; bottom: 26px; opacity: .13; pointer-events: none; }
+.soil:first-of-type .edge { height: 38px; } .soil .grass { stroke: #64793C; stroke-width: 5; fill: none; }
+.soil h2 { font-size: 1.62rem; } .soil h2 + p { margin: .2em 0 0; opacity: .9; }
+.rows { list-style: none; margin: 14px 0 0; padding: 0; } .rows li { display: flex; align-items: center; border-top: 1px solid rgb(243 234 219 / .24); position: relative; }
+.rows a { flex: 1; min-width: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 14px; padding: 15px 0 13px; color: inherit; text-decoration: none; font: 400 1.14rem/1.25 var(--read); text-wrap: pretty; }
+.rows small { font: 400 .92rem var(--ui); white-space: nowrap; opacity: .9; } .rows .heard { color: #CFDDA6; opacity: 1; }
+.rows button { width: 48px; height: 48px; display: grid; place-items: center; margin-right: -12px; flex: none; } .rows .prog { position: absolute; left: 0; bottom: 0; height: 2px; background: #E3C27A; }
+
+/* page heads */
+.head { position: relative; padding: calc(8px + env(safe-area-inset-top)) 0 34px; background: var(--b, var(--open)); color: var(--on); margin-bottom: 30px; }
+.head .edge { position: absolute; left: 0; top: calc(100% - 1px); width: 100%; height: 24px; color: var(--b, var(--open)); transform: scaleY(-1); }
+.head h1 { font-size: clamp(2rem, 8.6vw, 3.1rem); letter-spacing: -.012em; } .head p { font: 400 1.1rem/1.45 var(--read); margin: .55em 0 0; max-width: 34em; } .head .meta { font: 400 1rem var(--ui); opacity: .92; margin-top: .5em; }
+.plain { padding: calc(26px + env(safe-area-inset-top)) 0 8px; } .plain h1 { font-size: clamp(2.2rem, 9.5vw, 3.2rem); letter-spacing: -.015em; } .plain p { font: 400 1.1rem/1.45 var(--read); color: var(--soft); max-width: 34em; margin: .5em 0 0; }
+.limb { position: relative; width: 168px; aspect-ratio: 1100/1334; margin: -6px auto -12px; } .limb img { position: absolute; inset: 0; width: 100%; } .limb img:first-child { filter: grayscale(1) brightness(1.3); opacity: .42; } .limb img + img { -webkit-mask: radial-gradient(circle at var(--x) var(--y), #000 9%, transparent 19%); mask: radial-gradient(circle at var(--x) var(--y), #000 9%, transparent 19%); }
+
+/* listen card, seek bar and speed menu (used on topic pages and in the player) */
+.listen { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 16px 12px; }
+.listen-top { display: flex; align-items: center; gap: 14px; } .listen-top strong { font: 600 1.14rem/1.2 var(--read); display: block; } .listen-top small { color: var(--soft); font-size: .95rem; } .listen .big { width: 58px; height: 58px; } .listen .big svg { width: 26px; height: 26px; }
+.listen-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.seek { position: relative; } .seek input { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; margin: 4px 0 0; background: transparent; display: block; cursor: pointer; }
+.seek input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--fillc) var(--fill, 0%), var(--trackc) var(--fill, 0%)); } .seek input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(to right, var(--fillc) var(--fill, 0%), var(--trackc) var(--fill, 0%)); }
+.seek input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--fillc); margin-top: -7px; } .seek input::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: 50%; background: var(--fillc); }
+.seek, .bar { --fillc: var(--accent); --trackc: var(--line); } .bar .seek { --fillc: #E3C27A; --trackc: rgb(243 234 219 / .34); }
+.seek i { position: absolute; top: 27px; width: 2px; height: 6px; background: currentColor; opacity: .6; pointer-events: none; } .times { display: flex; justify-content: space-between; font-size: .88rem; margin-top: -4px; }
+.speed { position: relative; } .speed > button { min-height: 44px; min-width: 74px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 4px; font-weight: 700; border-radius: 9px; box-shadow: inset 0 0 0 1.5px var(--field); } .speed > button svg { width: 16px; height: 16px; } .bar .speed > button { box-shadow: inset 0 0 0 1.5px rgb(243 234 219 / .5); }
+.speed ul { position: absolute; z-index: 60; left: 0; bottom: calc(100% + 8px); margin: 0; padding: 6px; list-style: none; min-width: 168px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 28px rgb(30 18 8 / .34); } .speed ul.below { bottom: auto; top: calc(100% + 8px); } .speed ul[hidden] { display: none; } .speed ul:focus { outline: none; }
+.speed li { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 0 12px; border-radius: 7px; cursor: pointer; } .speed li.at { background: var(--tint); } .speed li svg { visibility: hidden; } .speed li[aria-selected=true] { font-weight: 700; } .speed li[aria-selected=true] svg { visibility: visible; } .speed small { color: var(--soft); font-weight: 400; }
+
+/* the worksheet */
+.sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 3px; padding: 24px 20px 26px; font: 400 1.05rem/1.6 var(--read); box-shadow: 0 1px 0 var(--line), 0 14px 26px -18px rgb(50 32 16 / .5); }
+.sheet .sec + .sec { border-top: 1px dashed var(--line); margin-top: 22px; padding-top: 20px; } .sheet h3 { font-size: 1.2rem; margin: 1.1em 0 .45em; } .sheet h3:first-child { margin-top: 0; } .sheet ul { margin: 0 0 .9em; padding-left: 1.15em; } .sheet li { margin-bottom: .3em; } .sheet li::marker { color: var(--soft); }
+.sec-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -4px 0 8px; font: 400 .95rem var(--ui); } .sec-top a, .sec-top button { min-height: 44px; display: inline-flex; align-items: center; gap: .4em; color: var(--accent); text-decoration: none; } .sec { position: relative; } .sec.cur::before { content: ''; position: absolute; left: -21px; top: 14px; bottom: 0; width: 5px; background: var(--accent); }
+.verse, .quote { margin: 0 0 1em; padding-left: 14px; border-left: 3px solid var(--line); font-style: italic; } .verse cite, .quote cite { display: block; font: 400 .92rem/1.35 var(--ui); color: var(--soft); margin-top: .3em; }
+.hand { font: 400 1.02rem/1.45 var(--hand); color: var(--pen); margin: 0 0 1em; padding-left: 14px; } .boxed { border: 2px solid var(--ink); padding: .7em .9em; font-weight: 600; text-align: center; margin: 1em 0; }
+.bl { cursor: pointer; border-radius: 3px; } .bl.off { display: inline-block; vertical-align: -.45em; max-width: 100%; height: 1.65em; margin: .1em 0; border-bottom: 2px solid var(--field); background: var(--tint); text-align: center; font: 400 .88rem/1.95em var(--ui); color: var(--ink); overflow: hidden; } .bl.on { font-family: var(--hand); color: var(--pen); text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .22em; } .bl.now { box-shadow: 0 0 0 3px var(--glow); }
+.bl.on.fresh { animation: write .5s ease-out; } @keyframes write { from { clip-path: inset(0 100% -20% 0); } to { clip-path: inset(0 0 -20% 0); } }
+.hear { display: inline-grid; place-items: center; width: 44px; height: 36px; margin: -8px -4px -8px 0; vertical-align: middle; color: var(--accent); } .hear svg { width: 21px; height: 21px; }
+.fix { font: 400 .97rem/1.45 var(--ui); background: var(--tint); border-radius: 8px; margin: 12px 0 0; } .fix summary { cursor: pointer; min-height: 44px; padding: 10px 14px; font-weight: 700; } .fix p { margin: 0; padding: 0 14px 6px; } .fix p:last-child { padding-bottom: 6px; } .fix a { display: inline-block; padding: 10px 0; }
+.years { width: 100%; border-collapse: collapse; margin-bottom: 1em; } .years th { text-align: right; white-space: nowrap; font-weight: 600; padding: 7px 14px 7px 0; vertical-align: top; } .years td { padding: 7px 0 7px 14px; border-left: 2px solid var(--field); } .years tr { position: relative; }
+.st { position: relative; max-width: 400px; margin: 0 auto 1.2em; } .st img { width: 100%; height: auto; display: block; } .st b { position: absolute; transform: translate(-50%, -50%); font: 400 .95rem/1.1 var(--hand); color: var(--pen); background: var(--paper); padding: .3em .45em .15em; border-radius: 4px; text-align: center; } .st b.no { width: 58px; height: 26px; border-bottom: 2px solid var(--field); opacity: .85; }
+.pager { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 16px 0; } .pager a { min-height: 46px; display: grid; place-items: center; text-decoration: none; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 3px; font: 600 1.05rem var(--read); } .pager a[aria-current] { background: var(--deep); color: var(--page); border-color: var(--deep); }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; } .turn { display: flex; justify-content: space-between; gap: 12px; margin: 22px 0 40px; }
+
+/* topic pages and study */
+.cols { display: grid; gap: 34px; padding-bottom: 46px; } .cols > * { min-width: 0; } .cols h2, .group h2 { font-size: 1.62rem; margin-bottom: .5em; } .group { margin: 34px 0 0; } .group > p { color: var(--soft); margin: -.4em 0 .8em; }
+.arts { list-style: none; margin: 0; padding: 0; } .arts li { border-top: 1px solid var(--line); } .arts li:last-child { border-bottom: 1px solid var(--line); } .arts a { display: block; padding: 15px 0 14px; text-decoration: none; color: inherit; } .arts strong { font: 600 1.16rem/1.25 var(--read); display: block; color: var(--accent); } .arts span { color: var(--soft); display: block; margin-top: .2em; } .arts .lf { display: inline-block; width: .7em; height: .7em; border-radius: 0 70% 0 70%; background: var(--c); margin: 0 .5em 0 0; }
+.ask { border-top: 3px solid var(--b); padding-top: 14px; font: 400 1.22rem/1.45 var(--read); } .ask b { display: block; font: 700 1rem var(--ui); margin-bottom: .25em; }
+.gen h3 { font-size: 1.15rem; margin: 1.3em 0 .3em; } .gen sup { font: 700 .74em var(--ui); color: var(--soft); margin-right: .3em; } .gen p { margin: 0; }
+.art { font: 400 1.08rem/1.62 var(--read); padding-bottom: 50px; } .art h2 { font-size: 1.42rem; margin: 1.7em 0 .7em; } .art .verse { font-size: 1.12rem; }
+.voice { border-top: 1px solid var(--line); padding: 16px 0 4px; } .voice h3 { font-size: 1.12rem; } .voice .who { font: 400 .94rem/1.4 var(--ui); color: var(--soft); margin: .2em 0 .55em; } .voice p { margin-bottom: .45em; } .voice .src { font: 400 1rem var(--ui); } .voice .src a, .links a { display: inline-block; padding: 9px 0; }
+.note { background: var(--tint); border-radius: 8px; padding: 14px 16px; margin: 1.4em 0; font: 400 1rem/1.5 var(--ui); } .note b { display: block; } .pair { width: 100%; border-collapse: collapse; margin: 1.2em 0; font: 400 1rem/1.4 var(--ui); } .pair th, .pair td { width: 50%; text-align: left; vertical-align: top; padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); } .pair td + td, .pair th + th { padding-left: 12px; border-left: 1px solid var(--line); }
+.two { display: grid; gap: 4px 34px; } .two ul { margin: 0; padding-left: 1.1em; } .find { width: 100%; min-height: 48px; padding: 0 14px; border-radius: 10px; border: 1.5px solid var(--field); background: var(--paper); font-size: 1rem; margin-top: 18px; }
+.cmp { margin: 0 0 26px; } .plain + .cmp { margin-top: 28px; } .cmp h2 { font-size: 1.24rem; margin: 0 0 .5em; } .cmp dl { margin: 0; display: grid; gap: 8px; } .cmp dl > div { border-left: 6px solid var(--c); background: var(--card); padding: 10px 12px; } .cmp dt { font-weight: 700; } .cmp dd { margin: 0; }
+.set { border-top: 1px solid var(--line); padding: 20px 0; } .set h2 { font-size: 1.3rem; margin-bottom: .6em; } .choice { display: flex; gap: 8px; flex-wrap: wrap; } .choice button { flex: 1 0 90px; min-height: 48px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--field); } .choice button[aria-pressed=true] { background: var(--deep); color: var(--page); font-weight: 700; box-shadow: none; } .steps { padding-left: 1.2em; } .steps li { margin-bottom: .5em; }
+
+/* player */
+.mini { position: fixed; z-index: 29; left: 0; right: 0; bottom: var(--nav); height: 62px; display: flex; align-items: center; background: var(--open); color: var(--on); padding: 0 6px; } .mini[hidden] { display: none; } .mini button { min-width: 48px; height: 48px; display: grid; place-items: center; } .mini .mo { flex: 1; min-width: 0; display: block; place-items: normal; text-align: left; height: 100%; } .mini strong { display: block; font: 600 1rem/1.25 var(--read); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .mini small { font-size: .86rem; } .mini i { position: absolute; left: 0; top: 0; height: 3px; background: #E3C27A; }
+html.has-mini { --mini: 62px; }
+.player { position: fixed; z-index: 50; inset: 0; display: flex; flex-direction: column; background: var(--page); transform: translateY(100%); visibility: hidden; transition: transform .34s cubic-bezier(.2, .8, .3, 1), visibility 0s .34s; } .player.open { transform: none; visibility: visible; transition: transform .34s cubic-bezier(.2, .8, .3, 1); } html.playing-open { overflow: hidden; }
+.pl-head { display: flex; align-items: center; gap: 4px; padding: calc(6px + env(safe-area-inset-top)) 8px 6px; } .pl-head > button { width: 48px; height: 48px; display: grid; place-items: center; flex: none; } .pl-head > span { width: 48px; } .pl-head > div { flex: 1; min-width: 0; text-align: center; } .pl-head h2 { font-size: 1.16rem; } .pl-head small { color: var(--soft); font-size: .92rem; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; width: min(100% - 40px, 420px); margin: 2px auto 8px; border-radius: 10px; box-shadow: inset 0 0 0 1.5px var(--field); } .seg button { min-height: 44px; border-radius: 10px; } .seg [aria-selected=true] { background: var(--deep); color: var(--page); font-weight: 700; }
+.stage { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; position: relative; border-top: 1px solid var(--line); } .stage:focus-visible { outline-offset: -3px; } .stage-in { width: min(100% - 40px, 660px); margin: 0 auto; padding: 24px 0 90px; position: relative; } .stage .sheet .sec { scroll-margin-top: 20px; }
+.tx h3 { font-size: 1.32rem; margin: 1.6em 0 .6em; } .tx h3:first-child { margin-top: 0; } .tx p { font: 400 1.16rem/1.68 var(--read); color: var(--soft); margin: 0 0 1em; cursor: pointer; } .tx p.past, .tx .on { color: var(--ink); } .tx .w { transition: color .2s; border-radius: 3px; } .tx .w.at { background: var(--glow); box-shadow: 0 0 0 2px var(--glow); color: var(--ink); }
+.follow { position: absolute; left: 50%; top: -58px; transform: translateX(-50%); z-index: 2; min-height: 44px; padding: 0 18px; border-radius: 22px; background: var(--accent); color: var(--page); font-weight: 700; white-space: nowrap; box-shadow: 0 4px 14px rgb(30 18 8 / .3); } .follow[hidden] { display: none; }
+.bar { position: relative; background: var(--open); color: var(--on); padding: 6px 0 calc(10px + env(safe-area-inset-bottom)); } .bar-in { width: min(100% - 36px, 660px); margin: 0 auto; } .ctl { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; margin-top: 2px; } .ctl > :last-child { justify-self: end; } .mid { display: flex; align-items: center; gap: 12px; } .mid button { width: 54px; height: 54px; display: grid; place-items: center; } .mid button svg { width: 34px; height: 34px; } .mid .pp { width: 66px; height: 66px; border-radius: 50%; background: var(--on); color: #3A291D; } .mid .pp svg { width: 30px; height: 30px; } .ctl .tp { min-height: 44px; padding: 0 10px; display: inline-flex; align-items: center; gap: 5px; } .say { min-height: 1.3em; margin: 2px 0 0; font-size: .92rem; text-align: center; } .say:empty { display: none; } .say button { text-decoration: underline; min-height: 44px; padding: 0 8px; font-weight: 700; }
+dialog { border: 0; padding: 0; color: var(--ink); background: var(--page); width: min(100vw, 620px); max-width: 100vw; max-height: 100dvh; border-radius: 14px; } dialog::backdrop { background: rgb(28 18 10 / .66); } .dl-head { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; padding: 8px 8px 8px 18px; background: var(--page); border-bottom: 1px solid var(--line); } .dl-head h2 { font-size: 1.24rem; } .dl-head button { width: 48px; height: 48px; display: grid; place-items: center; } .dl-in { padding: 14px 18px 24px; }
+.tl { list-style: none; margin: 14px 0 0; padding: 0; } .tl h3 { font-size: 1.05rem; margin: 18px 0 2px; } .tl button { width: 100%; min-height: 48px; display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; border-bottom: 1px solid var(--line); font: 400 1.05rem/1.25 var(--read); padding: 8px 0; } .tl small { font: 400 .92rem var(--ui); color: var(--soft); white-space: nowrap; } .tl [aria-current] { font-weight: 600; color: var(--accent); }
+#photo { width: min(100vw, 1000px); } #photo .dl-in { padding: 0; overflow: auto; } #photo img { display: block; width: 100%; height: auto; } #photo img.in { width: 220%; max-width: none; cursor: zoom-out; } #photo img { cursor: zoom-in; }
+
+/* the loading screen: dark soil, then dawn, while the tree grows */
+.splash { position: fixed; inset: 0; z-index: 90; background: #1E150E; display: none; overflow: hidden; cursor: pointer; } html.splashing .splash { display: block; } html.splashing { overflow: hidden; } .splash.hide { opacity: 0; transition: opacity .7s ease; }
+.splash .dawn { position: absolute; inset: 0; opacity: 0; background: radial-gradient(90% 60% at 50% 42%, #F6E7C6, transparent 70%), linear-gradient(#DDE0D3, #EAE2D3 46%, #D9CBB0); } :root.night .splash .dawn { background: radial-gradient(80% 50% at 50% 42%, #6A5230, transparent 72%), linear-gradient(#2B3331, #33291D 55%, #211A14); } .splash.run .dawn { opacity: 1; transition: opacity 4.6s cubic-bezier(.4, 0, .6, 1) .2s; }
+.splash-tree { position: absolute; inset: 0; } .splash-tree canvas { width: 100%; height: 100%; display: block; } .splash-tree img { display: none; position: absolute; left: 50%; bottom: 14%; height: 62vh; max-width: 92vw; object-fit: contain; transform: translateX(-50%); } .splash.flat .splash-tree img { display: block; } .splash.flat.run .splash-tree img { animation: rise 3s cubic-bezier(.3, .1, .2, 1) both; } @keyframes rise { from { clip-path: inset(74% 0 0 0); } to { clip-path: inset(0); } }
+.splash h2 { position: absolute; left: 0; right: 0; top: max(7vh, calc(20px + env(safe-area-inset-top))); text-align: center; font-size: clamp(3.4rem, 17vw, 6.4rem); letter-spacing: -.025em; line-height: 1; color: #33241A; opacity: 0; } :root.night .splash h2 { color: #EDE3D2; } .splash.named h2 { opacity: 1; transition: opacity 1.3s ease; } .splash.hide h2 { opacity: 0; transition: opacity .16s linear; }
+
+@media (min-width: 900px) {
+  :root { --nav: 0px; } .nav { top: 0; bottom: auto; height: 62px; padding: 0 28px; display: flex; gap: 6px; align-items: center; border-top: 0; border-bottom: 1px solid var(--line); } .nav a { flex-direction: row; font-size: 1rem; gap: .45em; padding: 0 14px; height: 100%; } .nav .brand { display: flex; font: 600 1.4rem var(--read); color: var(--ink); margin-right: auto; padding-left: 0; } #view { padding-top: 62px; } .mini { bottom: 18px; left: auto; right: 24px; width: 400px; border-radius: 12px; overflow: hidden; }
+  .hero-in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: 1fr auto; column-gap: 20px; } .hero-text { align-self: end; padding: 0 0 34px; } .hero h1 { font-size: 7rem; } .hero-text p { font-size: 1.3rem; } .tree { grid-column: 2; grid-row: 1 / 3; width: 100%; margin: 0; height: min(78vh, 720px); } .whole { align-self: start; padding-bottom: 90px; }
+  .soil { padding: 44px 0 84px; } .soil .wrap { display: grid; grid-template-columns: 4fr 8fr; gap: 40px; } .soil h2, .cols h2, .group h2 { font-size: 1.9rem; } .rows { margin-top: 0; } .rows li:first-child { border-top: 0; }
+  .head { padding: 18px 0 44px; margin-bottom: 44px; } .head.with-limb .wrap { display: grid; grid-template-columns: 1fr 230px; column-gap: 40px; align-items: center; } .head.with-limb .back { grid-column: 1 / 3; } .limb { width: 220px; margin: -30px 0 -16px; }
+  .cols { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 60px; } .side { position: sticky; top: 90px; align-self: start; display: grid; gap: 34px; } .sheet { padding: 38px 44px 40px; } .two { grid-template-columns: 1fr 1fr; } .cmp dl { grid-template-columns: repeat(4, 1fr); } .cmp dl > div { border-left: 0; border-top: 6px solid var(--c); }
+}
+@media (min-width: 900px) and (max-height: 760px) { .side { position: static; } }
+@media (max-width: 899px) { .side { display: contents; } .side .listen { order: -1; } .side > section { order: 3; } }
+@media (max-width: 360px) { .mid { gap: 2px; } .tag { font-size: .76rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; } }
+@media print { .nav, .mini, .player, .tools, .hear, .sec-top { display: none !important; } }
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="tree" viewBox="0 0 24 24"><path d="M12 21v-8m0 3.5 3.6-3M12 14 9 11.5M7.2 16.2A4.2 4.2 0 0 1 5 8.6 5 5 0 0 1 12 4a5 5 0 0 1 7 4.6 4.2 4.2 0 0 1-2.2 7.6M8 21h8"/></symbol>
+<symbol id="sheet" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 11.5h7M9 15h3m2 0h2m-7 3h5"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6.5C10 4.8 7 4.4 3.5 4.8v13.4c3.500-.4 6.500 0 8.500 1.800 2-1.800 5-2.200 8.500-1.800V4.800C17 4.400 14 4.800 12 6.500zm0 0V20"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><path d="M4 7h9m5 0h2M4 17h3m5 0h8"/><circle cx="15.500" cy="7" r="2.300"/><circle cx="9.500" cy="17" r="2.300"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M8 5.200v13.600a.8.8 0 0 0 1.200.7l10.600-6.800a.8.8 0 0 0 0-1.400L9.200 4.500a.8.8 0 0 0-1.200.7z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M7 5h3.400v14H7zM13.600 5H17v14h-3.400z"/></symbol>
+<symbol id="b15" viewBox="0 0 34 34"><path d="M9.500 8.800A11.500 11.500 0 1 1 5.500 17.500M9.800 3.800v5.400h5.400"/><text x="17" y="21.600" text-anchor="middle" font-size="10.500" font-weight="700" fill="currentColor" stroke="none">15</text></symbol>
+<symbol id="f15" viewBox="0 0 34 34"><path d="M24.500 8.800a11.500 11.500 0 1 0 4 8.700M24.200 3.800v5.400h-5.400"/><text x="17" y="21.600" text-anchor="middle" font-size="10.500" font-weight="700" fill="currentColor" stroke="none">15</text></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+<symbol id="left" viewBox="0 0 24 24"><path d="m14.500 5-7 7 7 7"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="m9.500 5 7 7-7 7"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+
+<div class="splash" id="splash" role="img" aria-label="Origins. A tree grows from the soil. Tap to skip.">
+  <div class="dawn"></div>
+  <div class="splash-tree" id="splashTree"><img alt="" id="splashFlat"></div>
+  <h2 aria-hidden="true">Origins</h2>
+</div>
+
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#/">Origins</a>
+  <a href="#/" data-nav="home"><svg class="i"><use href="#tree"/></svg>Home</a>
+  <a href="#/sheet/1" data-nav="sheet"><svg class="i"><use href="#sheet"/></svg>Worksheet</a>
+  <a href="#/study" data-nav="study"><svg class="i"><use href="#book"/></svg>Study</a>
+  <a href="#/more" data-nav="more"><svg class="i"><use href="#more"/></svg>More</a>
+</nav>
+<main id="view"></main>
+
+<div class="mini" id="mini" hidden role="group" aria-label="Now playing">
+  <i id="miniFill"></i>
+  <button data-act="toggle" data-pp aria-label="Play"><svg class="i f"><use href="#play"/></svg></button>
+  <button class="mo" data-act="open" aria-label="Open the player"><strong id="miniTitle"></strong><small id="miniSub"></small></button>
+  <button data-act="stop" aria-label="Close the player"><svg class="i"><use href="#x"/></svg></button>
+</div>
+
+<section class="player" id="player" role="dialog" aria-modal="true" aria-label="Player" inert>
+  <div class="pl-head">
+    <button data-act="collapse" aria-label="Close and keep listening"><svg class="i"><use href="#down"/></svg></button>
+    <div><h2 id="plTitle"></h2><small id="plSub"></small></div>
+    <span></span>
+  </div>
+  <div class="seg" role="tablist" aria-label="Follow along with">
+    <button role="tab" id="tabWords" data-act="tab" data-v="words" aria-controls="stage">Transcript</button>
+    <button role="tab" id="tabSheet" data-act="tab" data-v="sheet" aria-controls="stage">Worksheet</button>
+  </div>
+  <div class="stage" id="stage" role="tabpanel" tabindex="0"><div class="stage-in" id="stageIn"></div></div>
+  <div class="bar">
+    <button class="follow" id="follow" data-act="follow" hidden>Back to the voice</button>
+    <div class="bar-in">
+      <div data-seek></div>
+      <div class="ctl">
+        <div data-speed></div>
+        <div class="mid">
+          <button data-act="by" data-v="-15" aria-label="Back 15 seconds"><svg class="i"><use href="#b15"/></svg></button>
+          <button class="pp" data-act="toggle" data-pp aria-label="Play"><svg class="i f"><use href="#play"/></svg></button>
+          <button data-act="by" data-v="15" aria-label="Forward 15 seconds"><svg class="i"><use href="#f15"/></svg></button>
+        </div>
+        <button class="tp" data-act="topics">Topics</button>
+      </div>
+      <p class="say" id="say" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<dialog id="topics" aria-labelledby="tpH"><div class="dl-head"><h2 id="tpH">What to play</h2><button data-act="shut" aria-label="Close"><svg class="i"><use href="#x"/></svg></button></div><div class="dl-in" id="topicsIn"></div></dialog>
+<dialog id="photo" aria-labelledby="phH"><div class="dl-head"><h2 id="phH">The original page</h2><button data-act="shut" aria-label="Close"><svg class="i"><use href="#x"/></svg></button></div><div class="dl-in" id="photoIn"></div></dialog>
+<noscript><p style="padding:24px">Origins needs JavaScript to play the talk and open the worksheet.</p></noscript>
+<script>
+const TIMINGS = {"d":6900.03,"chapters":[{"title":"Welcome and prayer","t":0.0,"p":0},{"title":"Who is speaking, and why","t":62.91,"p":4},{"title":"How the evening works","t":281.675,"p":14},{"title":"Creation points to God","t":421.56,"p":21},{"title":"A faith that stands up to questions","t":594.515,"p":29},{"title":"Scientists who believed","t":861.665,"p":41},{"title":"Three who did not","t":1216.655,"p":58},{"title":"Books worth reading","t":1381.48,"p":65},{"title":"Two kinds of evolution","t":1490.62,"p":71},{"title":"The universe had a beginning","t":1618.235,"p":77},{"title":"The Big Bang and the age of the earth","t":1924.325,"p":92},{"title":"Darwin and The Origin of Species","t":2248.12,"p":107},{"title":"When a theory becomes a worldview","t":2500.72,"p":119},{"title":"The timeline science gives","t":2618.73,"p":125},{"title":"Lucy","t":2771.865,"p":133},{"title":"Questions science can’t answer","t":3049.0,"p":144},{"title":"Reading Genesis 1","t":3328.916,"p":159},{"title":"In the beginning","t":3663.516,"p":175},{"title":"The six days","t":3877.236,"p":183},{"title":"A familiar order","t":4256.891,"p":198},{"title":"What the word create tells us","t":4391.861,"p":202},{"title":"Let the land produce","t":4718.196,"p":214},{"title":"Equally true, not equally clear","t":4846.891,"p":218},{"title":"Young Earth creationism","t":4919.616,"p":221},{"title":"Gap theory","t":5416.116,"p":241},{"title":"Day-age theory","t":5609.976,"p":250},{"title":"Theistic evolution","t":5912.496,"p":261},{"title":"The tree","t":6200.856,"p":274},{"title":"Which one is right?","t":6340.836,"p":281},{"title":"By faith we understand","t":6497.436,"p":288},{"title":"What should a Christian do?","t":6624.756,"p":294},{"title":"What should a scientist do?","t":6762.216,"p":300},{"title":"In the beginning, God","t":6865.786,"p":306}],"topics":[{"id":"welcome","part":"open","title":"Welcome","t0":0.0,"t1":421.56,"p0":0,"p1":21},{"id":"signpost","part":"science","title":"Creation points to God","t0":421.56,"t1":861.665,"p0":21,"p1":41},{"id":"scientists","part":"science","title":"Scientists and faith","t0":861.665,"t1":1490.62,"p0":41,"p1":71},{"id":"evolution","part":"science","title":"Two kinds of evolution","t0":1490.62,"t1":1618.235,"p0":71,"p1":77},{"id":"beginning","part":"science","title":"A universe with a beginning","t0":1618.235,"t1":1924.325,"p0":77,"p1":92},{"id":"age","part":"science","title":"The Big Bang and the age of the earth","t0":1924.325,"t1":2248.12,"p0":92,"p1":107},{"id":"darwin","part":"science","title":"Darwin and his theory","t0":2248.12,"t1":2618.73,"p0":107,"p1":125},{"id":"timeline","part":"science","title":"The timeline science gives","t0":2618.73,"t1":2771.865,"p0":125,"p1":133},{"id":"lucy","part":"science","title":"Lucy","t0":2771.865,"t1":3049.0,"p0":133,"p1":144},{"id":"questions","part":"science","title":"Questions science can’t answer","t0":3049.0,"t1":3328.916,"p0":144,"p1":159},{"id":"genesis","part":"bible","title":"Reading Genesis 1","t0":3328.916,"t1":3663.516,"p0":159,"p1":175},{"id":"days","part":"bible","title":"The beginning and the six days","t0":3663.516,"t1":4391.861,"p0":175,"p1":202},{"id":"create","part":"bible","title":"What the word “create” tells us","t0":4391.861,"t1":4846.891,"p0":202,"p1":218},{"id":"young","part":"branches","title":"Young Earth creationism","t0":4846.891,"t1":5416.116,"p0":218,"p1":241},{"id":"gap","part":"branches","title":"Gap theory","t0":5416.116,"t1":5609.976,"p0":241,"p1":250},{"id":"dayage","part":"branches","title":"Day-age theory","t0":5609.976,"t1":5912.496,"p0":250,"p1":261},{"id":"theistic","part":"branches","title":"Theistic evolution","t0":5912.496,"t1":6200.856,"p0":261,"p1":274},{"id":"tree","part":"hold","title":"The tree","t0":6200.856,"t1":6340.836,"p0":274,"p1":281},{"id":"which","part":"hold","title":"Which one is right?","t0":6340.836,"t1":6624.756,"p0":281,"p1":294},{"id":"christian","part":"hold","title":"What should a Christian do?","t0":6624.756,"t1":6762.216,"p0":294,"p1":300},{"id":"scientist","part":"hold","title":"What should a scientist do?","t0":6762.216,"t1":6900.029,"p0":300,"p1":308}]};
+const TREE_AT = {"trunk": [50.1, 58.9], "young": [16.9, 34.9], "gap": [32.3, 18.1], "dayage": [62.0, 11.7], "theistic": [84.7, 27.7], "roots": [51.6, 82.1], "h": 1521};
+/* The worksheet, page by page, exactly as handed out. [[answer|seconds]] is a blank: the handwritten
+   answer and the moment in the whole talk, in seconds, where it is given. Each section names its topic, so a
+   topic page can show just its own piece of the sheet.
+   Blocks: h heading, v verse, p text, l list, q quotation, m handwritten margin note, fix a correction. */
+const SHEET = [
+ { n: 1, title: 'What science says', photo: 'page-1', sections: [
+  { topic: 'signpost', blocks: [
+   ['v', 'Psalm 19:1', 'The heavens declare the glory of God; the skies proclaim the work of his hands.'],
+   ['v', 'Romans 1:20', 'For since the creation of the world God’s invisible qualities—his eternal power and divine nature—have been clearly seen, being understood from what has been made, so that people are without excuse.'],
+   ['p', '**Science:** [[A disciplined study of the natural world|495.7]]'],
+   ['p', 'So if science is the study of nature, and the Bible says nature points us to God, then shouldn’t it be true that science points us to God?'] ] },
+  { topic: 'scientists', blocks: [
+   ['p', '**Famous believing scientists:** [[Copernicus, Galileo, Newton, Kelvin, Kepler, Pascal, Maxwell, Bacon|873.5]]'],
+   ['m', 'Newton: “In his lifetime, he wrote more books about the Bible than his science books combined.”'],
+   ['m', 'Boyle: scientists have a responsibility to study the Bible.'],
+   ['p', '**More recent believing scientists:** [[Francis Collins, Polkinghorne, Compton, Walcott, Nowak, Roughgarden|1034.2]]'],
+   ['h', 'Famous nonbelieving scientists'],
+   ['p', '**Darwin:** [[Agnostic (his wife was a believer)|1236.0]]'],
+   ['p', '**Einstein:** [[Agnostic: “It’s impossible to know”|1309.6]]'],
+   ['p', '**Hawking:** [[Naturalist|1324.8]]'],
+   ['m', 'Books: The Reason for God, Tim Keller. The Case for Christ, Lee Strobel.'],
+   ['fix', 'polkinghorne'], ['fix', 'annie'] ] },
+  { topic: 'evolution', blocks: [
+   ['p', '**Micro-evolution:** [[Incremental change within a species|1519.4]]'],
+   ['p', '**Macro-evolution:** [[Common ancestry of all species. The Big Bang and beyond: everything came from one element|1542.9]]'],
+   ['m', 'Macro-evolution is what is being disputed.'] ] },
+  { topic: 'beginning', blocks: [
+   ['p', 'Science used to say: the universe is [[eternal|1633.0]].'],
+   ['p', 'Hubble (1920s): the universe is expanding, which led to the [[Big Bang Theory|1718.9]].'] ] },
+  { topic: 'age', blocks: [
+   ['q', 'The universe is both very old and very big. The age of the universe is about [[13.7 billion|2028.8]] years.', 'Fayetteville Public Schools science textbook'],
+   ['p', 'Earth was formed about [[4.5 billion|2085.4]] years ago from a giant cloud of gas and dust.'],
+   ['h', 'Supporting evidence'],
+   ['l', ['Background levels of radiation', 'Concentration of elements', 'Matter and antimatter: very consistent']],
+   ['m', 'Also: geological dating.'],
+   ['fix', 'ages'] ] },
+  { topic: 'darwin', blocks: [
+   ['h', 'Charles Darwin, The Origin of Species'],
+   ['q', 'Matter is eternal; all the material universe is the result of chance arrangements of atoms responding to known physical and chemical laws; life arose from non-living matter and the diversity of living systems is the result of random mutations acted upon by natural selection.', 'As printed on the worksheet'],
+   ['m', 'Written before Hubble.'],
+   ['fix', 'matter'], ['fix', 'kingsley'] ] } ] },
+
+ { n: 2, title: 'The timeline and its questions', photo: 'page-2', sections: [
+  { topic: 'timeline', blocks: [
+   ['h', 'A 4.5 billion year old Earth, with very approximate dates'],
+   ['t', [['4.5 billion', 'Primordial soup, lightning strikes'], ['3.8 billion', 'Simple cells'], ['600 million', 'Simple animals'], ['550 million', 'Complex animals: fish first, then birds'], ['200 million', 'Mammals'], ['65 million', 'The dinosaurs died out'], ['3.2 million', '“Lucy”'], ['2.5 million', 'The genus Homo'], ['200,000', 'Humans looking as they do today; earliest fossils in northern Africa']]],
+   ['m', 'From Wikipedia. Keep this list: you will compare it with Genesis 1.'],
+   ['fix', 'sapiens'] ] },
+  { topic: 'lucy', blocks: [
+   ['p', '**Lucy:** found in Ethiopia by Louis Leakey, dated at roughly 3.2 million years old.'],
+   ['q', 'Lucy’s skull was so incomplete that most of it was imagination, made of plaster of Paris, thus making it impossible to draw any firm conclusion about what species she belonged to.', 'Richard Leakey, Director of the National Museum in Kenya, son of Louis Leakey'],
+   ['fix', 'lucy'], ['fix', 'leakey'] ] },
+  { topic: 'questions', blocks: [
+   ['h', 'Questions scientists can’t answer'],
+   ['l', ['What about before the Big Bang? What caused it?', 'How did life begin?', 'How do you explain the fine-tuning of the universe to support life?', 'What does the second law of thermodynamics say about this?', 'What about statistical probability?']],
+   ['q', 'The probability of life originating from accident is comparable to the probability of the unabridged dictionary resulting from an explosion in a printing shop.', 'Dr. Edwin Conklin, Princeton professor of biology'],
+   ['fix', 'conklin'] ] } ] },
+
+ { n: 3, title: 'What Genesis 1 says', photo: 'page-3', sections: [
+  { topic: 'days', blocks: [
+   ['h', 'Genesis 1:1–2:3'],
+   ['p', '**Beginning:** [[The heavens and the earth, formless and empty. We can’t say it was a circle|3718.4]]'],
+   ['p', 'Was there a [[prehistory|3773.9]] to day 1?'],
+   ['p', '**Day 1:** [[Light, which is energy. Can we say this was the sun? No|3890.3]]'],
+   ['p', '**Day 2:** [[Sky, the atmosphere. Moisture in the sky and in the oceans|3999.2]]'],
+   ['p', '**Day 3:** [[Land, seas and plants|4039.1]]'],
+   ['p', '**Day 4:** [[Two great lights for day and night (sun and moon), and the stars. Seasons marked by gravity and rotation|4066.0]]'],
+   ['p', '**Day 5:** [[Fish and birds|4196.3]]'],
+   ['p', '**Day 6:** [[Land animals, man and woman|4226.1]]'],
+   ['p', '**Genesis 1:27:** God created man [[in his image|4243.6]].'],
+   ['m', 'Compare this with the timeline on page 2.'],
+   ['fix', 'crescent'] ] },
+  { topic: 'create', blocks: [
+   ['h', '“Create” is not “make” or “form”'],
+   ['p', 'Create (something new from nothing) is used 3 times in Genesis 1:'],
+   ['p', '**1.** [[Verse 1: matter and energy|4501.7]]'],
+   ['p', '**2.** [[Verse 21: creatures (day 5), so life|4612.7]]'],
+   ['p', '**3.** [[Verse 27: man (day 6), so the soul; life was already created|4679.2]]'],
+   ['m', 'Creatio ex nihilo: out of nothing. Creatio ex materia: using materials already created.'],
+   ['p', '**Verse 24:** [[“Let the land produce”: a biblical basis for the plausibility of evolution|4750.4]]'],
+   ['fix', 'bara'] ] },
+  { topic: 'young', blocks: [
+   ['m', 'All Scripture is equally true, but not all Scripture is equally clear.'],
+   ['h', 'Young Earth creationism'],
+   ['p', 'About 6,000 to 30,000 years old. Creation consisted of [[six 24-hour days|4945.1]].'],
+   ['p', '**Biblical basis:** [[The Hebrew word “day” (yom)|4976.3]]'],
+   ['l', ['Most conservative: the first day was in 4004 BC (Ussher)', 'The Flood occurred about 2500 BC', 'All species are direct acts of creation (no evolution)']],
+   ['p', '**Dinosaurs:** [[Before the Flood; their fossils are from the Flood|5050.1]]'],
+   ['p', 'Or the “mature planet” theory: the earth was created with a fossil record.'],
+   ['m', 'Plants were “seed-bearing”, so they were mature. Adam was created mature, able to sustain himself from day one.'],
+   ['h', 'Supported by'],
+   ['l', ['Consistent with most of church history', 'Yom usually refers to a 24-hour period in the Bible', 'Gaps in the fossil record where intermediate species should be', 'Romans 5:12: no death before sin']],
+   ['h', 'Things to consider'],
+   ['l', ['Yom means a 24-hour period 68 to 84% of the time in the Bible (by the teacher’s own count), so usually, not always', 'Dinosaur and human fossils are rarely found together', 'Could Romans 5:12 refer to spiritual death?']],
+   ['fix', 'tracks'], ['fix', 'joshua'] ] } ] },
+
+ { n: 4, title: 'Old Earth creationism', photo: 'page-4', sections: [
+  { topic: 'gap', blocks: [
+   ['h', 'Gap theory'],
+   ['p', 'Six 24-hour days, [[but with a break between 1:1 and 1:2|5458.6]].'],
+   ['p', '**Biblical basis:** [[Genesis 1:2: “was” or “became”?|5477.4]]'],
+   ['p', 'The ruin and restoration model: [[the fall of Satan and the angels; a prehistory in which God wiped the slate clean for 1:2|5555.8]]'],
+   ['p', 'The gap could be billions of years.'],
+   ['p', '**Dinosaurs:** [[Died in the flood|5590.1]]'],
+   ['fix', 'gapflood'] ] },
+  { topic: 'dayage', blocks: [
+   ['h', 'Day-age theory'],
+   ['p', 'Some call it progressive creationism. Six days, [[but the days represent an age|5615.1]].'],
+   ['p', '**Biblical basis:** [[2 Peter 3:8: “With the Lord a day is like a thousand years”|5628.1]]'],
+   ['p', 'Yom (day) is also used for [[warmth, heat, a work cycle|5706.2]].'],
+   ['l', ['Shows the sequence of creation', '“Days” could be one after another, or overlapping']],
+   ['h', 'Supported by'],
+   ['l', ['Consistent with science, except that it rejects macro-evolution', 'Keeps the order and content of the days in Genesis 1', 'Allows for gaps in the fossil record']],
+   ['h', 'Things to consider'],
+   ['l', ['What to do about Romans 5:12: no death before Adam', 'The order of the universe: the sun (day 4) after the earth (beginning), and plants (day 3) before the sun (day 4)']],
+   ['fix', 'peter'] ] },
+  { topic: 'theistic', blocks: [
+   ['h', 'Theistic evolution, or evolutionary creation'],
+   ['p', 'God created through [[evolution|5926.7]], divinely guided. The Big Bang and evolution were purposed and controlled by God.'],
+   ['p', '**Biblical basis:** [[Ranges from Genesis 1:24 to “Genesis 1 is more of a poem”|5968.0]]'],
+   ['p', 'Was there a “historical Adam”?'],
+   ['h', 'Supported by'],
+   ['l', ['Consistent with the scientific record, and accepted by many scientists', 'Acknowledges God’s governing through natural laws']],
+   ['h', 'Things to consider'],
+   ['l', ['The slippery slope of reading the days and their order as “non-literal”', 'No historical Adam? No historical fall?', 'What to do about Romans 5:12', 'It can become a non-personal God who wound the clock and walked away']] ] } ] },
+
+ { n: 5, title: 'Which one is right?', photo: 'page-5', sections: [
+  { topic: 'which', blocks: [
+   ['p', 'All the creation theories have credible evidence, scientist support, strengths and limitations, and the support of God-fearing, Bible-believing people. In the end, theologians don’t agree.'],
+   ['p', '**We know:** the Bible is true, the Genesis account is true, but God left a lot out!'],
+   ['v', 'Hebrews 11:3', 'By faith we understand that the universe was formed at God’s command, so that what is seen was not made out of what was visible.'],
+   ['b', 'Belief in divine creation is a distinctive of the Christian faith!'],
+   ['p', 'When I see the Big Bang, evolution, dinosaurs, fossils: not threatened, but “God, is this how you created? How did you create?”'] ] },
+  { topic: 'christian', blocks: [
+   ['h', 'What should a Christian do?'],
+   ['p', 'Engage [[your mind|6632.8]]. Engage [[God|6634.0]]. Engage [[the culture|6635.0]].'],
+   ['l', ['Study the biblical account, pray about it, ask God questions', 'Realize there are boundaries to how much we can know (Acts 1:6–8)', 'Beware of certainty: there are gray areas, so approach it with humility', 'Learn about it so you can talk about it; no need to feel afraid or threatened', 'When talking to a scientist, bring in a person who speaks their language', 'People who don’t agree with you are not evil or stupid', 'Be respectful: others have different views, even among believers', 'Stand up for truth: the Bible teaches that God created']],
+   ['b', 'Cling to the trunk, but hold loosely to the branches!'] ] },
+  { topic: 'scientist', blocks: [
+   ['h', 'What should a scientist do?'],
+   ['l', ['Realize you already have a worldview', 'Don’t put off thinking about it: the stakes are too high to ignore', 'Consider that there are bright people who consider it reasonable and true', 'Apply the same careful study methods to Scripture', 'Ask God to show you the truth']],
+   ['q', 'For myself, faith begins with the realization that a supreme intelligence brought the universe into being and created man. An orderly, unfolding universe testifies to the truth of the most majestic statement ever uttered, “In the beginning, God.”', 'Dr. Arthur Compton, Nobel Prize winner in physics'],
+   ['fix', 'compton'] ] } ] },
+
+ { n: 6, title: 'The tree', photo: 'page-6', sections: [
+  { topic: 'tree', blocks: [
+   ['tree'],
+   ['p', '**The trunk:** [[God created. Genesis 1:1|6214.6]]'],
+   ['p', '**First branch, the youngest:** [[Young Earth creationism|6237.6]]'],
+   ['p', '**The larger limb the other three share:** [[Old Earth creationism|6251.2]]'],
+   ['p', '**Its three branches:** [[Gap theory, day-age theory, theistic evolution|6257.6]]'],
+   ['p', '**The roots:** [[Hebrews 11:3|6608.1]]'],
+   ['b', 'All four are within the bounds of theology.'] ] } ] }
+];
+
+/* Small corrections and context. The talk and the worksheet are left as they were given; these sit beside them. */
+const FIXES = {
+ polkinghorne: ['Polkinghorne was at Cambridge', 'The talk says Oxford. John Polkinghorne was Professor of Mathematical Physics at Cambridge. He resigned in 1979 to train for ministry and was ordained in 1982.', 'https://en.wikipedia.org/wiki/John_Polkinghorne'],
+ annie: ['How Darwin’s daughter died', 'Annie Darwin died in 1851, aged ten, of a fever after a long illness, not in an accident. Historians differ on how much her death shaped her father’s loss of faith.', 'https://www.darwinproject.ac.uk/people/about-darwin/family-life/death-anne-elizabeth-darwin'],
+ ages: ['Today’s figures', 'The textbook’s 13.7 billion is now usually given as 13.8 billion years, from the Planck space mission. These are the mainstream scientific dates. Young Earth creationists do not accept them.', 'https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_reveals_an_almost_perfect_Universe'],
+ matter: ['This paragraph is not Darwin’s', 'The “matter is eternal” paragraph does not appear in The Origin of Species; both the first and the sixth editions were searched. It reads like a later summary of a materialist view. Random mutation, for one, was not an idea Darwin had.', 'https://www.gutenberg.org/ebooks/2009'],
+ kingsley: ['Whose “noble conception”?', 'In the second quotation in the talk, Darwin is passing on the words of a clergyman, Charles Kingsley, who wrote to him in 1859.', 'https://www.darwinproject.ac.uk/letter/DCP-LETT-2534.xml'],
+ sapiens: ['A newer date', 'Since 2017 the mainstream date for the earliest Homo sapiens fossils has moved to about 300,000 years, from a find in Morocco.', 'https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens'],
+ lucy: ['Who found Lucy', 'Donald Johanson found Lucy, with Tom Gray, at Hadar in Ethiopia on 24 November 1974. Louis Leakey had died two years earlier.', 'https://en.wikipedia.org/wiki/Lucy_(Australopithecus)'],
+ leakey: ['How much of this is Leakey', 'Only the phrase about imagination and plaster of Paris is reported as Richard Leakey’s own words, in an Australian newspaper in 1983. The rest is the reporter’s summary.', 'https://answersingenesis.org/human-evolution/lucy/lucy-isnt-the-missing-link/'],
+ conklin: ['An attributed quotation', 'This line has been credited to Edwin Conklin since at least the 1950s, but the original source has not been found. Best shared as “attributed to”.', 'https://wacriswell.com/sermons/1957/the-facts-of-biology-scorn-evolution/'],
+ crescent: ['Where Lucy was found', 'The talk places Lucy in the same region as the Fertile Crescent. Hadar is in Ethiopia, well south of it.', 'https://en.wikipedia.org/wiki/Hadar,_Ethiopia'],
+ bara: ['Three moments, five uses', '“Create” (bara) comes at three moments in Genesis 1: verses 1, 21 and 27. In verse 27 it is said three times over. The word tells us God alone is acting. It does not by itself settle how.', '#/study/create'],
+ tracks: ['About dinosaur and human tracks', 'The best-known example is the Paluxy River in Texas. The claim that human prints lie beside dinosaur tracks there is widely rejected. Answers in Genesis, a young Earth ministry, is cautious too: it says the site may or may not have had human tracks.', 'https://answersingenesis.org/dinosaurs/footprints/paluxy-river-tracks-in-texas-spotlight/'],
+ joshua: ['Joshua 24:7', 'The talk uses this verse to show “day” can mean a season. The Hebrew there is plural, “many days”, so it is not an example of one yom meaning 40 years. Genesis 2:4 is the example scholars usually give.', 'https://biblehub.com/interlinear/joshua/24.htm'],
+ gapflood: ['Which flood?', 'In gap theory the fossils belong to an earlier world, judged before Adam. Some call that “Lucifer’s flood”. It is not Noah’s Flood. In the talk: the dinosaurs lived in the gap and died out before man.', 'https://www.blueletterbible.org/faq/don_stewart/don_stewart_654.cfm'],
+ peter: ['The reference', 'The handwritten sheet says 2 Peter 2:8. The verse is 2 Peter 3:8, as it is given in the talk. It echoes Psalm 90:4.', 'https://biblehub.com/2_peter/3-8.htm'],
+ compton: ['Where this comes from', 'These words were printed in the Chicago Daily News on 12 April 1936. Compton won the 1927 Nobel Prize in physics and was a Presbyterian elder.', 'https://www.doesgodexist.org/JulAug08/Nobel-Compton.html']
+};
+
+/* Genesis 1:1-2:3, Berean Standard Bible (public domain since 30 April 2023, berean.bible/terms.htm). */
+const GENESIS = [
+[
+"The beginning",
+[
+[
+"1:1",
+"In the beginning God created the heavens and the earth."
+],
+[
+"1:2",
+"Now the earth was formless and void, and darkness was over the surface of the deep. And the Spirit of God was hovering over the surface of the waters."
+]
+]
+],
+[
+"Day one",
+[
+[
+"1:3",
+"And God said, “Let there be light,” and there was light."
+],
+[
+"1:4",
+"And God saw that the light was good, and He separated the light from the darkness."
+],
+[
+"1:5",
+"God called the light “day,” and the darkness He called “night.” And there was evening, and there was morning—the first day."
+]
+]
+],
+[
+"Day two",
+[
+[
+"1:6",
+"And God said, “Let there be an expanse between the waters, to separate the waters from the waters.”"
+],
+[
+"1:7",
+"So God made the expanse and separated the waters beneath it from the waters above. And it was so."
+],
+[
+"1:8",
+"God called the expanse “sky.” And there was evening, and there was morning—the second day."
+]
+]
+],
+[
+"Day three",
+[
+[
+"1:9",
+"And God said, “Let the waters under the sky be gathered into one place, so that the dry land may appear.” And it was so."
+],
+[
+"1:10",
+"God called the dry land “earth,” and the gathering of waters He called “seas.” And God saw that it was good."
+],
+[
+"1:11",
+"Then God said, “Let the earth bring forth vegetation: seed-bearing plants and fruit trees, each bearing fruit with seed according to its kind.” And it was so."
+],
+[
+"1:12",
+"The earth produced vegetation: seed-bearing plants according to their kinds and trees bearing fruit with seed according to their kinds. And God saw that it was good."
+],
+[
+"1:13",
+"And there was evening, and there was morning—the third day."
+]
+]
+],
+[
+"Day four",
+[
+[
+"1:14",
+"And God said, “Let there be lights in the expanse of the sky to distinguish between the day and the night, and let them be signs to mark the seasons and days and years."
+],
+[
+"1:15",
+"And let them serve as lights in the expanse of the sky to shine upon the earth.” And it was so."
+],
+[
+"1:16",
+"God made two great lights: the greater light to rule the day and the lesser light to rule the night. And He made the stars as well."
+],
+[
+"1:17",
+"God set these lights in the expanse of the sky to shine upon the earth,"
+],
+[
+"1:18",
+"to preside over the day and the night, and to separate the light from the darkness. And God saw that it was good."
+],
+[
+"1:19",
+"And there was evening, and there was morning—the fourth day."
+]
+]
+],
+[
+"Day five",
+[
+[
+"1:20",
+"And God said, “Let the waters teem with living creatures, and let birds fly above the earth in the open expanse of the sky.”"
+],
+[
+"1:21",
+"So God created the great sea creatures and every living thing that moves, with which the waters teemed according to their kinds, and every winged bird after its kind. And God saw that it was good."
+],
+[
+"1:22",
+"Then God blessed them and said, “Be fruitful and multiply and fill the waters of the seas, and let birds multiply on the earth.”"
+],
+[
+"1:23",
+"And there was evening, and there was morning—the fifth day."
+]
+]
+],
+[
+"Day six",
+[
+[
+"1:24",
+"And God said, “Let the earth bring forth living creatures according to their kinds: livestock, land crawlers, and beasts of the earth according to their kinds.” And it was so."
+],
+[
+"1:25",
+"God made the beasts of the earth according to their kinds, the livestock according to their kinds, and everything that crawls upon the earth according to its kind. And God saw that it was good."
+],
+[
+"1:26",
+"Then God said, “Let Us make man in Our image, after Our likeness, to rule over the fish of the sea and the birds of the air, over the livestock, and over all the earth itself and every creature that crawls upon it.”"
+],
+[
+"1:27",
+"So God created man in His own image; in the image of God He created him; male and female He created them."
+],
+[
+"1:28",
+"God blessed them and said to them, “Be fruitful and multiply, and fill the earth and subdue it; rule over the fish of the sea and the birds of the air and every creature that crawls upon the earth.”"
+],
+[
+"1:29",
+"Then God said, “Behold, I have given you every seed-bearing plant on the face of all the earth, and every tree whose fruit contains seed. They will be yours for food."
+],
+[
+"1:30",
+"And to every beast of the earth and every bird of the air and every creature that crawls upon the earth—everything that has the breath of life in it—I have given every green plant for food.” And it was so."
+],
+[
+"1:31",
+"And God looked upon all that He had made, and indeed, it was very good. And there was evening, and there was morning—the sixth day."
+]
+]
+],
+[
+"Day seven",
+[
+[
+"2:1",
+"Thus the heavens and the earth were completed in all their vast array."
+],
+[
+"2:2",
+"And by the seventh day God had finished the work He had been doing; so on that day He rested from all His work."
+],
+[
+"2:3",
+"Then God blessed the seventh day and sanctified it, because on that day He rested from all the work of creation that He had accomplished."
+]
+]
+]
+];
+
+/* The study library. Every scholar's point is a paraphrase of a page that was opened during the
+   research (December 2026), with a link to it. Views: Y young Earth, O old Earth, D intelligent design,
+   L reads the days as God's workdays or leaves their length open, C a classic voice, '' not stated. */
+const VIEWS = { Y: 'Young Earth', O: 'Old Earth', D: 'Intelligent design', L: 'Length left open', G: 'Gap theory', C: 'Early church and Reformation' };
+const PEOPLE = {
+ craig: ['William Lane Craig', 'PhD Birmingham, DTheol Munich. Emeritus professor of philosophy, Talbot School of Theology', 'O'],
+ ross: ['Hugh Ross', 'PhD astronomy, Toronto. Founder of Reasons to Believe', 'O'],
+ rana: ['Fazale Rana', 'PhD chemistry, Ohio University. President of Reasons to Believe', 'O'],
+ meyer: ['Stephen Meyer', 'PhD philosophy of science, Cambridge. Discovery Institute', 'D'],
+ richards: ['Jay Richards', 'PhD Princeton Seminary. Senior Fellow, Discovery Institute', 'D'],
+ faulkner: ['Danny Faulkner', 'PhD astronomy, Indiana. Taught for 26 years at the University of South Carolina Lancaster', 'Y'],
+ lisle: ['Jason Lisle', 'PhD astrophysics, Colorado. Founder of the Biblical Science Institute', 'Y'],
+ wise: ['Kurt Wise', 'PhD paleontology, Harvard. Truett McConnell University', 'Y'],
+ mross: ['Marcus Ross', 'Paleontologist writing for Answers in Genesis', 'Y'],
+ lennox: ['John Lennox', 'Emeritus Professor of Mathematics, Oxford', ''],
+ tour: ['James Tour', 'Professor of Chemistry, Rice University', ''],
+ barnett: ['Tim Barnett', 'Speaker and writer, Stand to Reason', ''],
+ poythress: ['Vern Poythress', 'PhD mathematics, Harvard; ThD. Westminster Theological Seminary', 'L'],
+ mccabe: ['Robert McCabe', 'Professor of Old Testament, Detroit Baptist Theological Seminary', 'Y'],
+ mortenson: ['Terry Mortenson', 'PhD history of geology, Coventry; MDiv Trinity Evangelical. Answers in Genesis', 'Y'],
+ derouchie: ['Jason DeRouchie', 'Research Professor of Old Testament, Midwestern Baptist Theological Seminary', 'Y'],
+ boyd: ['Steven Boyd', 'Professor of Bible, The Master’s College', 'Y'],
+ archer: ['Gleason Archer', 'Professor of Old Testament, Trinity Evangelical Divinity School', 'O'],
+ collinsj: ['C. John Collins', 'PhD Liverpool. Professor of Old Testament, Covenant Seminary; Old Testament editor, ESV Study Bible', 'L'],
+ grudem: ['Wayne Grudem', 'Distinguished Research Professor Emeritus, Phoenix Seminary', 'O'],
+ waltke: ['Bruce Waltke', 'Old Testament scholar; taught at Westminster Seminary', 'L'],
+ copan: ['Paul Copan', 'Philosopher and theologian, Palm Beach Atlantic University', ''],
+ gentry: ['Peter Gentry', 'Professor of Old Testament, Southern Baptist Theological Seminary', ''],
+ phillips: ['Richard Phillips', 'Pastor and council member, The Gospel Coalition', ''],
+ csb: ['CSB Study Bible', 'Study notes on Genesis 1', ''],
+ ligonier: ['Ligonier Ministries', 'Teaching ministry founded by R. C. Sproul', ''],
+ whitcomb: ['John Whitcomb', 'ThD. Taught at Grace Theological Seminary, 1951 to 1990', 'Y'],
+ irons: ['Lee Irons', 'Bible scholar, writing for the Christian Research Institute', 'L'],
+ stewart: ['Don Stewart', 'Bible teacher and author, Blue Letter Bible', ''],
+ scofield: ['C. I. Scofield', 'Editor of the Scofield Reference Bible, 1909', 'G'],
+ custance: ['Arthur Custance', '1910 to 1985. Scientist with an MA in Hebrew and Greek', 'G'],
+ keller: ['Tim Keller', 'Founding pastor, Redeemer Presbyterian Church, New York', ''],
+ zaspel: ['Fred Zaspel', 'Pastor and theologian, writing on B. B. Warfield', ''],
+ mohler: ['Albert Mohler', 'President, Southern Baptist Theological Seminary', 'Y'],
+ ortlund: ['Gavin Ortlund', 'PhD. Pastor and theologian, author of Finding the Right Hills to Die On', ''],
+ emadi: ['Samuel Emadi', 'PhD. Pastor', 'Y'],
+ piper: ['John Piper', 'Pastor and founder of Desiring God', ''],
+ basil: ['Basil of Caesarea', '330 to 379. Bishop, preached nine sermons on the six days', 'C'],
+ augustine: ['Augustine of Hippo', '354 to 430. Bishop and theologian', 'C'],
+ aquinas: ['Thomas Aquinas', '1225 to 1274. Theologian', 'C'],
+ calvin: ['John Calvin', '1509 to 1564. Reformer and Bible commentator', 'C']
+};
+const PO = 'https://frame-poythress.org/wp-content/uploads/2021/10/Poythress-Vern-Interpreting-Eden-A-Guide-To-Faithfully-Reading-And-Understanding-Genesis-1-3.pdf';
+const PCA = 'https://reasons.org/?p=13255', DR = 'https://christoverall.com/?p=9502', AR = 'https://reasons.org/christianity/bible/reading-between-the-fossil-lines', CSB = 'https://www.biblestudytools.com/commentaries/csb-study-bible/genesis-1.html';
+const GROUPS = [
+ ['science', 'Science and the Creator', 'What the evidence can say, and where it stops'],
+ ['genesis', 'Genesis 1 up close', 'The words, the days and what they teach'],
+ ['views', 'The four branches', 'Each view in the words of those who know it'],
+ ['trunk', 'Holding the trunk', 'What believers share, and how to talk about the rest']
+];
+/* v verse, b body, w voices [person, point, work, link], d where believers differ, c a caution, f full topic link */
+const ARTICLES = [
+ { id: 'allies', g: 'science', t: 'Are science and faith at war?', s: 'Modern science grew up among people who expected an orderly world because they believed in an orderly God.', topics: ['signpost', 'scientists'],
+  v: ['Psalm 111:2', 'Great are the works of the LORD; they are pondered by all who delight in them.'],
+  b: ['To do science at all, you have to expect that nature follows rules, that those rules hold everywhere, and that a human mind can find them. Science cannot prove those things. It starts from them.', 'Many of the first modern scientists had a reason to expect them. A wise God made the world freely, so you had to go and look at what he had done. And he made people in his image, so they could understand some of it.', 'That does not mean Christianity was the only cause of modern science. It does mean the two were never natural enemies.'],
+  w: [['meyer', 'Belief in creation helped drive early science: nature was orderly because of its maker, and had to be studied because he was free to make it as he liked.', 'How Christianity Gave Rise to Modern Science', 'https://www.crossway.org/articles/how-christianity-gave-rise-to-modern-science/'], ['poythress', 'Scientific laws look a good deal like God’s own word: they hold in all places and times, they cannot be seen, and they can be put into language. Every scientist leans on them.', 'Why Scientists Must Believe in God, 2003', 'https://frame-poythress.org/poythress_articles/2003Why.htm'], ['lennox', 'Science explains how things work. It was never able to answer every question worth asking, such as why there is anything at all.', 'Can Science Explain Everything?, 2019', 'https://www.johnlennox.org/']] },
+ { id: 'scientists', g: 'science', t: 'Scientists who worshipped', s: 'A closer look at the names on the worksheet.', topics: ['scientists'],
+  b: ['**Nicolaus Copernicus** put the sun at the centre. He served as a canon of the Catholic church.', '**Galileo Galilei** found the moons of Jupiter in 1610 and remained a Catholic all his life.', '**Johannes Kepler**, a Lutheran, trained for the ministry before he found the laws of planetary motion.', '**Francis Bacon**, an Anglican, argued for testing ideas by experiment.', '**Blaise Pascal** had a night in 1654 when he met God so powerfully that he sewed his record of it into his coat.', '**Robert Boyle**, a founder of chemistry, learned biblical languages, paid for Bible translations and left money for lectures defending the faith.', '**Isaac Newton** wrote more on the Bible and theology than on science. He privately rejected the Trinity, so his beliefs were not orthodox.', '**James Clerk Maxwell**, who joined light, electricity and magnetism, was a Presbyterian elder. At eight he could recite Psalm 119.', '**Lord Kelvin**, of the temperature scale, was a devout Christian who attended chapel daily.', '**Charles Walcott** discovered the Burgess Shale fossils in 1909 and led the Smithsonian.', '**Arthur Compton**, Nobel Prize winner in 1927, was a Presbyterian elder.', '**John Polkinghorne** gave up his physics chair at Cambridge to become a priest.', '**Francis Collins** was an atheist until, as a young doctor, he read C. S. Lewis’s Mere Christianity. He went on to lead the Human Genome Project.'],
+  c: 'These men and women did not all read Genesis the same way. Several of the recent ones accept evolution. The list shows that science does not rule out faith. It does not settle which branch is right.' },
+ { id: 'beginning', g: 'science', t: 'A universe with a beginning', s: 'For centuries science assumed the universe had always been here. The Bible’s first three words said otherwise.', topics: ['beginning', 'age'],
+  v: ['Genesis 1:1', 'In the beginning God created the heavens and the earth.'],
+  b: ['In 1927 Georges Lemaître, a physicist and a Catholic priest, worked out that the universe is expanding. In 1929 Edwin Hubble published the measurements. Run the expansion backwards and you come to a starting point.', 'Christian thinkers have long made a simple argument from that. Whatever begins to exist has a cause. The universe began to exist. So the universe has a cause.', 'That does not get you all the way to the God of the Bible. It gets you to the door: something, or someone, outside the universe brought it into being.'],
+  w: [['craig', 'Both philosophy and the evidence from the stars point to a universe that began, and so to a cause beyond it.', 'The Kalam Cosmological Argument', 'https://www.reasonablefaith.org/writings/popular-writings/existence-nature-of-god/the-kalam-cosmological-argument'], ['lisle', 'The Big Bang and Genesis both have a beginning, but they do not tell the same story. The order of events is different.', 'A Big Bang?', 'https://biblicalscienceinstitute.com/apologetics/a-big-bang-part-1/'], ['faulkner', 'Rejects the Big Bang because he finds it conflicts with Scripture, and points out that the model keeps changing. He does accept that the universe is expanding.', 'Morphing Astronomical Models', 'https://answersingenesis.org/blogs/danny-faulkner/2016/10/21/morphing-astronomical-models/']],
+  d: 'Old Earth believers often welcome the Big Bang as a sign of a beginning. Young Earth believers agree there was a beginning but reject the timescale and order.', c: 'Lemaître himself asked people not to use his theory as proof of Genesis. He let each speak for itself.' },
+ { id: 'cause', g: 'science', t: 'What caused the beginning?', s: 'If space, time and matter all began, their cause cannot be made of any of them.', topics: ['questions'],
+  v: ['Hebrews 11:3', 'By faith we understand that the universe was formed at God’s command, so that what is seen was not made out of what was visible.'],
+  b: ['Science studies how one state of nature leads to the next. The beginning of nature is a different kind of question, because there is no earlier state to study.', 'So think about what such a cause would have to be like. It would be outside space and outside time. It would not be physical. It would be very powerful. And if it could start a universe when nothing forced it to, it looks less like a force and more like someone who chose.'],
+  w: [['craig', 'The cause of all space and time must itself be beyond them, without a beginning, and is best understood as personal.', 'Creation Ex Nihilo: Theology and Science', 'https://www.reasonablefaith.org/writings/popular-writings/existence-nature-of-god/creation-ex-nihilo-theology-and-science'], ['ross', 'Tests of space and time at the smallest scales support a universe that began, and so a cause beyond it.', 'Quantum Gravity Constraints Affirm Cosmic Creator', 'https://reasons.org/explore/blogs/todays-new-reason-to-believe/quantum-gravity-constraints-affirm-cosmic-creator'], ['faulkner', 'Genesis teaches a real beginning. But causes come before their effects, so he doubts that this kind of reasoning can be carried back past the start of time.', 'William Lane Craig and the Origin of the Universe', 'https://answersingenesis.org/big-bang/william-lane-craig-origin-universe/']],
+  c: 'This is an argument from reason, not a laboratory result. Faith rests on what God has said. Arguments like this show that faith is reasonable.' },
+ { id: 'life', g: 'science', t: 'How did life begin?', s: 'Even the simplest cell runs on written instructions. No one has shown how chemicals could write them.', topics: ['questions'],
+  v: ['Genesis 2:7', 'Then the LORD God formed man from the dust of the ground and breathed the breath of life into his nostrils, and the man became a living being.'],
+  b: ['As the talk explains, a living cell needs DNA, RNA and proteins, and each depends on the others. DNA carries instructions for making proteins, but it takes proteins to read them.', 'In the laboratory, chemists have made some of the building blocks. Getting from there to a working cell is another matter, and it remains unsolved.'],
+  w: [['meyer', 'DNA works like a written code. In all our experience, information of that kind comes from a mind.', 'Signature in the Cell', 'https://stephencmeyer.org/2012/05/21/signature-in-the-cell-dna-enigma/'], ['tour', 'As a chemist who builds molecules, he says plainly that no one knows how life’s molecules could have formed and assembled themselves. He makes no argument about God here.', 'An Open Letter to My Colleagues', 'https://inference-review.com/article/an-open-letter-to-my-colleagues'], ['rana', 'The careful steps chemists must take in the lab show how much an intelligent agent is needed.', 'A Case for Intelligent Design', 'https://reasons.org/creation/life/a-case-for-intelligent-design-part-4-of-4']],
+  c: '“Unsolved” is not the same as “impossible”. If scientists learn more about the chemistry, God is still its author.' },
+ { id: 'tuning', g: 'science', t: 'A universe set for life', s: 'Change a few of nature’s settings slightly and no one would be here to notice.', topics: ['questions'],
+  v: ['Isaiah 45:18', 'He did not create it to be empty, but formed it to be inhabited.'],
+  b: ['The strength of the forces of nature, and the energy of empty space, seem to be set within narrow ranges. The best-known case is the energy that drives the universe’s expansion. It appears to be balanced to about one part in a 1 followed by 120 zeros.', 'Closer to home, if Earth were about 5% nearer the sun it could overheat as Venus did. Some 20% farther out, it could freeze.', 'There are three broad explanations: it had to be this way, it was luck, or it was meant. Christians find the third the most natural.'],
+  w: [['richards', 'Gathers the fine-tuned features of the universe into one list, from the laws of physics down to our planet.', 'List of Fine-Tuning Parameters', 'https://scienceandculture.com/i/fine-tuning-parameters/'], ['craig', 'Necessity and chance do not explain the fine-tuning well. Design does.', 'Defenders podcast: The Teleological Argument', 'https://www.reasonablefaith.org/podcasts/defenders-podcast-series-3'], ['faulkner', 'Encourages young Earth astronomers to use the argument, with care about the numbers.', 'The Current State of Creation Astronomy', 'https://www.icr.org/i/pdf/technical/The-Current-State-of-Creation-Astronomy.pdf']],
+  c: 'Use a few well-supported examples rather than long lists of odds multiplied together. The numbers change as science does.' },
+ { id: 'secondlaw', g: 'science', t: 'A clock that is winding down', s: 'The second law of thermodynamics says the universe is running out of usable energy. So it cannot have been running forever.', topics: ['questions'],
+  v: ['Psalm 102:25–26', 'In the beginning You laid the foundations of the earth, and the heavens are the work of Your hands. They will perish, but You remain; they will all wear out like a garment.'],
+  b: ['Hot things cool. Batteries drain. Taken as a whole, the universe’s usable energy is always being spent. This is the speaker’s own field.', 'Now run the film backwards. If the universe had been here for an endless past, it would have run down long ago. It has not. So it had a start, and at the start it was wound up.'],
+  w: [['lisle', 'The second law shows the universe is not infinitely old. He also warns Christians not to claim that the law makes evolution impossible, since order can increase in one place when energy flows in.', 'The Second Law of Thermodynamics', 'https://biblicalscienceinstitute.com/apologetics/the-second-law-of-thermodynamics/'], ['faulkner', 'The second law is part of how God made the world work. It should not be treated as a result of the fall.', 'The Second Law of Thermodynamics and the Curse', 'https://answersresearchjournal.org/second-law-thermodynamics-curse/']],
+  c: 'Answers in Genesis lists “the second law began at the fall” among arguments Christians should stop using. Adam needed to digest food and feel the sun’s warmth before he ever sinned.' },
+ { id: 'chance', g: 'science', t: 'What are the odds?', s: 'Chance alone is a poor explanation even for one small protein.', topics: ['questions'],
+  v: ['Psalm 139:14', 'I praise You, for I am fearfully and wonderfully made. Marvelous are Your works, and I know this very well.'],
+  b: ['A protein is a chain of amino acids that must be in a workable order, like letters in a sentence. Most orders do nothing.', 'Stephen Meyer works through one modest protein of 150 parts. He puts the odds of getting a working one by pure chance at about one in a 1 followed by 164 zeros. There are far fewer atoms than that in the whole visible universe.'],
+  w: [['barnett', 'Explains the protein calculation step by step in plain language.', 'Building a Protein by Chance', 'https://www.str.org/w/building-a-protein-by-chance'], ['rana', 'Believes life was designed, but cautions that the usual probability argument is a weak way to say so.', 'Intelligent Design: The Right Conclusion, but the Wrong Reasons', 'https://reasons.org/explore/publications/articles/intelligent-design-the-right-conclusion-but-the-wrong-reasons']],
+  c: 'Say “by chance alone”. Most scientists who study this do not think it happened by chance alone. They look for natural processes that would change the odds, so the honest question is whether such a process exists.' },
+ { id: 'microMacro', g: 'science', t: 'Small changes and large ones', s: 'Every view on the tree accepts small changes. The question is how far they can go.', topics: ['evolution', 'darwin'],
+  v: ['Genesis 1:25', 'God made the beasts of the earth according to their kinds, the livestock according to their kinds, and everything that crawls upon the earth according to its kind. And God saw that it was good.'],
+  b: ['Beaks lengthen. Dogs come in hundreds of breeds. No one on any branch disputes this.', 'The disagreement is over whether the same process, given enough time, could turn one kind of creature into another, all the way from a single cell to you.'],
+  w: [['rana', 'What has been seen in experiments is small change within a kind. Seeing that is not the same as seeing the larger claim.', 'Evolution: Seeing Isn’t Believing', 'https://reasons.org/explore/publications/articles/evolution-seeing-isn-t-believing'], ['meyer', 'In the Cambrian rocks many major animal groups appear quite suddenly, without the string of ancestors Darwin hoped would be found.', 'Darwin’s Doubt, 2013', 'https://stephencmeyer.org/2013/06/18/a-precis-of-darwins-doubt/'], ['wise', 'Reads those same rocks as creatures buried early in Noah’s Flood.', 'One of Life’s Unexpected Explosions', 'https://answersingenesis.org/fossils/fossil-record/one-lifes-unexpected-explosion/'], ['mross', 'Warns fellow young Earth believers against saying there are no transitional fossils. There are puzzling ones, and honesty about them matters.', 'God of the Gaps', 'https://answersingenesis.org/fossils/fossil-record/god-of-the-gaps/']],
+  d: 'Young Earth and old Earth creationists both reject common ancestry for all life, and disagree about time. Theistic evolutionists accept it as God’s method.', c: 'Answers in Genesis prefers to speak of change “within created kinds”, because “micro” and “macro” can sound like two sizes of the same thing.' },
+ { id: 'darwin', g: 'science', t: 'What Darwin believed', s: 'He was neither the villain nor the atheist he is often made out to be.', topics: ['darwin', 'scientists'],
+  b: ['As a young man Charles Darwin studied at Cambridge with the church in mind. His faith faded over the years. In 1879 he told a correspondent that he had never been an atheist, and that “agnostic” was generally the best word for him.', 'His wife Emma was a serious believer, from a Unitarian family. She worried about where his doubts would leave them in eternity, and told him so in a letter he kept.', 'The Origin of Species speaks of a Creator several times. In later editions Darwin quoted a clergyman, Charles Kingsley, who thought it just as noble to believe that God made creatures able to develop.', 'The speaker’s advice holds up well: you can question the theory without attacking the man.'],
+  l: [['Darwin’s 1879 letter', 'https://www.darwinproject.ac.uk/letter/DCP-LETT-12041.xml'], ['Kingsley’s 1859 letter', 'https://www.darwinproject.ac.uk/letter/DCP-LETT-2534.xml']] },
+ { id: 'lucy', g: 'science', t: 'Thinking about Lucy', s: 'What was found, what was filled in, and how creationists read her.', topics: ['lucy', 'timeline'],
+  b: ['Lucy is a partial skeleton found at Hadar, Ethiopia, in 1974. About 40% of the skeleton was recovered, a remarkable amount for something so old. The skull was mostly missing, and museum models fill in the rest.', 'More fossils of the same species have been found since, so today’s models rest on more than Lucy alone. Most scientists see a creature that walked upright and had an ape-sized brain.', 'Many creationists agree that Lucy was a real and interesting animal, and see an extinct kind of ape, not an ancestor. The speaker’s question is a good one to carry into any museum: which parts were found, and which parts are a best guess?'],
+  l: [['Lucy, a young Earth view', 'https://answersingenesis.org/human-evolution/lucy/lucy-isnt-the-missing-link/'], ['Lucy, the find and the fossils', 'https://en.wikipedia.org/wiki/Lucy_(Australopithecus)']] },
+
+ { id: 'formless', g: 'genesis', t: 'Formless and empty', s: 'Genesis 1 begins with a world without shape and without life, and then God gives it both.', topics: ['days', 'genesis'],
+  v: ['Genesis 1:2', 'Now the earth was formless and void, and darkness was over the surface of the deep. And the Spirit of God was hovering over the surface of the waters.'],
+  b: ['The Hebrew is tohu wabohu: unshaped and unfilled. The six days answer both words. In days one to three God forms the spaces. In days four to six he fills them.'],
+  x: [['Formed', 'Filled'], [['Day 1: light and dark', 'Day 4: sun, moon and stars'], ['Day 2: sky and sea', 'Day 5: birds and fish'], ['Day 3: land and plants', 'Day 6: animals and people']]],
+  w: [['poythress', 'Verse 2 is an early, unfinished stage that God himself made. By 2:1 the world is both formed and filled.', 'Interpreting Eden, 2019', PO], ['mccabe', 'Agrees the days pair up, but says the pattern does not make them any less real days.', 'A Critique of the Framework Interpretation', 'https://answersingenesis.org/creationism/old-earth/critique-of-the-framework-interpretation-of-creation-1-of-2/'], ['waltke', 'Reads verse 1 as a title over the whole chapter. He is clear that matter is not eternal.', 'The First Seven Days', 'https://www.christianitytoday.com/1988/08/first-seven-days/']],
+  c: 'The pattern is really there. What it proves about the length of the days is debated, so enjoy it as a pattern.' },
+ { id: 'sevendays', g: 'genesis', t: 'The seven days, one by one', s: 'What Israel would have heard, surrounded by nations that worshipped the sun, the sea and the soil.', topics: ['days', 'genesis'],
+  b: ['**Day one, light.** Light comes before any sun is mentioned. Life and light depend on God first.', '**Day two, sky.** God divides the waters above from the waters below, described just as a person standing on the earth would see them.', '**Day three, land and plants.** The ground produces because God tells it to. There is no “mother earth”; there is a Father who speaks.', '**Day four, lights.** The sun and moon are not even named, only called the greater and lesser lights. Israel’s neighbours worshipped them. Genesis makes them lamps.', '**Day five, sea and sky.** The great sea creatures, which others feared as gods, are simply things God made. Here comes the Bible’s first blessing.', '**Day six, animals and people.** This day gets the most space of all. Only people are made in God’s image, and only now is everything called very good.', '**Day seven, rest.** God stops because the work is complete, not because he is tired.'],
+  w: [['ligonier', 'The sun and moon may be left unnamed because their Hebrew names were close to those of pagan gods.', 'Two Great Lights', 'https://learn.ligonier.org/devotionals/two-great-lights'], ['csb', 'The word “create” returns for the great sea creatures. God is master of the thing the nations feared most.', 'Notes on Genesis 1', CSB], ['derouchie', 'The space given to day six, and the words “very good”, show where the chapter has been heading: people made in God’s image.', 'Our Young Earth', DR], ['poythress', 'God’s rest means his creating was finished. The weekly Sabbath is a taste of the rest to come.', 'Interpreting Eden, 2019', PO]],
+  d: 'Day seven has no “evening and morning”. Gleason Archer takes that as a sign that God’s seventh day is still going on, so the days may be long. Robert McCabe says the phrase stops simply because the creating has stopped.' },
+ { id: 'create', g: 'genesis', t: 'Create, make and form', s: 'Three Hebrew words for God at work, and what each one can carry.', topics: ['create'],
+  b: ['**Bara, create.** In the Bible only God does this. It appears in Genesis 1 at three moments: the heavens and the earth (verse 1), the living creatures of the sea and air (verse 21), and people (verse 27, where it is said three times).', '**Asah, make.** An everyday word. God does it, and so do we.', '**Yatsar, form.** A potter’s word. God forms Adam from the dust in Genesis 2:7.', 'The three moments of bara are striking. The speaker sees matter, then life, then the soul. Others notice the pattern too, and it is a helpful way to remember the chapter.'],
+  w: [['mortenson', 'Bara does not always mean “out of nothing”: Adam came from dust and Eve from a rib. Both bara and asah are used for making man in verses 26 and 27. The context has to decide.', 'Did God Create (Bara) or Make (Asah) in Genesis 1?', 'https://answersingenesis.org/genesis/did-god-create-bara-or-make-asah-in-genesis-1/'], ['csb', 'Marks the three places where bara is used in the chapter.', 'Notes on Genesis 1', CSB]],
+  c: 'Some have used the three uses to say that only those three moments were miracles and the rest took ages. The word alone does not show that, and the speaker does not say it.' },
+ { id: 'nothing', g: 'genesis', t: 'Out of nothing', s: 'God had no raw materials. He spoke, and there was something.', topics: ['create', 'which'],
+  v: ['Colossians 1:16', 'For in Him all things were created, things in heaven and on earth, visible and invisible, whether thrones or dominions or rulers or authorities. All things were created through Him and for Him.'],
+  b: ['People build out of what is already there. God did not. Christians call this creatio ex nihilo, creation out of nothing.', 'Genesis 1:1 points this way, and the New Testament makes it plain. John 1:3 says that without Christ nothing was made that has been made. Hebrews 11:3 says that what we see did not come from anything we could have seen.', 'This is the trunk of the tree. It means nothing is as old as God, nothing rivals him, and everything you can touch is a gift.'],
+  w: [['copan', 'The teaching is biblical, not an idea the church added later. If “all things” were made through Christ, there is no room for matter that was simply always there.', 'Is Creatio Ex Nihilo a Post-Biblical Invention?, Trinity Journal, 1996', 'https://www.gospelstudies.org.uk/earlychurch/pdf/tj/17-1_077.pdf'], ['craig', 'With Copan, defends creation from nothing from Scripture, philosophy and science.', 'Creation out of Nothing, 2004', 'https://www.thegospelcoalition.org/themelios/review/creation-out-of-nothing-a-biblical-philosophical-and-scientific-exploration/']] },
+ { id: 'yom', g: 'genesis', t: 'How long is a day?', s: 'The Hebrew word yom can mean daylight, a full day, or “the time when”. Most of the debate turns on it.', topics: ['young', 'dayage', 'gap'],
+  v: ['Genesis 1:5', 'God called the light “day,” and the darkness He called “night.” And there was evening, and there was morning—the first day.'],
+  b: ['Yom appears about 2,300 times in the Old Testament, and most of the time it means an ordinary day. Genesis 1:5 uses it twice in one verse with two meanings: first the daylight, then the whole day.', 'In Genesis 2:4 it covers the whole of creation: “in the day that the LORD God made them.” Here is how each side weighs the evidence.'],
+  x: [['Ordinary days', 'Longer days'], [['“Evening and morning” with a number nearly always marks an ordinary day', 'The phrase marks each stage as complete'], ['Longer meanings appear only in set phrases', 'Genesis 2:4 shows yom can cover a long time'], ['Exodus 20:11 bases our week on God’s week', 'God’s week is a pattern for ours, not a copy'], ['It is the plain first reading', 'A great deal happens on day six']]],
+  w: [['mccabe', 'With a number, and with evening and morning, yom means a normal day. He notes a couple of possible exceptions among the prophets.', 'A Defense of Literal Days in the Creation Week', 'https://dbts.edu/wp-content/uploads/2025/10/A-Defense-of-Literal-Days-in-the-Creation-Week-McCabe.pdf'], ['archer', 'Adam named the animals, learned he was alone and received Eve, all on day six. That sounds like more than 24 hours.', 'Encyclopedia of Bible Difficulties, 1982', AR], ['poythress', 'Our work week is like God’s, but Scripture does not say the two are the same length.', 'Interpreting Eden, 2019', PO]],
+  c: '2 Peter 3:8, “a day is like a thousand years”, is about God’s patience. It shows that time is different for God. It is not a formula for doing sums with Genesis 1.' },
+ { id: 'image', g: 'genesis', t: 'Made in God’s image', s: 'The high point of the chapter, and the reason every person matters.', topics: ['days', 'create'],
+  v: ['Genesis 1:27', 'So God created man in His own image; in the image of God He created him; male and female He created them.'],
+  b: ['Kings in the ancient world set up images of themselves in far-off lands to say, “This is mine.” God filled his world with living images.', 'To bear his image is to be like him in some ways, to belong to him like a child, and to care for the earth on his behalf. It is something you are before it is anything you do. Babies have it, and so does everyone you disagree with.'],
+  w: [['gentry', '“Likeness” points to being like a child of God. “Image” points to serving as his royal representative. Ruling the earth is the result of the image, not the image itself.', 'Essay for the Council on Biblical Manhood and Womanhood, 2020', 'https://cbmw.org/?p=53882'], ['phillips', 'Brings together our reason and spirit, our work of ruling for God, and our fellowship with him and each other.', 'Man as the Image of God', 'https://www.thegospelcoalition.org/essay/man-as-the-image-of-god/']] },
+ { id: 'landproduce', g: 'genesis', t: '“Let the land produce”', s: 'Genesis 1:24 has God commanding the land. Verse 25 says God made the animals. Read them together.', topics: ['create', 'theistic'],
+  v: ['Genesis 1:24', 'And God said, “Let the earth bring forth living creatures according to their kinds: livestock, land crawlers, and beasts of the earth according to their kinds.” And it was so.'],
+  b: ['The command is indirect. God tells the land to bring forth, as he told it to grow plants on day three. Some believers see room here for God to work through a process.', 'The next verse guards the other side: “God made the beasts of the earth.” However it happened, the land had no power of its own.'],
+  w: [['craig', 'The wording may hint at natural causes, and Genesis does not say how God did it. That leaves the question open. It does not make evolution true.', 'Defenders podcast: Creation and Evolution', 'https://www.reasonablefaith.org/podcasts/defenders-podcast-series-2/s2-doctrine-of-christ/creation-and-evolution-part-14'], ['grudem', 'God speaks and living things appear at once. He thinks that rules out a long natural process.', 'As discussed by Answers in Genesis', 'https://answersingenesis.org/creationism/old-earth/wayne-grudem-inconsistent-opposition-theistic-evolution/']],
+  c: 'This verse on its own neither proves nor rules out a process.' },
+ { id: 'poem', g: 'genesis', t: 'Poem or history?', s: 'Genesis 1 is beautifully shaped, and its grammar is the grammar of storytelling.', topics: ['theistic', 'genesis'],
+  b: ['Hebrew poetry works in balanced pairs of lines, as in the Psalms. Genesis 1 does not. It moves forward the way Hebrew history does: and God said, and it was so, and there was evening.', 'At the same time it is more patterned than ordinary history, with its repeated phrases and its seven days. Something can be carefully shaped and still be true.'],
+  w: [['boyd', 'Compared the verbs in 97 Old Testament passages, some story and some poetry. By that test Genesis 1 falls clearly on the side of story.', 'The Biblical Hebrew Creation Account, 2004', 'https://www.icr.org/article/24/'], ['collinsj', 'Calls it exalted prose: real events, told in an elevated style. The length of the days is not its main point.', 'Genesis 1–4, 2006', 'https://solamedia.org/articles/genesis-1-4-a-linguistic-literary-and-theological-commentary-by-john-collins/']],
+  c: 'Showing that Genesis 1 is narrative does not by itself settle how long the days were. Scholars on both sides agree it is narrative.' },
+ { id: 'death', g: 'genesis', t: 'Adam, and death before the fall', s: 'Romans 5:12 is the verse every branch has to answer.', topics: ['young', 'dayage', 'gap', 'theistic'],
+  v: ['Romans 5:12', 'Therefore, just as sin entered the world through one man, and death through sin, so also death was passed on to all men, because all sinned.'],
+  b: ['If the earth is old, animals died long before Adam. Does that contradict Paul?', 'The scholars here agree on the heart of it: Adam was a real man, his sin was real, and human death came through it. They disagree about animals.'],
+  x: [['No death at all before sin', 'No human death before sin'], [['Animals ate plants at first (Genesis 1:29–30)', 'Paul speaks of death coming to “all men”'], ['All creation groans because of the fall (Romans 8)', 'Scripture does not say when animals began to die'], ['“Very good” leaves no room for death', '“Very good” means fit for God’s purpose']]],
+  w: [['mortenson', 'Adam died in spirit at once and began to die in body. Death and decay in the animal world followed the fall.', 'The Fall and the Problem of Millions of Years of Natural Evil', 'https://answersingenesis.org/theory-of-evolution/millions-of-years/the-fall-and-the-problem-of-millions-of-years-of-natural-evil/'], ['grudem', 'Human death began with Adam. The Bible does not say either way about animals.', 'Can Theistic Evolution and Original Sin Coexist?', 'https://www.crossway.org/articles/can-theistic-evolution-and-original-sin-coexist/'], ['craig', 'Paul treats Adam as a man who really lived and who opened the floodgate to sin.', 'Defenders podcast: Excursus on Creation of Life', 'https://www.reasonablefaith.org/podcasts/defenders-podcast-series-3/doctrine-of-god-part-1/excursus-on-creation-of-life-and-biological-diversity-part-26/']] },
+
+ { id: 'v-young', g: 'views', t: 'Young Earth creationism', s: 'God made everything in six ordinary days, thousands of years ago.', topics: ['young', 'tree'], limb: 'young',
+  b: ['Genesis 1 reads like history, so it should be taken as history. The world God made was very good, and death came with Adam’s sin. Noah’s Flood covered the whole earth and laid down most of the fossils.', '**Where it comes from.** Basil and Luther held to ordinary days. In 1650 Archbishop James Ussher added up the Bible’s family lines and dated creation to 4004 BC. The modern movement began with The Genesis Flood by John Whitcomb and Henry Morris in 1961.', '**Dinosaurs.** Made on day six with the other land animals. Many were buried in the Flood, and those that survived died out later.'],
+  p: ['It is the plain first reading', 'Exodus 20:11 bases our week on God’s', 'It keeps a clear line from Adam’s sin to death to Christ', 'Most of the church has held it for most of its history'],
+  q: ['How were days one to three ordinary days with no sun?', 'Why does so much independent evidence point to great age?', 'Does the seventh day have an end?'],
+  w: [['derouchie', 'Argues from the work week, from the New Testament’s links to “the beginning”, and from the genealogies. He adds that this should not divide Christians.', 'Our Young Earth, 2023', DR], ['mortenson', 'Genesis 1 to 11 is history. Putting death before Adam cuts against the story of the gospel.', 'Young-Earth Creationist View Summarized and Defended', 'https://answersingenesis.org/creationism/young-earth/young-earth-creationist-view-summarized-and-defended/'], ['whitcomb', 'With Henry Morris, set out the case that Noah’s Flood explains the fossil layers.', 'The Genesis Flood, 1961', 'https://answersingenesis.org/bios/john-whitcomb/']] },
+ { id: 'v-gap', g: 'views', t: 'Gap theory', s: 'A long, unknown age fits between the first two verses of the Bible.', topics: ['gap', 'tree'], limb: 'gap',
+  b: ['God made a perfect world in Genesis 1:1. Then came a catastrophe, usually linked to Satan’s fall, and the earth became empty and dark. The six days, ordinary days, tell how God restored it for people.', '**Where it comes from.** The Scottish preacher Thomas Chalmers taught it in 1814. G. H. Pember’s Earth’s Earliest Ages spread it, and the notes of the Scofield Reference Bible of 1909 carried it into millions of homes. The research for this app found no leading scholar defending it today, so it is best understood as a view with a great past influence.', '**Dinosaurs.** They belonged to the earlier world and died in its judgment, long before Adam and long before Noah.'],
+  p: ['It allows an old earth and keeps six ordinary days', 'It takes Satan’s fall seriously', 'It explains the fossils without a conflict'],
+  q: ['Hebrew grammar favours “was” over “became” in verse 2', 'Exodus 20:11 seems to put all of creation inside the six days', 'No verse plainly describes an earlier ruined world'],
+  w: [['scofield', 'Placed the fossils in the first creation, so that science and Genesis need not clash.', 'Reference Bible notes on Genesis 1', 'https://biblehub.com/commentaries/sco/genesis/1.htm'], ['custance', 'Made the fullest language case for reading verse 2 as “had become”.', 'Without Form and Void, 1970', 'https://custance.org/Library/WFANDV/chap1.html'], ['irons', 'Traces the history of the view and explains why most Hebrew scholars are not persuaded.', 'The Gap Theory of Genesis 1:2', 'https://www.equip.org/articles/the-gap-theory-of-genesis-12'], ['stewart', 'Lists the strengths of the view, then the questions it leaves.', 'What Is the Gap Theory?', 'https://www.blueletterbible.org/faq/don_stewart/don_stewart_654.cfm']] },
+ { id: 'v-dayage', g: 'views', t: 'Day-age theory', s: 'Six real days, in order, and each one an age.', topics: ['dayage', 'tree'], limb: 'dayage',
+  b: ['The Hebrew word for day can mean a longer time, and God’s time is not ours. Over long ages God stepped in again and again to make new kinds of living things. Adam and Eve were specially created. Most who hold this reject macro-evolution, which is why it is also called progressive creation.', '**Where it comes from.** It was taught in the 1800s, before Darwin published. The geologist Hugh Miller came to it after his own fieldwork persuaded him that gap theory did not fit the rocks. Princeton theologian Charles Hodge supported it.', '**Dinosaurs.** They lived and died in one of the earlier ages, long before people.'],
+  p: ['It keeps the order of Genesis 1', 'It gives day six room for all that happens in chapter 2', 'It takes the evidence for an old universe at face value'],
+  q: ['Numbered days with evening and morning sound ordinary', 'How did plants last an age before the sun?', 'What about animal death before the fall?'],
+  w: [['ross', 'An astronomer’s case that Genesis 1 and the record of nature tell the same story in the same order.', 'Old-Earth Creationism', 'https://reasons.org/creation/earth/old-earth-creationism'], ['archer', 'Setting Genesis 1 beside Genesis 2 shows that the sixth day was longer than 24 hours.', 'Encyclopedia of Bible Difficulties, 1982', 'https://www.christianitytoday.com/1982/10/meaning-of-yom/'], ['irons', 'Romans 5 is about human death, so animal death before the fall is no contradiction.', 'Animal Death Before the Fall', 'https://reasons.org/explore/publications/articles/animal-death-before-the-fall-what-does-the-bible-say']] },
+ { id: 'v-theistic', g: 'views', t: 'Theistic evolution', s: 'God is the Creator, and evolution is the tool he used.', topics: ['theistic', 'tree'], limb: 'theistic',
+  b: ['Those who hold this say God planned, guides and upholds the natural processes that produced living things. Genesis 1 is read for who made the world and why, not how. Some believe Adam was a real person; some do not.', '**Where it comes from.** Asa Gray, a Harvard botanist and a Christian, told Darwin himself that evolution left room for God’s design. Francis Collins makes the modern case in The Language of God.', '**This branch is the most disputed.** Several scholars in this library accept disagreement over the age of the earth but do not accept this view, mainly because of what it can do to Adam and the fall. You will hear the speaker say that all four are within orthodox Christianity. It is fair to know that not every teacher agrees with her about this one.'],
+  p: ['It takes both Scripture and the scientific record seriously', 'It honours God’s rule through natural laws', 'It can be held along with a real Adam and a real fall'],
+  q: ['If the days are not literal, where does the literal begin?', 'Was there a real Adam and a real fall?', 'Can a process be both unguided and guided by God?'],
+  w: [['keller', 'Accepting a biological process is not the same as accepting a godless universe. He himself held firmly to a real Adam and Eve.', 'Creation, Evolution, and Christian Laypeople', 'https://evidenceforchristianity.org/images/stories/keller_white_paper.pdf'], ['grudem', 'It conflicts with a sinless first couple, and with sin and death beginning with Adam.', 'Can Theistic Evolution and Original Sin Coexist?', 'https://www.crossway.org/articles/can-theistic-evolution-and-original-sin-coexist/'], ['meyer', '“Evolution” has three meanings: change over time, common descent, and an unguided process. Ask which one is meant.', 'Defining Theistic Evolution', 'https://stephencmeyer.org/2019/02/01/defining-theistic-evolution/'], ['zaspel', 'B. B. Warfield is often claimed for this view, but he never committed himself to it.', 'B. B. Warfield on Creation and Evolution', 'https://www.thegospelcoalition.org/themelios/article/b-b-warfield-on-creation-and-evolution/']] },
+ { id: 'leaves', g: 'views', t: 'Other views you may meet', s: 'The talk names four. Here are three more ideas you will find when you read further.', topics: ['tree', 'theistic', 'young'],
+  b: ['**The framework view.** The week is a picture that arranges real events by subject, not by the clock: first the realms, then those who fill them. Meredith Kline, its best-known teacher, held that Genesis is history and that Adam was real. The main worry: can it be history if the order is not?', '**Analogical days.** The days are God’s workdays. They are like ours, but we are not told they are the same length. God sets a pattern of work and rest for us to follow. C. John Collins holds this view, and Vern Poythress explains it. The main worry: no other passage uses time words quite this way.', '**Mature creation.** Adam was made a grown man, so perhaps the world was made fully grown as well, and looks older than it is. Poythress favours it. The main worry: would that make the world misleading? The reply: God told us he created it, so the mistake would be ours.'],
+  w: [['poythress', 'Walks through each of these readings, with its strengths and its problems.', 'Evangelical Interpretations of Genesis 1–2', 'https://www.thegospelcoalition.org/essay/evangelical-interpretations-genesis-1-2/']],
+  l: [['A church committee compares the views (PCA, 2000)', PCA]] },
+
+ { id: 'shared', g: 'trunk', t: 'What every branch shares', s: 'Before the differences, look at how much is held in common.', topics: ['tree', 'which', 'christian'],
+  v: ['Psalm 33:6, 9', 'By the word of the LORD the heavens were made, and all the stars by the breath of His mouth. For He spoke, and it came to be; He commanded, and it stood firm.'],
+  b: ['**God alone is eternal.** There was never a time without him, and there was a time without everything else.', '**He made all things from nothing.** Not from a rival, and not from leftovers.', '**Creation is good and it is his.** It depends on him every moment and it shows his glory.', '**People bear his image.** That is the ground of every person’s worth.', '**We need Christ.** The one through whom all things were made is the one who came to save.', 'This is the trunk. You could spend a lifetime here before you ever climbed out on a branch.'],
+  c: 'Young Earth, gap and day-age teachers all hold that Adam was a real man, specially created. Theistic evolutionists are divided on it.' },
+ { id: 'triage', g: 'trunk', t: 'Which differences matter most?', s: 'Not every disagreement is the same size. Some touch the gospel; some do not.', topics: ['which', 'christian', 'young'],
+  b: ['Doctors in an emergency room treat the most serious cases first. Albert Mohler suggested Christians do the same with doctrine.', '**First:** beliefs you cannot deny and still be Christian, such as the Trinity and salvation by faith in Christ.', '**Second:** beliefs that lead to separate churches, such as baptism.', '**Third:** beliefs that Christians in the same church can hold differently.', 'Where does the age of the earth belong? Gavin Ortlund puts it in the third group, and reports that Mohler, a young Earth creationist, does too.'],
+  w: [['mohler', 'Learning to rank doctrines protects us from two mistakes: treating everything as essential, and treating nothing as essential.', 'A Call for Theological Triage and Christian Maturity, 2005', 'https://albertmohler.com/2005/07/12/a-call-for-theological-triage-and-christian-maturity'], ['ortlund', 'The age of the earth is not a hill to die on.', 'Finding the Right Hills to Die On', 'https://www.crossway.org/articles/podcast-is-the-age-of-the-earth-a-hill-to-die-on-gavin-ortlund'], ['emadi', 'A young Earth pastor lists what is essential: creation from nothing, God’s distinctness from it, its goodness, and a real Adam and Eve who fell. The length of the days is not on the list.', 'Theological Triage and the Doctrine of Creation', 'https://www.thegospelcoalition.org/article/theological-triage-and-the-doctrine-of-creation/'], ['piper', 'Teach without wavering that God made all things good and made Adam and Eve. Do not draw the lines too tightly on the days.', 'What Should We Teach About Creation?', 'https://www.christianpost.com/news/what-should-we-teach-about-creation-54070/']] },
+ { id: 'classic', g: 'trunk', t: 'Voices from before Darwin', s: 'Christians were discussing the six days more than a thousand years before anyone dug up a dinosaur.', topics: ['young', 'which', 'genesis'],
+  b: ['It is sometimes said that Christians only began to rethink the days because of modern science. The record shows a longer conversation. Ordinary days were the most common view among early teachers, but no early creed or council ruled on their length.'],
+  w: [['basil', 'Taught that evening and morning fill 24 hours, and also saw in “one day” a hint of eternity.', 'Hexaemeron, homily 2', 'https://www.newadvent.org/fathers/32012.htm'], ['augustine', 'Found the days very hard to picture and leaned towards God creating everything at once. He was no friend of an ancient earth, though: he thought it less than 6,000 years old.', 'City of God, book 11', 'https://www.newadvent.org/fathers/120111.htm'], ['aquinas', 'Set Augustine’s view beside the more common one, answered the objections to both, and did not name a winner.', 'Summa Theologiae, part 1, question 74', 'https://www.newadvent.org/summa/1074.htm'], ['calvin', 'God really took six days, for our sake, so that we would slow down and consider his works. He also said Moses wrote for ordinary people, not as an astronomer.', 'Commentary on Genesis', 'https://ccel.org/ccel/calvin/calcom01/calcom01.vii.i.html']] },
+ { id: 'talking', g: 'trunk', t: 'How to talk about it', s: 'Practical help for the classroom, the lunch table and the family dinner.', topics: ['christian', 'scientist'],
+  v: ['1 Peter 3:15', 'But in your hearts sanctify Christ as Lord. Always be prepared to give a defense to everyone who asks you the reason for the hope that is in you. But respond with gentleness and respect.'],
+  b: ['**Ask what they mean.** “Evolution” can mean change over time, common ancestry, or a world with no God in it. You may agree with the first and be arguing about the third.', '**Say what you know and what you don’t.** “I’m sure God made it. I’m still learning how” is an honest and strong answer.', '**Describe other views fairly.** Aim to put someone’s view so well that they would say, “Yes, that’s what I think.”', '**Drop weak arguments.** If a careful Christian has asked us to stop using one, stop. One bad argument can cost you the good ones.', '**Come back to the trunk.** People will want to pull you out on a branch. The better question is who made us, and whether he can be known.', '**For the student who feels threatened.** Learn the material well. Understanding a theory is not the same as agreeing with it, and God is not nervous about your biology class.'],
+  l: [['Three meanings of evolution, Stephen Meyer', 'https://stephencmeyer.org/2019/02/01/defining-theistic-evolution/']] }
+];
+/* Topic pages: what this part covers, and one question to carry away. */
+const TOPICS = {
+ welcome: ['Heather Walker prays, introduces herself and explains how the evening will run. She teaches thermodynamics, has a PhD in engineering, and has studied the Bible seriously for most of her adult life.', 'What question about creation did you bring with you?', []],
+ signpost: ['Two verses set the direction for the evening: if nature points to God, the study of nature should too. Then the story of a friend who did not want a faith that couldn’t stand up to questions.', 'Which part of nature has made you want to worship?', ['allies']],
+ scientists: ['Some of the greatest scientists in history were believers, and so are some of today’s. Then three who were not, what kept them from faith, and books worth reading.', 'Heather says science was not what kept these three from believing. What does keep people you know from it?', ['scientists', 'allies', 'darwin']],
+ evolution: ['One word, two meanings. Small changes within a species, which no one disputes, and the claim that every living thing shares one ancestor.', 'Next time someone asks, “Do you believe in evolution?”, what could you ask them first?', ['microMacro']],
+ beginning: ['Science once held that the universe had always existed. Then Hubble looked through his telescope, and Einstein had to admit his greatest blunder.', 'When have your own assumptions kept you from seeing something?', ['beginning', 'cause']],
+ age: ['What the Big Bang theory actually says, the numbers scientists give for the age of the universe and the earth, and four lines of evidence behind them.', 'If you don’t accept these dates, how would you explain why the universe looks that old?', ['beginning', 'yom', 'leaves']],
+ darwin: ['What The Origin of Species set out to explain, what Darwin was and wasn’t, and how his theory grew into a way of seeing everything.', 'What is the difference between a scientific theory and a worldview?', ['darwin', 'microMacro']],
+ timeline: ['From primordial soup to people in nine steps. Keep it in mind: it comes back beside Genesis 1.', 'What surprised you most about the order or the dates?', ['lucy', 'microMacro']],
+ lucy: ['The famous fossil: what was found, what was filled in with plaster, and how confidently textbooks speak about her.', 'Where do you hear a best guess being presented as a fact?', ['lucy']],
+ questions: ['Before the Big Bang, the start of life, fine-tuning, the second law and the odds. Five questions science is still working on.', 'Which of these five would you most like answered?', ['cause', 'life', 'tuning', 'secondlaw', 'chance']],
+ genesis: ['The whole passage, read aloud. Follow along below, and notice the details you may have stopped seeing.', 'What did you notice this time that you had not noticed before?', ['formless', 'sevendays', 'poem', 'classic']],
+ days: ['Day by day through the week: what each verse says, what it doesn’t say, and how close the order is to the timeline science gives.', 'What had you pictured in Genesis 1 that isn’t in the text?', ['formless', 'sevendays', 'image']],
+ create: ['The word “create” appears at only three moments in Genesis 1. Follow it, and then listen for who is told to produce the animals.', 'What does it mean to you that people alone are made in God’s image?', ['create', 'nothing', 'image', 'landproduce']],
+ young: ['First a rule for the road: all Scripture is equally true, but not all is equally clear. Then the first branch: six 24-hour days, thousands of years ago.', 'What is the strongest reason someone would hold this view?', ['v-young', 'yom', 'death', 'triage']],
+ gap: ['Is there an age hidden between the first two verses? The view that a first world was ruined and then restored.', 'What does a gap explain, and what does it leave open?', ['v-gap', 'yom', 'death']],
+ dayage: ['Each day an age. With help from 2 Peter, C. S. Lewis and an engineer’s eye for heat cycles.', 'Whose clock is Genesis 1 set to, ours or God’s?', ['v-dayage', 'yom', 'death']],
+ theistic: ['God working through evolution, from beginning to end. What supports it, and the hard questions it raises about Adam.', 'Where would you say the Bible’s history begins, and why?', ['v-theistic', 'death', 'poem', 'landproduce']],
+ tree: ['The picture that holds the whole evening together: one trunk, four branches.', 'Which branch are you nearest to now? Who do you know on another one?', ['shared', 'v-young', 'v-gap', 'v-dayage', 'v-theistic', 'leaves']],
+ which: ['She won’t tell you. Here is why, and here is the verse that became the roots of the tree.', 'What would it look like to hold your view loosely and your Creator tightly?', ['shared', 'triage', 'nothing']],
+ christian: ['Engage your mind, engage God, engage the culture. And when the talk drifts out to the branches, come back to the trunk.', 'Who could you have this conversation with this month?', ['talking', 'triage', 'shared']],
+ scientist: ['A word to seekers and sceptics: you already have a worldview, so test it. And a Nobel Prize winner’s closing line.', 'What would change if “In the beginning, God” were true?', ['talking', 'cause', 'allies']]
+};
+const PARTS = [
+ ['open', 'Before we begin', ''],
+ ['science', 'What science says', 'Worksheet pages 1 and 2'],
+ ['bible', 'What Genesis 1 says', 'Worksheet page 3'],
+ ['branches', 'Four ways to read it', 'Worksheet pages 3 and 4'],
+ ['hold', 'Holding it well', 'Worksheet page 5 and the tree']
+];
+
+/* Four branches, one question at a time: young Earth, gap, day-age, theistic evolution. */
+const COMPARE = [
+ ['How long were the six days?', 'Ordinary days of about 24 hours.', 'Ordinary days, after a long gap.', 'Long ages, one after another or overlapping.', 'Often read as a poem or picture, not a clock.'],
+ ['How old is the earth?', 'Thousands of years.', 'It could be billions of years.', 'Billions of years.', 'Billions of years.'],
+ ['Did God use evolution?', 'No. Creatures vary only within their kinds.', 'No. The view leaves the six days as direct acts.', 'Small changes, yes. New kinds were created by God directly.', 'Yes. Evolution is the process he planned and guides.'],
+ ['Who was Adam?', 'The first man, specially created.', 'The first man, specially created.', 'The first man, specially created.', 'Many say a real man. Others are unsure or say a symbol.'],
+ ['When did the dinosaurs live?', 'Beside people. Many were buried in the Flood.', 'In the earlier world, and died with it.', 'In one of the earlier ages, long before people.', 'Millions of years before people.'],
+ ['Was there death before the fall?', 'No. Death came with Adam’s sin.', 'Yes, in the earlier world that was judged.', 'Animals died. People did not.', 'Animals died. Views on people vary.'],
+ ['Which verse matters most?', 'Exodus 20:11, “in six days the LORD made”.', 'Genesis 1:2, “the earth was”, read as “became”.', '2 Peter 3:8, a day is like a thousand years.', 'Genesis 1:24, “let the earth bring forth”.'],
+ ['What is its greatest strength?', 'It is the plain first reading.', 'It allows an old earth and ordinary days.', 'It keeps the order of Genesis and an old universe.', 'It fits the mainstream scientific account.'],
+ ['What is its hardest question?', 'Why does the universe look so old?', 'Where does Scripture describe the first world?', 'How did plants live an age before the sun?', 'What becomes of Adam and the fall?']
+];
+
+'use strict';
+const $ = (s, r) => (r || document).querySelector(s), $$ = (s, r) => [...(r || document).querySelectorAll(s)], root = document.documentElement;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const bold = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+const ic = (n, f) => '<svg class="i' + (f ? ' f' : '') + '" aria-hidden="true"><use href="#' + n + '"/></svg>';
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem('origins_' + k)) || d; } catch (e) { return d; } };
+const save = (k, v) => { try { localStorage.setItem('origins_' + k, JSON.stringify(v)); } catch (e) {} };
+const clock = (t) => { t = Math.max(0, Math.floor(t || 0)); const h = Math.floor(t / 3600), m = Math.floor(t / 60) % 60, s = String(t % 60).padStart(2, '0'); return h ? h + ':' + String(m).padStart(2, '0') + ':' + s : m + ':' + s; };
+const long = (t) => { const h = Math.floor(t / 3600), m = Math.round(t / 60) % 60; return (h ? h + ' hr ' : '') + m + ' min'; };
+const mins = (t) => Math.max(1, Math.round(t / 60)) + ' min';
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const TP = TIMINGS.topics, T = Object.fromEntries(TP.map((t, i) => [t.id, Object.assign(t, { i })])), DUR = TIMINGS.d;
+const ART = Object.fromEntries(ARTICLES.map((a) => [a.id, a]));
+const VIEW4 = [['young', 'Young Earth', 'v-young'], ['gap', 'Gap theory', 'v-gap'], ['dayage', 'Day-age', 'v-dayage'], ['theistic', 'Theistic evolution', 'v-theistic']];
+const LIMB = { trunk: TREE_AT.trunk, roots: TREE_AT.roots, young: TREE_AT.young, gap: TREE_AT.gap, dayage: TREE_AT.dayage, theistic: TREE_AT.theistic };
+const topicAt = (t) => { let i = TP.length - 1; while (i > 0 && TP[i].t0 > t + 0.01) i--; return TP[i]; };
+const colour = (t) => T[t] && T[t].part === 'branches' && LIMB[t] ? 'var(--' + t + ')' : 'var(--' + T[t].part + ')';
+const SECS = {}; SHEET.forEach((p) => p.sections.forEach((s) => { SECS[s.topic] = Object.assign(s, { page: p }); }));
+
+/* ── the talk: one <audio>, playing either the whole recording or one topic's own file.
+   Times are always seconds in the whole talk; `base` turns them into the file's own time. ── */
+const P = Object.assign({ id: null, rate: 1, pos: {}, tab: 'words' }, load('listen', {}));
+const heard = load('heard', {}), RATES = [0.75, 1, 1.25, 1.5, 1.75, 2];
+if (P.id !== 'talk' && !T[P.id]) P.id = null; if (!RATES.includes(P.rate)) P.rate = 1;
+let au = new Audio(), ready = false, pend = null, isOpen = false, lastSave = 0, dragging = false, backTo = null, lastTopic = null, lastNow = 0;
+au.preload = 'none';
+const base = () => (P.id && P.id !== 'talk' ? T[P.id].t0 : 0), len = (id) => (id === 'talk' ? DUR : T[id].t1 - T[id].t0);
+const playing = () => !au.paused && !au.ended;
+const now = () => !P.id ? 0 : base() + (pend !== null ? pend : ready ? au.currentTime : P.pos[P.id] || 0);
+const keep = () => { if (P.id) P.pos[P.id] = au.ended ? 0 : Math.max(0, Math.round((now() - base()) * 10) / 10); save('listen', { id: P.id, rate: P.rate, pos: P.pos, tab: P.tab }); };
+function track(id, at) {                                            // at: seconds in the whole talk, or nothing to carry on
+  if (P.id && P.id !== id) keep();
+  if (P.id !== id || !au.getAttribute('src')) {
+    P.id = id; ready = false; pend = at != null ? at - base() : P.pos[id] || 0; if (pend > len(id) - 2 && at == null) pend = 0;
+    au.src = 'audio/' + id + '.m4a'; au.preload = 'auto'; au.load(); au.playbackRate = P.rate; lastTopic = null;
+  } else if (at != null) seek(at);
+  say(''); follows = true; media(); paint(true); if (isOpen) stage();
+}
+function play() { const p = au.play(); if (p) p.catch((e) => { if (e && e.name !== 'AbortError' && e.name !== 'NotAllowedError') say('The recording didn’t load. Check your connection, then press play.'); }); }
+function start(id, at) { track(id, at); play(); }
+function hear(t) { if (P.id === 'talk' && au.getAttribute('src')) start('talk', t); else start(topicAt(t).id, t); }
+function seek(t) { const l = Math.min(Math.max(0, t - base()), len(P.id) - 0.4); if (ready) { au.currentTime = l; pend = null; } else pend = l; follows = true; paint(); sync(true); }
+function rate(r) { P.rate = r; au.playbackRate = r; keep(); $$('[data-speed]').forEach(speedPaint); }
+function say(m) { $('#say').innerHTML = m; }
+au.addEventListener('loadedmetadata', () => { ready = true; if (pend) au.currentTime = pend; pend = null; au.playbackRate = P.rate; paint(); sync(true); });
+au.addEventListener('timeupdate', () => {
+  const t = now(), k = topicAt(t);
+  if (P.id === 'talk' && lastTopic && k !== lastTopic) { if (k.i === lastTopic.i + 1 && t - lastNow < 3) { heard[lastTopic.id] = 1; save('heard', heard); } paint(true); media(); }
+  lastTopic = k; lastNow = t; paint(); if (!isOpen) return; if (P.tab === 'sheet') sync();
+  if (Date.now() - lastSave > 5000) { lastSave = Date.now(); keep(); }
+});
+setInterval(() => { if (playing()) keep(); }, 5000);
+['play', 'playing', 'pause'].forEach((e) => au.addEventListener(e, () => { if (e !== 'pause') say(''); else keep(); icons(); if (e === 'play') loop(); }));
+au.addEventListener('ended', () => {
+  if (P.id === 'talk') TP.slice(-1).forEach((t) => { heard[t.id] = 1; }); else heard[P.id] = 1; save('heard', heard); keep(); icons();
+  const n = P.id !== 'talk' && TP[T[P.id].i + 1]; if (n) say('Next: <button data-act="playtopic" data-v="' + n.id + '">' + esc(n.title) + '</button>');
+});
+au.addEventListener('error', () => { if (au.getAttribute('src')) { say('The recording didn’t load. Check your connection, then press play.'); ready = false; pend = P.pos[P.id] || 0; au.removeAttribute('src'); icons(); } });
+function toggle() { if (playing()) au.pause(); else if (!au.getAttribute('src') && P.id) start(P.id); else play(); }
+function media() {
+  if (!('mediaSession' in navigator) || !P.id) return;
+  const k = topicAt(now()); try { navigator.mediaSession.metadata = new MediaMetadata({ title: k.title, artist: 'Heather Walker', album: 'Origins', artwork: [{ src: 'assets/icon-512.png', sizes: '512x512', type: 'image/png' }] }); } catch (e) {}
+}
+function hop(d) { const k = TP[topicAt(now()).i + d]; if (k) start(P.id === 'talk' ? 'talk' : k.id, P.id === 'talk' ? k.t0 : null); }
+if ('mediaSession' in navigator) Object.entries({ play, pause: () => au.pause(), seekbackward: () => seek(now() - 15), seekforward: () => seek(now() + 15), previoustrack: () => hop(-1), nexttrack: () => hop(1), seekto: (e) => seek(base() + e.seekTime) }).forEach(([a, f]) => { try { navigator.mediaSession.setActionHandler(a, f); } catch (e) {} });
+
+/* ── what the player shows ── */
+function icons() {
+  const on = playing();
+  $$('[data-pp]').forEach((b) => { const f = b.dataset.pp ? b.dataset.pp === P.id : true, yes = on && f; $('use', b).setAttribute('href', yes ? '#pause' : '#play'); b.setAttribute('aria-label', yes ? 'Pause' : b.dataset.name ? 'Play ' + b.dataset.name : 'Play'); });
+}
+function seekHTML(id) { return '<div class="seek" data-of="' + (id || '') + '"><input type="range" min="0" max="1000" value="0" aria-label="Position"></div><div class="times"><span class="t0">0:00</span><span class="t1"></span></div>'; }
+function paint(full) {
+  const has = !!P.id, t = now(), k = has && topicAt(t);
+  $$('[data-of]').forEach((s) => {
+    const id = s.dataset.of || P.id; if (!id || (dragging && s.contains(dragging))) return;
+    const l = id === P.id ? t - base() : P.pos[id] || 0, d = len(id), i = $('input', s), f = Math.min(100, l / d * 100);
+    i.value = f * 10; i.style.setProperty('--fill', f + '%'); i.setAttribute('aria-valuetext', clock(l) + ' of ' + clock(d));
+    $('.t0', s.nextElementSibling).textContent = clock(l); $('.t1', s.nextElementSibling).textContent = clock(d);
+  });
+  $('#mini').hidden = !has || isOpen; root.classList.toggle('has-mini', has); if (!has) return;
+  $('#miniFill').style.width = (t - base()) / len(P.id) * 100 + '%';
+  $('#miniSub').textContent = (P.id === 'talk' ? 'Whole talk, ' : '') + clock(t - base()) + ' of ' + clock(len(P.id));
+  if (full || $('#plTitle').textContent !== k.title) {
+    $('#miniTitle').textContent = $('#plTitle').textContent = k.title; $('#plSub').textContent = P.id === 'talk' ? 'The whole talk, topic ' + (k.i + 1) + ' of ' + TP.length : 'Topic ' + (k.i + 1) + ' of ' + TP.length;
+    const s = $('.bar .seek'); $$('i', s).forEach((x) => x.remove());
+    if (P.id === 'talk') TP.slice(1).forEach((x) => { const m = document.createElement('i'), f = x.t0 / DUR; m.style.left = 'calc(' + f * 100 + '% + ' + (10 - 20 * f) + 'px)'; s.append(m); });
+    icons();
+  }
+}
+/* speed: a button that opens a list */
+function speedMake(el) {
+  const id = 'sp' + Math.random().toString(36).slice(2, 7);
+  el.className = 'speed'; el.innerHTML = '<button type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="' + id + '"><span></span>' + ic('down') + '</button><ul id="' + id + '" role="listbox" aria-label="Playback speed" tabindex="-1" hidden>' + RATES.map((r, i) => '<li role="option" id="' + id + i + '" data-r="' + r + '"><span>' + r + '×' + (r === 1 ? ' <small>normal</small>' : '') + '</span>' + ic('check') + '</li>').join('') + '</ul>';
+  const b = $('button', el), ul = $('ul', el), li = $$('li', ul); let at = 0;
+  const mark = (i) => { at = (i + li.length) % li.length; li.forEach((l, j) => l.classList.toggle('at', j === at)); ul.setAttribute('aria-activedescendant', li[at].id); };
+  const show = (on, back) => { ul.hidden = !on; b.setAttribute('aria-expanded', on); if (on) { ul.classList.toggle('below', el.getBoundingClientRect().top < ul.offsetHeight + 16); mark(RATES.indexOf(P.rate)); ul.focus({ preventScroll: true }); } else if (back) b.focus({ preventScroll: true }); };
+  b.addEventListener('click', () => show(ul.hidden)); b.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); show(true); } });
+  ul.addEventListener('click', (e) => { const l = e.target.closest('li'); if (l) { rate(+l.dataset.r); show(false, true); } });
+  ul.addEventListener('keydown', (e) => { const k = e.key; if (k === 'ArrowDown') mark(at + 1); else if (k === 'ArrowUp') mark(at - 1); else if (k === 'Home') mark(0); else if (k === 'End') mark(li.length - 1); else if (k === 'Enter' || k === ' ') { rate(RATES[at]); show(false, true); } else if (k === 'Escape') { e.stopPropagation(); show(false, true); } else if (k === 'Tab') { show(false); return; } else return; e.preventDefault(); });
+  el.addEventListener('focusout', (e) => { if (!el.contains(e.relatedTarget)) show(false); }); document.addEventListener('pointerdown', (e) => { if (!ul.hidden && !el.contains(e.target)) show(false); });
+  speedPaint(el);
+}
+function speedPaint(el) { const b = $('button', el); if (!b) return; $('span', b).textContent = P.rate + '×'; b.setAttribute('aria-label', 'Playback speed, ' + P.rate + ' times'); $$('li', el).forEach((l) => l.setAttribute('aria-selected', +l.dataset.r === P.rate)); }
+document.addEventListener('input', (e) => { const s = e.target.closest('.seek'); if (!s) return; dragging = e.target; const id = s.dataset.of || P.id, v = e.target.value; e.target.style.setProperty('--fill', v / 10 + '%'); $('.t0', s.nextElementSibling).textContent = clock(v / 1000 * len(id)); });
+document.addEventListener('change', (e) => { const s = e.target.closest('.seek'); if (!s) return; dragging = false; const id = s.dataset.of || P.id, l = e.target.value / 1000 * len(id); if (id === P.id) seek(base() + l); else { P.pos[id] = l; save('listen', { id: P.id, rate: P.rate, pos: P.pos, tab: P.tab }); } });
+
+/* ── reading along ── */
+let WORDS = null, follows = true, cur = -1, litAt = -1, auto = 0, raf = 0, range = null;
+const getWords = () => WORDS ? Promise.resolve(WORDS) : fetch('assets/words/talk.json?v=1a67a21c').then((r) => { if (!r.ok) throw 0; return r.json(); }).then((d) => {
+  const st = []; let a = 0; d.t.forEach((x) => { a += x; st.push(a / 100); }); let k = 0; const first = d.p.map((p) => { const i = k; k += p.split(' ').length; return i; });
+  first.push(k); return (WORDS = { p: d.p, st, first });
+});
+function stage() {
+  const el = $('#stageIn'); cur = litAt = -1; $('#tabWords').setAttribute('aria-selected', P.tab === 'words'); $('#tabSheet').setAttribute('aria-selected', P.tab === 'sheet'); $('#stage').setAttribute('aria-labelledby', P.tab === 'words' ? 'tabWords' : 'tabSheet');
+  if (P.tab === 'sheet') {
+    const list = P.id === 'talk' ? SHEET.flatMap((p) => p.sections.map((s) => s.topic)) : SECS[P.id] ? [P.id] : [];
+    el.innerHTML = list.length ? '<div class="sheet">' + list.map((t) => secHTML(t, P.id === 'talk')).join('') + '</div>' : P.id === 'genesis' ? '<div class="gen"><p>There is nothing to fill in for this part. Follow the reading here.</p>' + genesis() + '</div>' : '<p>There is nothing to fill in during the welcome. The worksheet starts with the next topic, “Science as a signpost”.</p>'.replace('Science as a signpost', esc(TP[1].title));
+    $('#stage').scrollTop = 0; sync(true); return;
+  }
+  const id = P.id; el.innerHTML = '<p>Opening the transcript…</p>';
+  getWords().then((w) => {
+    if (P.tab !== 'words' || P.id !== id) return;
+    range = id === 'talk' ? [0, w.p.length] : [T[id].p0, T[id].p1]; const h = {}; TIMINGS.chapters.forEach((c) => { h[c.p] = c.title; });
+    let s = ''; for (let i = range[0]; i < range[1]; i++) s += (h[i] ? '<h3>' + esc(h[i]) + '</h3>' : '') + '<p data-p="' + i + '">' + esc(w.p[i]) + '</p>';
+    el.innerHTML = '<div class="tx">' + s + '</div>'; $('#stage').scrollTop = 0; sync(true); loop();
+  }).catch(() => { el.innerHTML = '<p>The transcript didn’t load. Check your connection.</p><button class="btn small" data-act="retry">Try again</button>'; });
+}
+const para = (i) => $('#stageIn [data-p="' + i + '"]');
+function split(p) { if (p && !p.firstElementChild) p.innerHTML = WORDS.p[+p.dataset.p].split(' ').map((w) => '<span class="w">' + esc(w) + '</span>').join(' '); return p; }
+function wordAt(t) { const s = WORDS.st; let lo = 0, hi = s.length - 1, a = 0; while (lo <= hi) { const m = (lo + hi) >> 1; if (s[m] <= t) { a = m; lo = m + 1; } else hi = m - 1; } return a; }
+function sync(jump) {
+  if (!isOpen || !P.id) return; const t = now() + 0.06;
+  if (P.tab === 'sheet') {
+    const k = topicAt(t).id, moved = $('#stageIn .sec.cur');
+    if (P.id === 'talk' && (!moved || moved.dataset.sec !== k)) { if (moved) moved.classList.remove('cur'); const s = $('#stageIn [data-sec="' + k + '"]'); if (s) { s.classList.add('cur'); if (follows) glide(s.offsetTop + s.offsetParent.offsetTop - 14, jump); } }
+    let n = null; $$('#stageIn .bl').forEach((b) => { if (+b.dataset.t <= t && t < +b.dataset.t + 24) n = b; }); $$('#stageIn .bl').forEach((b) => b.classList.toggle('now', b === n)); pill(); return;
+  }
+  if (!WORDS || !$('#stageIn .tx')) return;
+  const w = wordAt(t), f = WORDS.first; let i = cur; if (i < 0 || w < f[i] || w >= f[i + 1]) { i = range[0]; while (i < range[1] - 1 && f[i + 1] <= w) i++; }
+  const el = split(para(i)); if (!el) return;
+  if (i !== cur) { $$('#stageIn [data-p]').forEach((p) => { const n = +p.dataset.p; p.classList.toggle('past', n < i); if (n !== i && p.firstElementChild) p.textContent = WORDS.p[n]; }); cur = i; litAt = -1; }
+  const j = Math.max(0, w - f[i]), ws = el.children; if (j !== litAt) { for (let n = 0; n < ws.length; n++) { ws[n].classList.toggle('on', n <= j); ws[n].classList.toggle('at', n === j); } litAt = j; }
+  if (follows) { const s = $('#stage'), H = s.clientHeight, y = ws[j] ? ws[j].offsetTop + el.offsetParent.offsetTop - (el.offsetParent === s ? s.offsetTop : 0) : 0; const top = s.scrollTop; if (jump || y < top + 40 || y > top + H * 0.62) glide(Math.max(0, y - H * 0.3), jump); }
+  pill();
+}
+function glide(y, jump) { const s = $('#stage'); auto = Date.now() + (jump || calm() ? 200 : 900); s.scrollTo({ top: y, behavior: jump || calm() ? 'auto' : 'smooth' }); }
+function pill() { $('#follow').hidden = follows || !isOpen; }
+function loop() { cancelAnimationFrame(raf); const f = () => { if (!isOpen || P.tab !== 'words') return; sync(); if (playing()) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); }
+const letgo = () => { if (follows) { follows = false; pill(); } };
+$('#stage').addEventListener('wheel', letgo, { passive: true }); $('#stage').addEventListener('touchmove', letgo, { passive: true });
+$('#stage').addEventListener('keydown', (e) => { if (e.target === e.currentTarget && ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) letgo(); });
+$('#stage').addEventListener('scroll', () => { if (Date.now() > auto) letgo(); }, { passive: true });
+$('#stage').addEventListener('click', (e) => {                       // tap a word to listen from there
+  const p = e.target.closest('[data-p]'); if (!p || String(getSelection())) return; split(p); const w = document.elementFromPoint(e.clientX, e.clientY), i = +p.dataset.p, j = w && w.classList.contains('w') ? [...p.children].indexOf(w) : 0;
+  seek(WORDS.st[WORDS.first[i] + j] - 0.05); if (!playing()) toggle();
+});
+function openPlayer(tab) {
+  if (!P.id) return; if (tab) P.tab = tab; isOpen = true; backTo = document.activeElement; const p = $('#player'); p.inert = false; p.classList.add('open'); root.classList.add('playing-open'); $$('.nav,#view,#mini').forEach((n) => { n.inert = true; });
+  follows = true; paint(true); stage(); $('[data-act=collapse]').focus({ preventScroll: true }); keep();
+}
+function closePlayer() { if (!isOpen) return; isOpen = false; const p = $('#player'); p.inert = true; p.classList.remove('open'); root.classList.remove('playing-open'); $$('.nav,#view,#mini').forEach((n) => { n.inert = false; }); paint(true); keep(); if (backTo && backTo.isConnected) backTo.focus({ preventScroll: true }); }
+function topicsList() {
+  const whole = P.id === 'talk', k = topicAt(now());
+  $('#topicsIn').innerHTML = '<div class="choice" role="group" aria-label="How to play"><button data-act="mode" data-v="talk" aria-pressed="' + whole + '">The whole talk</button><button data-act="mode" data-v="one" aria-pressed="' + !whole + '">One topic at a time</button></div><ul class="tl">' + PARTS.map((p) => '<li><h3>' + esc(p[1]) + '</h3>' + TP.filter((t) => t.part === p[0]).map((t) => '<button data-act="pick" data-v="' + t.id + '"' + (t === k ? ' aria-current="true"' : '') + '>' + esc(t.title) + '<small>' + (whole ? clock(t.t0) : mins(t.t1 - t.t0)) + '</small></button>').join('') + '</li>').join('') + '</ul>';
+  $('#topics').showModal(); const c = $('#topicsIn [aria-current]'); if (c) c.scrollIntoView({ block: 'center' });
+}
+
+/* ── the worksheet ── */
+const shown = load('shown', {});
+function blank(a, t, k) {
+  const on = shown[k]; return '<span class="bl ' + (on ? 'on' : 'off') + '" role="button" tabindex="0" data-act="blank" data-k="' + k + '" data-t="' + t + '" data-a="' + esc(a) + '"' + (on ? '' : ' style="width:' + Math.min(26, Math.max(7, a.length * 0.5)).toFixed(1) + 'em" aria-label="Blank. Show the answer."') + '>' + (on ? esc(a) : 'Tap to reveal') + '</span><span class="hr">' + (on ? hearBtn(t) : '') + '</span>';
+}
+const hearBtn = (t) => '<button class="hear" data-act="hear" data-v="' + t + '" aria-label="Hear this answer in the talk">' + ic('play', 1) + '</button>';
+function setBlank(k, on, fresh) {
+  if (on) shown[k] = 1; else delete shown[k];
+  $$('.bl[data-k="' + k + '"]').forEach((b) => { const h = b.nextElementSibling, tmp = document.createElement('span'); tmp.innerHTML = blank(b.dataset.a, b.dataset.t, k); const n = tmp.firstElementChild, focus = document.activeElement === b; if (fresh && on) n.classList.add('fresh'); h.innerHTML = tmp.lastElementChild.innerHTML; b.replaceWith(n); if (focus) n.focus({ preventScroll: true }); });
+  $$('[data-need="' + k + '"]').forEach((x) => { x.className = on ? '' : 'no'; x.textContent = on ? x.dataset.x : ''; });
+}
+function secHTML(topic, links) {
+  const s = SECS[topic]; let n = 0; const rich = (x) => bold(x).replace(/\[\[(.+?)\|([\d.]+)\]\]/g, (m, a, t) => blank(a.replace(/&quot;/g, '"').replace(/&amp;/g, '&'), t, topic + ':' + n++));
+  const B = { h: (b) => '<h3>' + rich(b[1]) + '</h3>', p: (b) => '<p>' + rich(b[1]) + '</p>', b: (b) => '<p class="boxed">' + rich(b[1]) + '</p>', m: (b) => '<p class="hand">' + rich(b[1]) + '</p>',
+    v: (b) => '<blockquote class="verse">' + esc(b[2]) + '<cite>' + esc(b[1]) + ', NIV</cite></blockquote>', q: (b) => '<blockquote class="quote">“' + rich(b[1]) + '”<cite>' + esc(b[2]) + '</cite></blockquote>',
+    l: (b) => '<ul>' + b[1].map((x) => '<li>' + rich(x) + '</li>').join('') + '</ul>', t: (b) => '<table class="years"><caption class="sr">Years ago, and what appeared</caption>' + b[1].map((r) => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('') + '</table>',
+    fix: (b) => { const f = FIXES[b[1]], o = f[2][0] === '#'; return '<details class="fix"><summary>Good to know: ' + esc(f[0].charAt(0).toLowerCase() + f[0].slice(1)).replace(/^(polkinghorne|lucy|joshua|darwin|leakey)/, (x) => x[0].toUpperCase() + x.slice(1)) + '</summary><p>' + esc(f[1]) + '</p><p><a href="' + f[2] + '"' + (o ? '' : ' target="_blank" rel="noopener"') + '>' + (o ? 'Read more in Study' : 'See the source') + '</a></p></details>'; },
+    tree: () => { const L = [['trunk', 0, 'God created. Gen 1:1'], ['young', 1, 'Young Earth'], ['gap', 3, 'Gap'], ['dayage', 3, 'Day-age'], ['theistic', 3, 'Theistic evolution'], ['roots', 4, 'Hebrews 11:3']]; return '<div class="st"><img src="assets/tree/tree.webp?v=47643bff" width="1100" height="' + TREE_AT.h + '" alt="A tree with four branches rising from one trunk" loading="lazy">' + L.map(([p, i, x]) => { const k = 'tree:' + i, on = shown[k]; return '<b class="' + (on ? '' : 'no') + '" style="left:' + LIMB[p][0] + '%;top:' + LIMB[p][1] + '%" data-need="' + k + '" data-x="' + x + '">' + (on ? x : '') + '</b>'; }).join('') + '</div>'; } };
+  return '<section class="sec" data-sec="' + topic + '">' + (links ? '<div class="sec-top">' + (isOpen ? '<span>' + esc(T[topic].title) + '</span>' : '<a href="#/t/' + topic + '">' + esc(T[topic].title) + '</a>') + '<button data-act="hear" data-v="' + T[topic].t0 + '" aria-label="Hear ' + esc(T[topic].title) + '">' + ic('play', 1) + mins(T[topic].t1 - T[topic].t0) + '</button></div>' : '') + s.blocks.map((b) => B[b[0]](b)).join('') + '</section>';
+}
+const toolsHTML = (n) => '<div class="tools"><button class="btn line small" data-act="all" data-v="1">Reveal all</button><button class="btn line small" data-act="all" data-v="">Hide all</button><button class="btn line small" data-act="photo" data-v="' + n + '">See the original page</button></div>';
+const genesis = () => GENESIS.map((d) => '<h3>' + esc(d[0]) + '</h3><p>' + d[1].map((v) => '<sup>' + v[0].split(':')[1] + '</sup>' + esc(v[1])).join(' ') + '</p>').join('') + '<p style="margin-top:1.2em"><small>Genesis 1:1 to 2:3, Berean Standard Bible</small></p>';
+
+/* ── pages ── */
+const wave = (seed, h) => { let d = 'M0 ' + h + 'V' + h * 0.6, y = h * 0.6, r = seed * 7919 % 233280; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280; for (let x = 0; x < 1200; x += 100) { const n = h * (0.14 + rnd() * 0.68); d += 'C' + (x + 34) + ' ' + y.toFixed(1) + ' ' + (x + 66) + ' ' + n.toFixed(1) + ' ' + (x + 100) + ' ' + n.toFixed(1); y = n; } return [d + 'V' + h + 'Z', d.replace(/^M0 \d+V/, 'M0 ')]; };
+const edge = (n, grass) => { const w = wave(n, 30); return '<svg class="edge" viewBox="0 0 1200 30" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="' + w[0] + '"/>' + (grass ? '<path class="grass" d="' + w[1] + '"/>' : '') + '</svg>'; };
+const artRow = (a) => '<li><a href="#/study/' + a.id + '"><strong>' + (a.limb ? '<i class="lf" style="--c:var(--' + a.limb + ')"></i>' : '') + esc(a.t) + '</strong><span>' + esc(a.s) + '</span></a></li>';
+const listenCard = (id) => '<div class="listen"><div class="listen-top"><button class="big" data-act="playtopic" data-v="' + id + '" data-pp="' + id + '" data-name="this topic" aria-label="Play this topic">' + ic('play', 1) + '</button><div><strong>Listen to this topic</strong><small>' + mins(len(id)) + (heard[id] ? ', heard' : '') + '</small></div></div>' + seekHTML(id) + '<div class="listen-row"><div data-speed></div><button class="btn line small" data-act="along" data-v="' + id + '">Read along</button></div></div>';
+const PAGES = {
+  home() {
+    const at = P.pos.talk || 0;
+    return ['', '<div class="hero"><div class="wrap hero-in"><div class="hero-text"><h1 tabindex="-1">Origins</h1><p>What science and the Bible have to say about how everything began.</p></div><div class="tree" id="homeTree">' +
+      [['young', 'Young Earth', 't/young'], ['gap', 'Gap theory', 't/gap'], ['dayage', 'Day-age', 't/dayage'], ['theistic', 'Theistic evolution', 't/theistic'], ['trunk', 'God created', 'study/shared'], ['roots', 'By faith we understand', 't/which']].map((x) => '<a class="tag" href="#/' + x[2] + '" data-at="' + x[0] + '"' + (LIMB[x[0]] && x[0] !== 'trunk' && x[0] !== 'roots' ? ' style="--c:var(--' + x[0] + ')"' : '') + '><span>' + x[1] + '</span></a>').join('') +
+      '</div><div class="whole"><button class="big" data-act="playtalk" data-pp="talk" data-name="the whole talk" aria-label="Play the whole talk">' + ic('play', 1) + '</button><div><strong>' + (at > 5 ? 'Carry on with the talk' : 'Play the whole talk') + '</strong><small>' + (at > 5 ? long(DUR - at) + ' left' : long(DUR) + ', start to finish') + '</small></div></div></div></div>' +
+      PARTS.map((p, i) => '<section class="soil" style="--b:var(--' + p[0] + ')">' + edge(i + 3, !i) + '<div class="wrap"><div><h2>' + esc(p[1]) + '</h2>' + (p[2] ? '<p>' + esc(p[2]) + '</p>' : '') + '</div><ul class="rows">' + TP.filter((t) => t.part === p[0]).map((t) => { const l = len(t.id), q = P.pos[t.id] || 0; return '<li><a href="#/t/' + t.id + '">' + esc(t.title) + '<small' + (heard[t.id] ? ' class="heard">Heard, ' : '>') + mins(l) + '</small></a><button data-act="playtopic" data-v="' + t.id + '" data-pp="' + t.id + '" data-name="' + esc(t.title) + '" aria-label="Play ' + esc(t.title) + '">' + ic('play', 1) + '</button>' + (q > 5 ? '<i class="prog" style="width:' + (q / l * 100).toFixed(1) + '%"></i>' : '') + '</li>'; }).join('') + '</ul></div></section>').join(''), 'home'];
+  },
+  t(id) {
+    const t = T[id], x = TOPICS[id]; if (!t) return PAGES.home(); const s = SECS[id], limb = t.part === 'branches' && LIMB[id], n = TP[t.i + 1], b = TP[t.i - 1], part = PARTS.find((p) => p[0] === t.part);
+    return [t.title, '<div style="--b:' + colour(id) + '"><header class="head' + (limb ? ' with-limb' : '') + '"><div class="wrap"><a class="back" href="#/">' + ic('left') + esc(part[1]) + '</a><div><h1 tabindex="-1">' + esc(t.title) + '</h1><p>' + esc(x[0]) + '</p></div>' + (limb ? '<div class="limb" style="--x:' + limb[0] + '%;--y:' + limb[1] + '%"><img src="assets/tree/tree.webp?v=47643bff" alt=""><img src="assets/tree/tree.webp?v=47643bff" alt=""></div>' : '') + '</div>' + edge(t.i + 11) + '</header><div class="wrap cols"><div>' +
+      (s ? '<h2>On the worksheet</h2><div class="sheet">' + secHTML(id) + '</div>' + toolsHTML(s.page.n) : id === 'genesis' ? '<h2>Genesis 1</h2><div class="gen">' + genesis() + '</div>' : '<h2>Before you start</h2><p>Have the worksheet to hand if you have a copy. If not, every page is here, and each blank opens with a tap. You can listen straight through, or take one topic at a time.</p><p><a class="btn line" href="#/sheet/1">Open the worksheet</a></p>') +
+      '</div><div class="side">' + listenCard(id) + (x[2].length ? '<section><h2>Go deeper</h2><ul class="arts">' + x[2].map((a) => artRow(ART[a])).join('') + '</ul></section>' : '') + '<section class="ask"><b>To think about</b>' + esc(x[1]) + '</section></div></div><div class="wrap turn">' + (b ? '<a class="btn line small" href="#/t/' + b.id + '">' + ic('left') + 'Previous</a>' : '<span></span>') + (n ? '<a class="btn small" href="#/t/' + n.id + '">Next: ' + esc(n.title) + '</a>' : '<a class="btn small" href="#/study">Go to Study</a>') + '</div></div>', 'home'];
+  },
+  sheet(n) {
+    n = Math.min(6, Math.max(1, +n || 1)); const p = SHEET[n - 1];
+    return ['Worksheet, page ' + n, '<div class="wrap read" id="booklet" data-n="' + n + '"><header class="plain"><h1 tabindex="-1">Worksheet</h1><p>Page ' + n + ' of 6: ' + esc(p.title.charAt(0).toLowerCase() + p.title.slice(1)).replace('genesis', 'Genesis').replace('earth', 'Earth') + '</p></header><nav class="pager" aria-label="Worksheet pages">' + SHEET.map((q) => '<a href="#/sheet/' + q.n + '" aria-label="Page ' + q.n + ', ' + esc(q.title) + '"' + (q.n === n ? ' aria-current="page"' : '') + '>' + q.n + '</a>').join('') + '</nav>' + '<div class="sheet">' + p.sections.map((s) => secHTML(s.topic, true)).join('') + '</div>' + toolsHTML(n) + '<div class="turn">' + (n > 1 ? '<a class="btn line small" href="#/sheet/' + (n - 1) + '">' + ic('left') + 'Page ' + (n - 1) + '</a>' : '<span></span>') + (n < 6 ? '<a class="btn small" href="#/sheet/' + (n + 1) + '">Page ' + (n + 1) + ic('right') + '</a>' : '') + '</div></div>', 'sheet'];
+  },
+  study(id) {
+    if (id === 'compare') return ['The four views side by side', '<div class="wrap"><header class="plain"><a class="back" href="#/study">' + ic('left') + 'Study</a><h1 tabindex="-1">The four views side by side</h1><p>One question at a time, with each branch’s usual answer. People within a view can differ.</p></header>' + COMPARE.map((c) => '<section class="cmp"><h2>' + esc(c[0]) + '</h2><dl>' + VIEW4.map((v, i) => '<div style="--c:var(--' + v[0] + ')"><dt>' + v[1] + '</dt><dd>' + esc(c[i + 1]) + '</dd></div>').join('') + '</dl></section>').join('') + '<p class="tools">' + VIEW4.map((v) => '<a class="btn line small" href="#/study/' + v[2] + '">' + v[1] + '</a>').join('') + '</p></div>', 'study'];
+    if (id === 'people') return ['The scholars', '<div class="wrap read art"><header class="plain"><a class="back" href="#/study">' + ic('left') + 'Study</a><h1 tabindex="-1">The scholars</h1><p>Everyone quoted in Study believes that God created. They do not all agree on how or when, so each one’s view is shown where it is known.</p></header>' + Object.entries(PEOPLE).map(([k, p]) => '<section class="voice"><h3>' + esc(p[0]) + '</h3><p class="who">' + esc(p[1]) + (p[2] ? '. View: ' + VIEWS[p[2]].toLowerCase().replace('earth', 'Earth').replace('reformation', 'Reformation') : '') + '</p><p class="src">' + ARTICLES.filter((a) => (a.w || []).some((w) => w[0] === k)).map((a) => '<a href="#/study/' + a.id + '">' + esc(a.t) + '</a>').join(', ') + '</p></section>').join('') + '</div>', 'study'];
+    const a = ART[id];
+    if (!a) return ['Study', '<div class="wrap read"><header class="plain"><h1 tabindex="-1">Study</h1><p>Short readings on every topic in the talk, drawn from scholars who believe God created the heavens and the earth.</p><input class="find" id="find" type="search" placeholder="Search the readings" aria-label="Search the readings"></header><div id="found"></div><div id="lib"><ul class="arts" style="margin-top:24px"><li><a href="#/study/compare"><strong>The four views side by side</strong><span>Nine questions, and how each branch answers them.</span></a></li><li><a href="#/study/people"><strong>The scholars</strong><span>Who they are, what they studied and which view they hold.</span></a></li></ul>' + GROUPS.map((g) => '<section class="group"><h2>' + esc(g[1]) + '</h2><p>' + esc(g[2]) + '</p><ul class="arts">' + ARTICLES.filter((x) => x.g === g[0]).map(artRow).join('') + '</ul></section>').join('') + '</div><p style="padding:30px 0 40px"><small>Scholars’ views are given in our own words, with a link to where each one says it.</small></p></div>', 'study'];
+    const ls = (h, l) => l ? '<div><h2>' + h + '</h2><ul>' + l.map((x) => '<li>' + esc(x) + '</li>').join('') + '</ul></div>' : '', ext = (t, u) => '<a href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(t) + '</a>';
+    return [a.t, '<div style="--b:' + (a.limb ? 'var(--' + a.limb + ')' : 'var(--' + { science: 'science', genesis: 'bible', views: 'branches', trunk: 'hold' }[a.g] + ')') + '"><header class="head' + (a.limb ? ' with-limb' : '') + '"><div class="wrap' + (a.limb ? '' : ' read') + '"><a class="back" href="#/study">' + ic('left') + 'Study</a><div><h1 tabindex="-1">' + esc(a.t) + '</h1><p>' + esc(a.s) + '</p></div>' + (a.limb ? '<div class="limb" style="--x:' + LIMB[a.limb][0] + '%;--y:' + LIMB[a.limb][1] + '%"><img src="assets/tree/tree.webp?v=47643bff" alt=""><img src="assets/tree/tree.webp?v=47643bff" alt=""></div>' : '') + '</div>' + edge(a.id.length * 5 + 2) + '</header><article class="wrap read art">' +
+      (a.v ? '<blockquote class="verse">' + esc(a.v[1]) + '<cite>' + esc(a.v[0]) + ', BSB</cite></blockquote>' : '') + a.b.map((p) => '<p>' + bold(p) + '</p>').join('') +
+      (a.x ? '<table class="pair"><tr><th scope="col">' + a.x[0].map(esc).join('</th><th scope="col">') + '</th></tr>' + a.x[1].map((r) => '<tr><td>' + r.map(esc).join('</td><td>') + '</td></tr>').join('') + '</table>' : '') + (a.p ? '<div class="two">' + ls('What supports it', a.p) + ls('Questions it faces', a.q) + '</div>' : '') +
+      (a.w ? '<h2>What the scholars say</h2>' + a.w.map((w) => { const p = PEOPLE[w[0]]; return '<section class="voice"><h3>' + esc(p[0]) + '</h3><p class="who">' + esc(p[1]) + (p[2] ? '. View: ' + VIEWS[p[2]].toLowerCase().replace('earth', 'Earth').replace('reformation', 'Reformation') : '') + '</p><p>' + esc(w[1]) + '</p><p class="src">' + ext(w[2], w[3]) + '</p></section>'; }).join('') : '') +
+      (a.d ? '<div class="note"><b>Where believers differ</b>' + esc(a.d) + '</div>' : '') + (a.c ? '<div class="note"><b>Handle with care</b>' + esc(a.c) + '</div>' : '') + (a.l ? '<h2>Read more</h2><p class="links src">' + a.l.map((l) => ext(l[0], l[1])).join('<br>') + '</p>' : '') +
+      '<h2>In the talk</h2><ul class="arts">' + a.topics.map((t) => '<li><a href="#/t/' + t + '"><strong>' + esc(T[t].title) + '</strong><span>' + mins(len(t)) + '</span></a></li>').join('') + '</ul></article></div>', 'study'];
+  },
+  more(sub) {
+    const pr = load('prefs', {}), ch = (k, o, c) => '<div class="choice" role="group">' + o.map((x) => '<button data-act="pref" data-k="' + k + '" data-v="' + x[0] + '" aria-pressed="' + (String(c) === String(x[0])) + '">' + x[1] + '</button>').join('') + '</div>';
+    const solo = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    return ['More', '<div class="wrap read"><header class="plain"><h1 tabindex="-1">More</h1></header><section class="set"><h2>Light</h2>' + ch('theme', [['auto', 'Automatic'], ['day', 'Day'], ['night', 'Night']], pr.theme || 'auto') + '</section><section class="set"><h2>Text size</h2>' + ch('scale', [[1, 'Standard'], [1.12, 'Larger'], [1.26, 'Largest']], pr.scale || 1) + '</section>' +
+      (solo ? '' : '<section class="set" id="install"><h2>Add Origins to your phone</h2><p>It opens like any other app. After your first visit the pages and transcript work without a connection. The recording needs one.</p>' + (ask ? '<p><button class="btn" data-act="install">Add to this device</button></p>' : '') + '<p><b>iPhone or iPad</b></p><ol class="steps"><li>Open this page in Safari.</li><li>Tap the Share button.</li><li>Choose “Add to Home Screen”, then “Add”.</li></ol><p><b>Android</b></p><ol class="steps"><li>Open this page in Chrome.</li><li>Tap the menu, the three dots at the top.</li><li>Choose “Add to Home screen” or “Install app”.</li></ol></section>') +
+      '<section class="set"><h2>About</h2><p>Origins is a talk by Heather Walker, an engineering professor, on what science and the Bible say about how everything began. The recording is ' + long(DUR) + '. The worksheet is the one handed out that evening, with the handwritten answers.</p><p>The transcript was made by computer and then proofread. If a word looks wrong, trust the recording. Where the talk or the worksheet has a slip, it has been left as it was, with a “Good to know” note beside it.</p><p>The Study readings were gathered afterwards and are not part of the talk. Bible verses on the worksheet are from the New International Version. Others are from the Berean Standard Bible, which is in the public domain.</p></section><section class="set"><h2>Start over</h2><p>Hide every answer and forget what you have heard on this device.</p><button class="btn line" data-act="reset">Clear my progress</button></section></div>', 'more'];
+  }
+};
+let ask = null; addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; if (location.hash.startsWith('#/more')) go(true); });
+
+/* ── moving between pages ── */
+const spots = {}; let here = null, link = false;
+function go(same) {
+  const h = location.hash.replace(/^#\/?/, ''), [a, b] = h.split('/'), f = PAGES[{ '': 'home', t: 't', sheet: 'sheet', study: 'study', more: 'more' }[a] || 'home'](b);
+  if (isOpen) closePlayer(); $$('dialog[open]').forEach((d) => d.close());
+  if (here !== null && !same) spots[here] = scrollY; const y = same ? scrollY : link ? 0 : spots[h] || 0; here = h; link = false;
+  $('#view').innerHTML = f[1]; document.title = f[0] ? f[0] + ' | Origins' : 'Origins'; $$('.nav [data-nav]').forEach((n) => { if (n.dataset.nav === f[2]) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current'); });
+  $$('#view [data-speed]').forEach(speedMake); paint(true); icons(); scrollTo(0, y); if (same !== true && same !== 'first') { const t = $('#view h1'); if (t) t.focus({ preventScroll: true }); } if (!a || !PAGES[a]) treeHome();
+}
+addEventListener('hashchange', () => go());
+history.scrollRestoration = 'manual';
+
+/* ── everything that can be tapped ── */
+const ACT = {
+  toggle, open: () => openPlayer(), collapse: closePlayer, topics: topicsList, shut: (e, b) => b.closest('dialog').close(), retry: stage, follow: () => { follows = true; if (P.tab === 'sheet') $$('#stageIn .sec.cur').forEach((s) => s.classList.remove('cur')); sync(true); pill(); },
+  stop() { au.pause(); keep(); P.id = null; au.removeAttribute('src'); au.load(); ready = false; pend = null; save('listen', { id: null, rate: P.rate, pos: P.pos, tab: P.tab }); paint(); icons(); },
+  by: (e, b) => seek(now() + +b.dataset.v), tab(e, b) { P.tab = b.dataset.v; follows = true; stage(); keep(); pill(); },
+  playtalk() { if (P.id === 'talk' && au.getAttribute('src')) toggle(); else { start('talk'); openPlayer(); } },
+  playtopic(e, b) { const v = b.dataset.v; if (P.id === v && au.getAttribute('src') && !au.ended) toggle(); else start(v); },
+  along(e, b) { if (P.id !== b.dataset.v) start(b.dataset.v); openPlayer('words'); }, hear: (e, b) => hear(+b.dataset.v),
+  mode(e, b) { const t = now(), on = playing(), id = b.dataset.v === 'talk' ? 'talk' : topicAt(t).id; if (id !== P.id && !(id !== 'talk' && P.id !== 'talk')) { track(id, t); if (on) play(); } $('#topics').close(); topicsList(); },
+  pick(e, b) { const k = T[b.dataset.v]; if (P.id === 'talk') start('talk', k.t0); else start(k.id, k.t0); $('#topics').close(); },
+  blank(e, b) { setBlank(b.dataset.k, !shown[b.dataset.k], true); save('shown', shown); },
+  all(e, b) { $$('.bl', $('#view')).forEach((x) => setBlank(x.dataset.k, !!b.dataset.v)); save('shown', shown); },
+  photo(e, b) { const n = b.dataset.v; $('#phH').textContent = 'The original page ' + n; $('#photoIn').innerHTML = '<img src="assets/notes/page-' + n + '.webp?v=8f7eb09f" width="1500" height="2000" alt="Photo of worksheet page ' + n + ' with handwritten answers" data-act="zoom">'; $('#photo').showModal(); }, zoom: (e, b) => b.classList.toggle('in'),
+  pref(e, b) { const p = load('prefs', {}), k = b.dataset.k; p[k] = k === 'scale' ? +b.dataset.v : b.dataset.v; save('prefs', p); prefs(); $$('[data-k="' + k + '"]').forEach((x) => x.setAttribute('aria-pressed', x === b)); },
+  install() { if (ask) { ask.prompt(); ask = null; } }, reset(e, b) { if (b.dataset.sure) { Object.keys(shown).forEach((k) => delete shown[k]); Object.keys(heard).forEach((k) => delete heard[k]); P.pos = {}; save('shown', shown); save('heard', heard); if (P.id) ACT.stop(); else save('listen', { rate: P.rate, pos: {}, tab: P.tab }); b.textContent = 'Progress cleared'; b.disabled = true; } else { b.dataset.sure = 1; b.textContent = 'Tap again to clear it'; } }
+};
+document.addEventListener('click', (e) => { if (e.target.tagName === 'DIALOG') { e.target.close(); return; } const a = e.target.closest('a[href^="#/"]'); if (a) { link = true; if (a.getAttribute('href') === (location.hash || '#/')) { link = false; scrollTo({ top: 0, behavior: calm() ? 'auto' : 'smooth' }); if (isOpen) closePlayer(); } return; } const b = e.target.closest('[data-act]'); if (b && ACT[b.dataset.act]) ACT[b.dataset.act](e, b); });
+document.addEventListener('keydown', (e) => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('.bl')) { e.preventDefault(); e.target.click(); } if (e.key === 'Escape' && isOpen && !$('dialog[open]')) closePlayer(); });
+document.addEventListener('input', (e) => { if (e.target.id !== 'find') return; const q = e.target.value.trim().toLowerCase(), r = q.length < 2 ? null : ARTICLES.filter((a) => (JSON.stringify([a.t, a.s, a.b, a.v, a.c, a.d, a.p, a.q]) + (a.w || []).map((w) => PEOPLE[w[0]][0] + w[1] + w[2]).join(' ')).toLowerCase().includes(q)); $('#lib').hidden = !!r; $('#found').innerHTML = r ? '<p style="margin-top:20px" role="status">' + (r.length ? r.length + (r.length === 1 ? ' reading' : ' readings') : 'Nothing found. Try a shorter word, or a name such as “Augustine”.') + '</p><ul class="arts">' + r.map(artRow).join('') + '</ul>' : ''; });
+let tx = 0, ty = 0; document.addEventListener('touchstart', (e) => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+document.addEventListener('touchend', (e) => { const b = $('#booklet'); if (!b || isOpen || $('dialog[open]') || !b.contains(e.target)) return; const c = e.changedTouches[0], dx = c.clientX - tx, n = +b.dataset.n + (dx < 0 ? 1 : -1); if (Math.abs(dx) > 70 && Math.abs(dx) > 2.2 * Math.abs(c.clientY - ty) && n > 0 && n < 7) { link = true; location.hash = '#/sheet/' + n; } }, { passive: true });
+function prefs() { const p = load('prefs', {}), n = p.theme === 'night' || (p.theme !== 'day' && matchMedia('(prefers-color-scheme: dark)').matches); root.classList.toggle('night', n); root.style.setProperty('--scale', p.scale || 1); $('meta[name=theme-color]').content = n ? '#211A14' : '#EAE2D3'; if (tree) tree.night(n); }
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => prefs());
+addEventListener('pagehide', keep); document.addEventListener('visibilitychange', () => { if (document.hidden) keep(); else if (isOpen) { sync(true); loop(); } });
+
+/* ── the tree: it grows on the loading screen, then the same tree stands on Home ── */
+let tree = null, dead = false, splashing = false, hidAt = 0;
+const treeLoad = import('./assets/tree/tree.js?v=d0246048').then((m) => { tree = m.createTree({ still: calm(), night: root.classList.contains('night') }); tree.canvas.setAttribute('aria-hidden', 'true'); tree.canvas.addEventListener('webglcontextlost', () => { dead = true; treeHome(); }); return tree; });
+treeLoad.catch(() => { dead = true; treeHome(); });
+function tags(pt, w, h) { $$('#homeTree .tag').forEach((a) => { const p = pt[a.dataset.at]; if (!p) return; const tw = a.offsetWidth, x = Math.min(w - tw - 8, Math.max(8, p[0] - tw / 2)), y = Math.min(h - 46, Math.max(0, p[1] - 22)); a.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; }); }
+function treeHome() {
+  const el = $('#homeTree'); if (!el || splashing) return;
+  if (dead) { if (!$('img', el)) { $$('canvas', el).forEach((c) => c.remove()); el.insertAdjacentHTML('afterbegin', '<img src="assets/tree/tree.webp?v=47643bff" alt="">'); } const w = el.clientWidth, h = el.clientHeight, W = w * 0.88, H = h * 0.92, k = Math.min(W / 1100, H / TREE_AT.h), pt = {}; Object.entries(LIMB).forEach(([n, p]) => { pt[n] = [w / 2 + (p[0] / 100 - 0.5) * 1100 * k, h / 2 + (p[1] / 100 - 0.5) * TREE_AT.h * k]; }); tags(pt, w, h); return; }
+  if (!tree) return; tree.onframe = () => { const e = $('#homeTree'); if (e && e.contains(tree.canvas)) tags(tree.points(), e.clientWidth, e.clientHeight); }; tree.rest(el);
+  let down = 0; el.onpointerdown = (e) => { if (e.target.closest('a')) return; down = e.clientX; el.setPointerCapture(e.pointerId); }; el.onpointermove = (e) => { if (down) { tree.turnBy((e.clientX - down) * 0.006); down = e.clientX; } }; el.onpointerup = el.onpointercancel = () => { down = 0; tree.letGo(); };
+}
+addEventListener('resize', () => { if (dead) treeHome(); });
+/* It plays each time the app is opened, and again when it is brought back after half an hour away,
+   but never over the recording. A tap skips it. If the 3D tree is not ready in 3 seconds, or cannot
+   run at all, the still tree rises instead. */
+function splash() {
+  if (splashing) return; splashing = true; const s = $('#splash'), tm = []; let done = false, begun = false; const later = (f, ms) => tm.push(setTimeout(f, ms));
+  s.className = 'splash'; root.classList.add('splashing'); $('#view').inert = $('.nav').inert = true;
+  const end = () => { if (done) return; done = true; tm.forEach(clearTimeout); s.classList.add('hide'); splashing = false; $('#view').inert = $('.nav').inert = false; if (tree) tree.onframe = null; treeHome(); prefs(); setTimeout(() => { if (!splashing) { root.classList.remove('splashing'); s.className = 'splash'; } }, calm() ? 0 : 720); };
+  const flat = () => { if (begun || done) return; begun = true; $('#splashFlat').src = 'assets/tree/tree.webp?v=47643bff'; s.classList.add('flat'); void s.offsetWidth; s.classList.add('run'); later(() => s.classList.add('named'), calm() ? 0 : 2200); later(end, calm() ? 1400 : 4200); };
+  s.onclick = end; treeLoad.then(() => { if (begun || done) return; if (dead) return flat(); begun = true; tree.onframe = () => { if (tree.grown() > 0.72) s.classList.add('named'); }; tree.play($('#splashTree'), () => later(end, calm() ? 1300 : 1500)); void s.offsetWidth; s.classList.add('run'); later(end, 12000); }).catch((e) => { console.error(e); if (begun) end(); else flat(); }); later(flat, 3000);
+}
+addEventListener('keydown', (e) => { if (splashing && ['Escape', 'Enter', ' '].includes(e.key)) { e.preventDefault(); $('#splash').click(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) hidAt = Date.now(); else if (hidAt && Date.now() - hidAt > 18e5 && !playing() && !isOpen) splash(); });
+
+$('.bar [data-seek]').outerHTML = seekHTML(''); $$('.bar [data-speed]').forEach(speedMake);
+go('first'); splash(); 
+if ('serviceWorker' in navigator && location.protocol !== 'file:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+
+</script>
+</body>
+</html>
