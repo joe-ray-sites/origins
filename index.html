@@ -129,7 +129,7 @@ svg.i { width: 1.35em; height: 1.35em; fill: none; stroke: currentColor; stroke-
 .lp-ctl { display: flex; align-items: center; justify-content: center; gap: 6px; } .lp-ctl button { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; } .lp-ctl svg { width: 31px; height: 31px; } .lp-ctl [data-act=hop] svg { width: 26px; height: 26px; } .lp-ctl button:disabled { opacity: .35; cursor: default; } .lp-ctl .pp { width: 56px; height: 56px; margin: 0 6px; background: var(--deep); color: var(--page); } .lp-ctl .pp svg { width: 28px; height: 28px; } .lp .seek input { margin-top: 0; } .lp .seek i { top: 23px; }
 .tracks { margin: 16px 0 24px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 12px 14px; } .tracks-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 0 6px 10px; } .tracks-head h2 { font-size: 1.42rem; } .tracks-head small, .tracks-head > span { color: var(--soft); font-size: .92rem; white-space: nowrap; }
 .tracks h3 { font-size: 1.06rem; margin: 18px 6px 8px; } .tracks ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .tracks li { position: relative; display: flex; align-items: stretch; border-radius: 14px; overflow: hidden; background: var(--page); border: 1.5px solid transparent; } .tracks li.cur { border-color: var(--deep); } .tracks li > i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--tint); transition: width .35s ease; }
-.tracks li button { position: relative; flex: 1; min-width: 0; min-height: 66px; padding: 9px 4px 9px 10px; display: flex; align-items: center; gap: 13px; text-align: left; border-radius: 12px; scroll-margin-top: 260px; } .tracks li a { position: relative; width: 48px; flex: none; display: grid; place-items: center; color: var(--soft); border-radius: 12px; } .tracks :focus-visible { outline-offset: -3px; }
+.tracks li button { position: relative; flex: 1; min-width: 0; min-height: 66px; padding: 9px 4px 9px 10px; display: flex; align-items: center; gap: 13px; text-align: left; border-radius: 12px; scroll-margin: 260px 0 calc(var(--nav) + 36px); } .tracks li a { position: relative; width: 48px; flex: none; display: grid; place-items: center; color: var(--soft); border-radius: 12px; } .tracks :focus-visible { outline-offset: -3px; }
 .dot { width: 42px; height: 42px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--deep); color: var(--page); } .dot svg { width: 21px; height: 21px; } .done .dot { background: var(--card); color: var(--deep); box-shadow: inset 0 0 0 1.5px var(--deep); }
 .tr-t { min-width: 0; } .tr-t strong { display: block; font: 600 1.06rem/1.22 var(--read); text-wrap: pretty; } .tr-t small { display: block; font-size: .88rem; line-height: 1.35; color: var(--soft); }
 
@@ -1142,7 +1142,7 @@ const artRow = (a) => '<li><a href="#/study/' + a.id + '"><strong>' + (a.limb ? 
 const listenCard = (id) => '<div class="listen"><div class="listen-top"><button class="big" data-act="playtopic" data-v="' + id + '" data-pp="' + id + '" data-name="this topic" aria-label="Play this topic">' + ic('play', 1) + '</button><div><strong>Listen to this topic</strong><small>' + mins(len(id)) + (id === 'old' ? ', all three theories' : '') + (heard[id] ? ', heard' : '') + '</small></div></div>' + seekHTML(id) + '<div class="listen-row"><div data-speed></div><button class="btn line small" data-act="along" data-v="' + id + '">Read along</button></div></div>';
 /* the Listen page: a shelf (the whole talk, then its five parts), the player, and the topics as chapters.
    On the "whole talk" shelf a topic is a place in the one long recording; on a part's shelf it is its own file. */
-let shelf = 'all';
+let shelf = 'all', lpPart = null;                                    // lpPart: the part last seen playing
 const tracksHTML = () => {
   const all = shelf === 'all', p = PARTS.find((x) => x[0] === shelf), i = PARTS.indexOf(p), l = all ? TP : TP.filter((t) => t.part === shelf);
   const row = (t) => '<li data-tr="' + t.id + '"><i></i><button data-act="row" data-v="' + t.id + '"><span class="dot">' + ic('play', 1) + '</span><span class="tr-t"><small>Topic ' + (t.i + 1) + '</small><strong>' + esc(t.title) + '</strong><small class="tr-s"></small></span></button><a href="#/t/' + t.id + '" aria-label="Notes on ' + esc(t.title) + '">' + ic('right') + '</a></li>';
@@ -1150,8 +1150,17 @@ const tracksHTML = () => {
     (all ? PARTS.map((x) => '<h3>' + esc(x[1]) + '</h3><ul>' + TP.filter((t) => t.part === x[0]).map(row).join('') + '</ul>').join('') : '<ul>' + l.map(row).join('') + '</ul>');
 };
 const put = (e, k, v) => { if (e[k] !== v) e[k] = v; };
+function shelfTo(id) {
+  shelf = id; here = 'listen/' + id; history.replaceState(null, '', '#/' + here); const had = $('#tracks').contains(document.activeElement);
+  $$('.shelf button').forEach((x) => { x.setAttribute('aria-pressed', x.dataset.v === id); });
+  $('#tracks').innerHTML = tracksHTML(); lpPaint(); const c = had && $('.tracks .cur button'); if (c) c.focus({ preventScroll: true });
+  const r = $('.shelf'), x = $('[aria-pressed=true]', r), left = x.offsetLeft - r.offsetLeft - 20; r.scrollTo({ left, behavior: calm() ? 'auto' : 'smooth' });
+  setTimeout(() => { if (shelf === id) r.scrollTo({ left }); }, 700);      // a locked phone runs no slide, so make sure it lands
+}
 function lpPaint() {
-  const k = P.id && topicAt(now()), on = playing(), solo = P.id && P.id !== 'talk';
+  const k = P.id && topicAt(now()), on = playing(), was = lpPart; lpPart = k ? k.part : null;
+  // When the talk moves into the next part, the shelf goes with it, unless another part is being browsed.
+  if (k && was && was !== k.part && shelf === was) return shelfTo(k.part);
   put($('#lpT'), 'textContent', k ? k.title : 'Tap a topic to begin'); put($('#lpR'), 'hidden', !k);
   put($('#lpN'), 'textContent', !k ? 'Player' : P.id === 'old' ? 'Old Earth, part ' + (OLD.indexOf(k) + 1) + ' of 3' : 'Topic ' + (k.i + 1) + ' of ' + TP.length);
   $$('.lp [data-act=by]').forEach((b) => put(b, 'disabled', !k)); $$('.lp [data-act=hop]').forEach((b) => put(b, 'disabled', !k || !TP[k.i + +b.dataset.v]));
@@ -1176,6 +1185,7 @@ const PAGES = {
       '</ul>' + (matchMedia('(display-mode: standalone)').matches || navigator.standalone ? '' : '<p class="get"><a class="btn line" href="#/more/install">Add to your phone</a></p>') + '</div></section>', 'home'];
   },
   listen(p) {
+    lpPart = null;
     if (p === 'all' || PARTS.some((x) => x[0] === p)) shelf = p; else if (P.id) shelf = P.id === 'talk' ? 'all' : T[P.id].part;
     const tile = (id, n, t, m) => '<button data-act="shelf" data-v="' + id + '" aria-pressed="' + (id === shelf) + '" style="--b:var(--' + (id === 'all' ? 'chrome' : id) + ')"><small>' + n + '</small><strong>' + esc(t) + '</strong><small>' + m + '</small></button>';
     return ['Listen', '<div class="wrap lgrid"><header class="plain"><h1 tabindex="-1">Listen</h1><p>Heather Walker’s talk on how everything began.</p></header><div class="shelf" role="group" aria-label="Choose what to play">' + tile('all', 'Whole talk', 'Start to finish', long(DUR)) +
@@ -1247,7 +1257,7 @@ const ACT = {
   menu: () => menu($('#menu').hidden), rail: () => rail(!root.classList.contains('rail-open'), innerWidth >= 1024),
   night() { const p = load('prefs', {}); p.theme = root.classList.contains('night') ? 'day' : 'night'; save('prefs', p); prefs(); $$('#view [data-k=theme]').forEach((x) => x.setAttribute('aria-pressed', x.dataset.v === p.theme)); },
   begin() { if (P.id) toggle(); else start(shelf === 'all' ? 'talk' : TP.find((t) => t.part === shelf).id); }, hop: (e, b) => hop(+b.dataset.v),
-  shelf(e, b) { shelf = b.dataset.v; history.replaceState(null, '', '#/listen/' + shelf); here = 'listen/' + shelf; $$('.shelf button').forEach((x) => x.setAttribute('aria-pressed', x === b)); $('#tracks').innerHTML = tracksHTML(); b.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: calm() ? 'auto' : 'smooth' }); lpPaint(); },
+  shelf: (e, b) => shelfTo(b.dataset.v),
   row(e, b) { const v = b.dataset.v, all = shelf === 'all', same = P.id && topicAt(now()).id === v; if (same && (playing() || !all || P.id === 'talk')) toggle(); else if (all) start('talk', same ? now() : T[v].t0); else start(v); },
   toggle, open: () => openPlayer(), words: () => openPlayer('words'), collapse: closePlayer, topics() { closePlayer(); if (!$('.lp')) { link = true; location.hash = '#/listen'; } }, shut: (e, b) => b.closest('dialog').close(), retry: stage, follow: () => { follows = true; if (P.tab === 'sheet') $$('#stageIn .sec.cur').forEach((s) => s.classList.remove('cur')); sync(true); pill(); },
   stop() { au.pause(); keep(); P.id = null; au.removeAttribute('src'); au.load(); ready = false; pend = null; save('listen', { id: null, rate: P.rate, pos: P.pos, tab: P.tab }); paint(); icons(); },
