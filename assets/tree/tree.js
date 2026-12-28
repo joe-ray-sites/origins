@@ -389,7 +389,7 @@ function createTree({ still = false, night = false } = {}) {
     // far enough back for the whole tree, whichever way the screen is turned
     const fit = (wide, tall) => Math.max(wide / (2 * half * asp), tall / (2 * half));
     if (mode === 'play') {
-      const land = asp > 0.9, full = land ? fit(4.9, 8.2) : fit(4.9, 7.6), k = still ? 1 : ease(clamp((g - 0.1) / 0.86)), d = mix(Math.min(full * 0.5, 6.2), full, k), y = mix(0.3, land ? 1.92 : 1.0, k);
+      const full = fit(4.9, 8.2), sky = Math.max(1, 4.13 - 0.27 * Math.max(4.9 / asp, 8.2)), k = still ? 1 : ease(clamp((g - 0.1) / 0.86)), d = mix(Math.min(full * 0.5, 6.2), full, k), y = mix(0.3, sky, k);
       cam.position.set(0, y + mix(1.9, 1.15, k) * d * 0.16, d); cam.lookAt(0, y, 0);
     } else { const d = fit(4.75, 6.35), y = 1.14; cam.position.set(0, y + d * mix(0.184, 0.1, smooth(glide)), d); cam.lookAt(0, y, 0); }     // glide: from the loading screen's height of eye to Home's
   }
