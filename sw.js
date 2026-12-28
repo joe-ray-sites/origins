@@ -1,7 +1,7 @@
 // Origins offline service worker. Holds the pages, the tree, the fonts and the transcript, so everything
 // but the recording works with no signal after one visit. The version in CACHE is set by tools/build.py
 // from the files themselves. Every app on this address shares one origin: only ever delete "origins-" caches.
-const CACHE = 'origins-77c325e57f';
+const CACHE = 'origins-ec4b5b1151';
 const PRE = [
  "./",
  "index.html",
