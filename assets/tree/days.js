@@ -9,15 +9,18 @@
      day 5          fish first, then birds.
      day 6          land animals, then man, then woman.
 
-   One turn lasts LOOP seconds. Each day runs for RUN seconds and begins STEP after the one before, so a
-   day is still finishing while the next begins. Everything is a function of the time t, so any moment
-   can be asked for. Colours are written straight to the screen (no tone mapping).
+   One turn lasts LOOP seconds: six days of RUN seconds each. The scene itself is written on a shorter
+   score of 30 beats (t, with the days beginning at BEATS); score() says which beat a second falls on.
+   Everything is a function of that time, so any moment can be asked for. Fish, whale and birds keep to
+   real seconds (alive), so they swim and fly at one steady speed from day 5 into day 6. Colours are written straight to the screen (no tone mapping).
 
      createDays({ still }) → { canvas, put(el), play(), pause(), at(t), time(), day(), playing(), onday }   */
 import * as THREE from './three.module.min.js';
 
-const LOOP = 30, STEP = 4.4, RUN = 8, DAWN = 1.25;                                    // DAWN: how long the beginning holds before the light
-const START = [DAWN, 1, 2, 3, 4, 5].map((n, i) => (i ? n * STEP : n));
+const RUN = 8, LOOP = RUN * 6, BEATS = [0, 4.4, 8.8, 13.2, 17.6, 22, 30], DAWN = 1.25;    // DAWN: the beat on which the light comes
+const score = (c) => { const i = Math.min(5, Math.floor(c / RUN)); return BEATS[i] + (c / RUN - i) * (BEATS[i + 1] - BEATS[i]); };
+const clockOf = (b) => { let i = 5; while (i && b < BEATS[i]) i--; return (i + (b - BEATS[i]) / (BEATS[i + 1] - BEATS[i])) * RUN; };
+const START = [DAWN, ...BEATS.slice(1, 6)], STARTS = START.map(clockOf);                 // in beats, and in seconds
 const BEST = [3.5, 7.7, 12.7, 16.75, 20.9, 27.7];                                     // the fullest moment of each day, for a still picture
 const V3 = THREE.Vector3, TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), mix = (a, b, t) => a + (b - a) * t;
@@ -344,16 +347,17 @@ function createDays({ still = false } = {}) {
     }`, D, { transparent: true, depthTest: false, depthWrite: false }), 20);
 
   /* ── one moment ── */
-  let t = 0, run = 0, w0 = 0, h0 = 0; const look = new V3(), dir = (o, a, b) => o.set(a, b, -1).normalize();
+  let c0 = 0, t = 0, run = 0, w0 = 0, h0 = 0; const look = new V3(), dir = (o, a, b) => o.set(a, b, -1).normalize();
   const tone = (o, i, a, b, k) => { const p = LIGHT[a][i], q = LIGHT[b][i]; o.set(mix(p[0], q[0], k), mix(p[1], q[1], k), mix(p[2], q[2], k)); };
   function pose() {
+    const alive = Math.max(0, c0 - STARTS[4]) * 0.775;
     U.uT.value = run + 40; let [a, b, k] = along(SKY, t); k = smooth(k); [U.uZen, U.uHor, U.uKey, U.uAmb, U.uSea].forEach((o, i) => tone(o.value, i, a[1], b[1], k));
     let s = along(SUN, t); const sx = mix(s[0][1], s[1][1], smooth(s[2])), sy = mix(s[0][2], s[1][2], smooth(s[2])); dir(U.uSunD.value, sx, sy); s = along(MOON, t); const mx = mix(s[0][1], s[1][1], s[2]), my = mix(s[0][2], s[1][2], s[2]); dir(U.uMoonD.value, mx, my);
     U.uSunS.value = step(13.35, 14.1, t) * step(-0.05, -0.01, sy); U.uMoonS.value = step(15.0, 16.0, t) * (1 - step(17.5, 18.1, t)); U.uStars.value = step(15.5, 16.2, t) * (1 - step(17.4, 18.0, t)); U.uTurn.value = -1.5 * step(14.6, 18.4, t);
     // light from nowhere in particular until there is a sun; then from the sun, or the moon by night. The light on things comes from higher and nearer than the disc, so faces are not lost.
     const night = U.uMoonS.value * step(15.7, 16.1, t) * (1 - step(17.3, 17.7, t)), on = step(13.4, 14.2, t), g = step(24, 25.8, t); look.set(mix(sx, mx, night) * 3, Math.max(0.08, mix(sy, my, night)) * mix(4.2, 2.2, g) + 0.12, mix(0.35, -0.8, g)).normalize(); U.uKeyD.value.set(0.1, 1, 0.45).normalize().lerp(look, on).normalize();
-    U.uCloud.value = step(4.9, 6.3, t) * mix(1, 0.55, night); U.uLand.value = clamp((t - 8.5) / 2.5); U.uGreen.value = step(10.0, 12.5, t); U.uPlant.value = clamp((t - 10.3) / 4.2); U.uLife.value = Math.max(0, t - START[4]);
-    fish.visible = whale.visible = t > START[4]; birds.visible = t > START[4] + 1.6; birds.material.uniforms.uAir.value = Math.max(0, t - START[4] - 1.6); whaleAt.value = Math.max(0, t - START[4] - 0.9);
+    U.uCloud.value = step(4.9, 6.3, t) * mix(1, 0.55, night); U.uLand.value = clamp((t - 8.5) / 2.5); U.uGreen.value = step(10.0, 12.5, t); U.uPlant.value = clamp((t - 10.3) / 4.2); U.uLife.value = alive;
+    fish.visible = whale.visible = t > START[4]; birds.visible = alive > 1.6; birds.material.uniforms.uAir.value = Math.max(0, alive - 1.6); whaleAt.value = Math.max(0, alive - 0.9);
     const v = new V3(); [...ANIMALS, ...PEOPLE].forEach((c) => {
       const d = t - c.born, up = c.speed ? smooth(d / 1.15) : 1, on = c.speed ? d > 0 : t > c.born; c.m.visible = c.sh.visible = on; if (!on) return; const go = c.speed * Math.max(0, d - 0.9) * step(0.9, 1.7, d), x = c.x + Math.cos(c.face) * go, z = c.z + Math.sin(-c.face) * go * 0.5, y = ground(x, z);
       c.m.position.set(x, y - 0.006, z); c.m.rotation.y = c.face; c.q.uFloor.value = y - 0.01; c.q.uUp.value = 0.02 + 0.98 * up; c.q.uSoft.value = c.speed ? step(0.9, 1.5, d) : 0; c.q.uGait.value = c.x * 3 + Math.max(0, d) * c.speed / c.s * 3.2; c.q.uRim.value = c.speed ? g * 0.15 : 0.85 * step(0.2, 1.4, d); c.q.uShow.value = c.speed ? 1 : step(0.35, 1.15, d); if (!c.speed) c.q.uUp.value = 1;
@@ -363,24 +367,24 @@ function createDays({ still = false } = {}) {
     // the deep, and the soft dark that closes the round
     const veil = step(28.7, 29.85, t); deep.visible = t < 8.3 || veil > 0; D.uVeil.value = veil; D.uGlow.value = veil ? 0 : clamp((t - DAWN) / 1.5); D.uPart.value = step(2.6, 3.5, t) * (1 - step(4.15, 4.75, t)); D.uOpen.value = veil ? 0 : Math.pow(step(4.55, 8.3, t), 1.05); D.uFall.value = 1 - step(5.5, 6.9, t); spark.visible = t > DAWN && t < 5; spark.material.uniforms.uAt.value = (t - DAWN) / 1.3;
     // the eye: a slow drift in, then close behind the two at the end
-    const near = step(24.9, 28.4, t), z = mix(8.9, 8.1, t / LOOP), sway = still ? 0 : Math.sin(t * 0.21) * 0.16; cam.position.set(mix(sway - 0.1, 0.98, near), mix(0.98, 0.93, near), mix(z, 3.0, near)); look.set(mix(sway * 0.4 - 0.1, 1.16, near), mix(0.74, 0.82, near), mix(0, -2.6, near)); cam.lookAt(look); cam.updateMatrixWorld();
+    const near = step(24.9, 28.4, t), z = mix(8.9, 8.1, c0 / LOOP), sway = still ? 0 : Math.sin(c0 * 0.21) * 0.16; cam.position.set(mix(sway - 0.1, 0.98, near), mix(0.98, 0.93, near), mix(z, 3.0, near)); look.set(mix(sway * 0.4 - 0.1, 1.16, near), mix(0.74, 0.82, near), mix(0, -2.6, near)); cam.lookAt(look); cam.updateMatrixWorld();
     eye.uInv.value.copy(cam.projectionMatrix).invert().premultiply(cam.matrixWorld); D.uLine.value = v.set(cam.position.x, cam.position.y, cam.position.z - 90).project(cam).y;
   }
   const api = { canvas, onday: null }; let shown = -2, raf = 0, last = 0, wants = !still, seen = true, slow = 0, frames = 0;
   const day = () => { let i = 5; while (i >= 0 && t < START[i]) i--; return i; };              // -1 is the beginning
-  function draw() { pose(); R.render(scene, cam); const d = day(); if (d !== shown) { shown = d; if (api.onday) api.onday(d); } if (api.onframe) api.onframe(t); }
+  function draw() { pose(); R.render(scene, cam); const d = day(); if (d !== shown) { shown = d; if (api.onday) api.onday(d); } if (api.onframe) api.onframe(c0); }
   function fit() { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return false; w0 = w; h0 = h; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 1.3 ? 2 * Math.atan(Math.tan(15 * Math.PI / 180) * 1.3 / (w / h)) * 180 / Math.PI : 30; cam.updateProjectionMatrix(); D.uRes.value.set(w / h, 1); eye.uPx.value = 2 * Math.tan(cam.fov * Math.PI / 360) / (h * ratio) * Math.max(1, ratio * 0.62); pix.value = ratio * h / 260; return true; }
   function tick(ms) {
     if (!canvas.isConnected) { raf = 0; return; } raf = requestAnimationFrame(tick); const dt = (ms - last) / 1000; if (dt < 0.015) return; last = ms; const s = Math.min(dt, 0.4);                                    // keeps to the clock, even when pictures come slowly
-    t += s; run += s; if (t >= LOOP) t -= LOOP; draw();
+    c0 = (c0 + s) % LOOP; t = score(c0); run += s; draw();
     if (++frames > 10 && dt < 0.25) { slow = mix(slow, dt, 0.08); if (slow > 0.036 && ratio > 1) { ratio = Math.max(1, ratio - 0.5); R.setPixelRatio(ratio); fit(); slow = 0; frames = 0; } }        // a slow device gets a lighter picture first
   }
   function go() { cancelAnimationFrame(raf); raf = 0; if (!wants || !seen || document.hidden || !canvas.isConnected || !canvas.clientWidth) return; last = performance.now(); frames = 0; slow = 0; raf = requestAnimationFrame(tick); }
   new ResizeObserver(() => { if (canvas.clientWidth === w0 && canvas.clientHeight === h0) return; if (fit()) { draw(); if (!raf) go(); } }).observe(canvas);
   new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; go(); }).observe(canvas); document.addEventListener('visibilitychange', go);
   return Object.assign(api, {
-    put(el) { el.appendChild(canvas); seen = true; shown = -2; if (fit()) draw(); go(); }, play() { wants = true; go(); }, pause() { wants = false; go(); }, playing: () => wants, time: () => t, day,
-    at(v) { t = ((v % LOOP) + LOOP) % LOOP; draw(); }, to(i) { t = wants ? START[i] : BEST[i]; draw(); go(); }, best: BEST, stats: () => ({ tris: R.info.render.triangles, calls: R.info.render.calls, ratio, slow })
+    put(el) { el.appendChild(canvas); seen = true; shown = -2; if (fit()) draw(); go(); }, play() { wants = true; go(); }, pause() { wants = false; go(); }, playing: () => wants, time: () => c0, day,
+    at(v) { c0 = ((v % LOOP) + LOOP) % LOOP; t = score(c0); draw(); }, to(i) { api.at(wants ? STARTS[i] : clockOf(BEST[i])); go(); }, best: BEST.map(clockOf), stats: () => ({ tris: R.info.render.triangles, calls: R.info.render.calls, ratio, slow })
   });
 }
-export { createDays, LOOP, START };
+export { createDays, LOOP, STARTS as START };
