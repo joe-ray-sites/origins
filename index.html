@@ -162,6 +162,12 @@ svg.i { width: 1.35em; height: 1.35em; fill: none; stroke: currentColor; stroke-
 .speed ul { position: absolute; z-index: 60; left: 0; bottom: calc(100% + 8px); margin: 0; padding: 6px; list-style: none; min-width: 168px; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 28px rgb(30 18 8 / .34); } .speed ul.below { bottom: auto; top: calc(100% + 8px); } .speed ul[hidden] { display: none; } .speed ul:focus { outline: none; }
 .speed li { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 0 12px; border-radius: 7px; cursor: pointer; } .speed li.at { background: var(--tint); } .speed li svg { visibility: hidden; } .speed li[aria-selected=true] { font-weight: 700; } .speed li[aria-selected=true] svg { visibility: visible; } .speed small { color: var(--soft); font-weight: 400; }
 
+/* the six days: the moving picture on worksheet page 3 */
+.days { margin: 0 0 1.4em; font-family: var(--ui); } .days-pic { position: relative; aspect-ratio: 4 / 3; margin: 0 -20px; overflow: hidden; background: #07090d; } .days-pic img, .days-pic canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; object-fit: cover; } .days.on .days-pic img { visibility: hidden; }
+.days figcaption { display: flex; align-items: center; gap: 6px; min-height: 60px; margin-left: -12px; } .days figcaption button { flex: none; width: 48px; height: 48px; display: grid; place-items: center; color: var(--accent); } .days figcaption svg { width: 24px; height: 24px; } .days-say { margin: 0; line-height: 1.25; } .days-say b { display: block; font: 600 1.1rem/1.25 var(--read); } .days-say span { color: var(--soft); }
+.days-nums { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; } .days-nums button { position: relative; height: 44px; padding-bottom: 5px; font: 600 1.05rem var(--read); color: var(--soft); } .days-nums button::before, .days-nums i { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; border-radius: 2px; background: var(--line); } .days-nums i { background: var(--accent); transform: scaleX(0); transform-origin: 0 0; } .days-nums [aria-current] { color: var(--accent); }
+.days.off figcaption button, .days.off .days-nums { display: none; } .days.off figcaption { margin-left: 0; }
+
 /* the worksheet */
 .sheet { background: var(--paper); border: 1px solid var(--line); border-radius: 3px; padding: 24px 20px 26px; font: 400 1.05rem/1.6 var(--read); box-shadow: 0 1px 0 var(--line), 0 14px 26px -18px rgb(50 32 16 / .5); }
 .sheet .sec + .sec { border-top: 1px dashed var(--line); margin-top: 22px; padding-top: 20px; } .sheet h3 { font-size: 1.2rem; margin: 1.1em 0 .45em; } .sheet h3:first-child { margin-top: 0; } .sheet ul { margin: 0 0 .9em; padding-left: 1.15em; } .sheet li { margin-bottom: .3em; } .sheet li::marker { color: var(--soft); }
@@ -238,7 +244,7 @@ html.arriving { background: linear-gradient(var(--sky), var(--page)) fixed; } ht
   .lgrid { display: grid; grid-template-columns: minmax(320px, 5fr) minmax(0, 7fr); column-gap: 32px; align-items: start; } .lgrid .plain, .shelf { grid-column: 1 / 3; } .shelf { margin: 16px 0 10px; padding: 4px 0 14px; } .shelf button { flex: 1 0 132px; } .lp { top: 20px; padding: 16px 18px; } .lp h2 { font-size: 1.4rem; } .tracks { margin: 0 0 40px; padding: 20px 18px 18px; }
   .cover { display: block; aspect-ratio: 16 / 10; margin-bottom: 12px; border-radius: 12px; background: linear-gradient(var(--sky), var(--tint)); } .cover img { width: 100%; height: 100%; object-fit: contain; padding: 10px; display: block; }
   .head { padding: 18px 0 44px; margin-bottom: 44px; } .head.with-limb .wrap { display: grid; grid-template-columns: 1fr 230px; column-gap: 40px; align-items: center; } .head.with-limb .back { grid-column: 1 / 3; } .limb { width: 220px; margin: -30px 0 -16px; }
-  .cols { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 60px; } .side { position: sticky; top: 28px; align-self: start; display: grid; gap: 34px; } .sheet { padding: 38px 44px 40px; } .two { grid-template-columns: 1fr 1fr; } .cmp dl { grid-template-columns: repeat(4, 1fr); } .cmp dl > div { border-left: 0; border-top: 6px solid var(--c); }
+  .cols { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 60px; } .side { position: sticky; top: 28px; align-self: start; display: grid; gap: 34px; } .sheet { padding: 38px 44px 40px; } .sheet .days-pic { margin: 0 -44px; } .two { grid-template-columns: 1fr 1fr; } .cmp dl { grid-template-columns: repeat(4, 1fr); } .cmp dl > div { border-left: 0; border-top: 6px solid var(--c); }
 }
 @media (max-height: 760px) { .side { position: static; } } @media (max-height: 660px) { .cover { display: none !important; } } @media (max-height: 499px) { .lp { position: static; } }
 @container page (max-width: 859.98px) { .side { display: contents; } .side .listen { order: -1; } .side > section { order: 3; } }
@@ -371,7 +377,8 @@ const TREE_AT = {"trunk": [50.1, 58.9], "young": [16.9, 34.9], "gap": [32.3, 18.
 /* The worksheet, page by page, exactly as handed out. [[answer|seconds]] is a blank: the handwritten
    answer and the moment in the whole talk, in seconds, where it is given. Each section names its topic, so a
    topic page can show just its own piece of the sheet.
-   Blocks: h heading, v verse, p text, l list, q quotation, m handwritten margin note, fix a correction. */
+   Blocks: h heading, v verse, p text, l list, q quotation, m handwritten margin note, fix a correction, days the
+   moving picture of the six days (tree/days.js), which is ours and not on the printed sheet. */
 const SHEET = [
  { n: 1, title: 'What science says', photo: 'page-1', sections: [
   { topic: 'signpost', blocks: [
@@ -429,6 +436,7 @@ const SHEET = [
  { n: 3, title: 'What Genesis 1 says', photo: 'page-3', sections: [
   { topic: 'days', blocks: [
    ['h', 'Genesis 1:1–2:3'],
+   ['days'],
    ['p', '**Beginning:** [[The heavens and the earth, formless and empty. We can’t say it was a circle|2846.5]]'],
    ['p', 'Was there a [[prehistory|2884.5]] to day 1?'],
    ['p', '**Day 1:** [[Light, which is energy. Can we say this was the sun? No|2971.0]]'],
@@ -1129,9 +1137,9 @@ function stage() {
   if (P.tab === 'sheet') {
     const list = P.id === 'talk' ? SHEET.flatMap((p) => p.sections.map((s) => s.topic)) : P.id === 'old' ? OLD.map((t) => t.id) : SECS[P.id] ? [P.id] : [];
     el.innerHTML = list.length ? '<div class="sheet">' + list.map((t) => secHTML(t, !!within())).join('') + '</div>' : P.id === 'genesis' ? '<div class="gen"><p>The worksheet has no notes for this part. Follow the reading here.</p>' + genesis() + '</div>' : '<p>The worksheet has no notes for the welcome. It starts with the next topic, “Science as a signpost”.</p>'.replace('Science as a signpost', esc(TP[1].title));
-    $('#stage').scrollTop = 0; sync(true); return;
+    $('#stage').scrollTop = 0; sync(true); daysUp(); return;
   }
-  const id = P.id, v = voice; el.innerHTML = '<p>Opening the transcript…</p>';
+  daysUp(); const id = P.id, v = voice; el.innerHTML = '<p>Opening the transcript…</p>';
   getWords().then((w) => {
     if (P.tab !== 'words' || P.id !== id || v !== voice) return;
     range = id === 'talk' ? [0, w.p.length] : [T[id].p0, T[id].p1]; const h = {}; VOICES[voice].chapters.forEach((c) => { h[c.p] = c.title; });
@@ -1172,7 +1180,32 @@ function openPlayer(tab) {
   if (!P.id) return; if (tab) P.tab = tab; isOpen = true; backTo = document.activeElement; const p = $('#player'); p.inert = false; p.classList.add('open'); root.classList.add('playing-open'); $$('.top,.nav,#view,#mini').forEach((n) => { n.inert = true; });
   follows = true; paint(true); stage(); $('[data-act=collapse]').focus({ preventScroll: true }); keep();
 }
-function closePlayer() { if (!isOpen) return; isOpen = false; const p = $('#player'); p.inert = true; p.classList.remove('open'); root.classList.remove('playing-open'); $$('.top,.nav,#view,#mini').forEach((n) => { n.inert = false; }); paint(true); keep(); if (backTo && backTo.isConnected) backTo.focus({ preventScroll: true }); }
+function closePlayer() { if (!isOpen) return; isOpen = false; const p = $('#player'); p.inert = true; p.classList.remove('open'); root.classList.remove('playing-open'); $$('.top,.nav,#view,#mini').forEach((n) => { n.inert = false; }); daysUp(); paint(true); keep(); if (backTo && backTo.isConnected) backTo.focus({ preventScroll: true }); }
+/* ── the six days, moving (tree/days.js) ── one picture, put into whichever worksheet is in front */
+const DAY_SAYS = ['Dark, wet and without form', 'Light', 'Sky, the atmosphere', 'Land, seas and plants', 'Two great lights and the stars', 'Fish, then birds', 'Land animals, man and woman'];
+const daysHTML = () => '<figure class="days" data-days><div class="days-pic" role="img" aria-label="Moving picture of the six days: light, then sky, then land, seas and plants, then the sun, moon and stars, then fish and birds, then land animals, a man and a woman."><img src="assets/tree/days.webp?v=86087f8c" width="960" height="720" alt=""></div><figcaption><button type="button" data-act="daysplay" aria-label="Pause the picture">' + ic('pause', 1) + '</button><p class="days-say"><b>The six days</b><span>In about 30 seconds</span></p></figcaption><div class="days-nums" role="group" aria-label="Go to a day">' + [1, 2, 3, 4, 5, 6].map((n) => '<button type="button" data-act="daysto" data-v="' + (n - 1) + '" aria-label="Day ' + n + ': ' + DAY_SAYS[n] + '"><span>' + n + '</span><i></i></button>').join('') + '</div></figure>';
+let days = null, daysLoad = null, daysAt = null, daysEye = null;
+const daysOff = (el) => el.classList.add('off');                                  // no 3D here: the still picture stands on its own
+function daysIcon() { const b = daysAt && $('[data-act=daysplay]', daysAt); if (!b || !days) return; const on = days.playing(); $('use', b).setAttribute('href', on ? '#pause' : '#play'); b.setAttribute('aria-label', on ? 'Pause the picture' : 'Play the picture'); }
+function daysPut(el) {
+  daysLoad = daysLoad || import('./assets/tree/days.js?v=9ebfde90').then((m) => {
+    const d = m.createDays({ still: calm() }); d.fresh = true; d.ends = m.START.concat(m.LOOP);
+    d.canvas.addEventListener('webglcontextlost', () => { d.canvas.remove(); if (daysAt) { daysAt.classList.remove('on'); daysOff(daysAt); } days = daysLoad = null; });
+    return (days = d);
+  });
+  daysLoad.then((d) => {
+    if (!el.isConnected || el !== daysFront()) return; daysAt = el; const say = $('.days-say', el), nums = $$('.days-nums button', el);
+    d.onday = (i) => { say.innerHTML = '<b>' + (i < 0 ? 'In the beginning' : 'Day ' + (i + 1)) + '</b><span>' + DAY_SAYS[i + 1] + '</span>'; nums.forEach((b, n) => { if (n === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); };
+    d.onframe = (t) => nums.forEach((b, n) => { b.lastElementChild.style.transform = 'scaleX(' + Math.min(1, Math.max(0, (t - d.ends[n]) / (d.ends[n + 1] - d.ends[n]))).toFixed(3) + ')'; });
+    d.put($('.days-pic', el)); if (d.fresh) { d.fresh = false; if (calm()) d.at(d.best[5]); } el.classList.add('on'); daysIcon();
+  }).catch(() => { daysLoad = null; daysOff(el); });
+}
+const daysFront = () => $(isOpen ? '#stageIn [data-days]' : '#view [data-days]');
+function daysUp() {
+  if (daysEye) daysEye.disconnect(); const el = daysFront(); if (!el) { if (days) days.canvas.remove(); return; } if (days && el.contains(days.canvas)) return;
+  daysEye = new IntersectionObserver((e, me) => { if (e.some((x) => x.isIntersecting)) { me.disconnect(); daysPut(el); } }, { rootMargin: '300px' }); daysEye.observe(el);
+}
+
 /* ── the worksheet ── */
 const answer = (a, t0, z, t = sheetTime(t0)) => '<span class="bl" data-t="' + t + '">' + esc(a) + '</span>' + z + '<button class="hear" data-act="hear" data-v="' + t + '" aria-label="Hear this answer in the talk">' + ic('play', 1) + '</button>';
 function secHTML(topic, links) {
@@ -1181,6 +1214,7 @@ function secHTML(topic, links) {
     v: (b) => '<blockquote class="verse">' + esc(b[2]) + '<cite>' + esc(b[1]) + ', NIV</cite></blockquote>', q: (b) => '<blockquote class="quote">“' + rich(b[1]) + '”<cite>' + esc(b[2]) + '</cite></blockquote>',
     l: (b) => '<ul>' + b[1].map((x) => '<li>' + rich(x) + '</li>').join('') + '</ul>', t: (b) => '<table class="years"><caption class="sr">Years ago, and what appeared</caption>' + b[1].map((r) => '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>').join('') + '</table>',
     fix: (b) => { const f = FIXES[b[1]], o = f[2][0] === '#'; return '<details class="fix"><summary>Good to know: ' + esc(f[0].charAt(0).toLowerCase() + f[0].slice(1)).replace(/^(polkinghorne|lucy|joshua|darwin|leakey)/, (x) => x[0].toUpperCase() + x.slice(1)) + '</summary><p>' + esc(f[1]) + '</p><p><a href="' + f[2] + '"' + (o ? '' : ' target="_blank" rel="noopener"') + '>' + (o ? 'Read more in Study' : 'See the source') + '</a></p></details>'; },
+    days: () => daysHTML(),
     tree: () => { const L = [['trunk', 'God created. Gen 1:1'], ['young', 'Young Earth'], ['gap', 'Gap'], ['dayage', 'Day-age'], ['theistic', 'Theistic evolution'], ['roots', 'Hebrews 11:3']]; return '<div class="st"><img src="assets/tree/tree.webp?v=47643bff" width="1100" height="' + TREE_AT.h + '" alt="A tree with four branches rising from one trunk" loading="lazy">' + L.map(([p, x]) => '<b style="left:' + LIMB[p][0] + '%;top:' + LIMB[p][1] + '%">' + x + '</b>').join('') + '</div>'; } };
   return '<section class="sec" data-sec="' + topic + '">' + (links ? '<div class="sec-top">' + (isOpen ? '<span>' + esc(T[topic].title) + '</span>' : '<a href="#/t/' + topic + '">' + esc(T[topic].title) + '</a>') + '<button data-act="hear" data-v="' + T[topic].t0 + '" aria-label="Hear ' + esc(T[topic].title) + '">' + ic('play', 1) + mins(T[topic].t1 - T[topic].t0) + '</button></div>' : '') + s.blocks.map((b) => B[b[0]](b)).join('') + '</section>';
 }
@@ -1299,7 +1333,7 @@ function go(same) {
   if (isOpen && same !== 'voice') closePlayer(); $$('dialog[open]').forEach((d) => d.close());
   if (here !== null && !same) spots[here] = scrollY; const y = same ? scrollY : link ? 0 : spots[h] || 0; here = h; link = false;
   $('#view').innerHTML = f[1]; document.title = f[0] ? f[0] + ' | Origins' : 'Origins'; $$('.nav [data-nav]').forEach((n) => { if (n.dataset.nav === f[2]) n.setAttribute('aria-current', 'page'); else n.removeAttribute('aria-current'); });
-  $$('#view [data-speed]').forEach(speedMake); $$('#view [data-voices]').forEach(voiceMake); paint(true); icons(); scrollTo(0, y); const on = $('.shelf [aria-pressed=true]'); if (on) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 20; menu(false); if (railOver()) rail(false); if (a === 'more' && b && !same && $('#' + b)) $('#' + b).scrollIntoView(); if (same !== true && same !== 'first' && same !== 'voice') { const t = $('#view h1'); if (t) t.focus({ preventScroll: true }); } if (!a || !PAGES[a]) treeHome();
+  $$('#view [data-speed]').forEach(speedMake); $$('#view [data-voices]').forEach(voiceMake); paint(true); icons(); scrollTo(0, y); const on = $('.shelf [aria-pressed=true]'); if (on) on.parentNode.scrollLeft = on.offsetLeft - on.parentNode.offsetLeft - 20; menu(false); if (railOver()) rail(false); if (a === 'more' && b && !same && $('#' + b)) $('#' + b).scrollIntoView(); if (same !== true && same !== 'first' && same !== 'voice') { const t = $('#view h1'); if (t) t.focus({ preventScroll: true }); } if (!a || !PAGES[a]) treeHome(); daysUp();
 }
 addEventListener('hashchange', () => go());
 history.scrollRestoration = 'manual';
@@ -1316,6 +1350,7 @@ const ACT = {
   by: (e, b) => seek(now() + +b.dataset.v), tab(e, b) { P.tab = b.dataset.v; follows = true; stage(); keep(); pill(); },
   playtopic(e, b) { const v = b.dataset.v; if (P.id === v && au.getAttribute('src') && !au.ended) toggle(); else start(v); },
   along(e, b) { if (P.id !== b.dataset.v) start(b.dataset.v); openPlayer('words'); }, hear: (e, b) => hear(+b.dataset.v),
+  daysplay() { if (!days) return; if (days.playing()) days.pause(); else days.play(); daysIcon(); }, daysto(e, b) { if (days) days.to(+b.dataset.v); },
   photo(e, b) { const n = b.dataset.v; $('#phH').textContent = 'The original page ' + n; $('#photoIn').innerHTML = '<img src="assets/notes/page-' + n + '.webp?v=8f7eb09f" width="1500" height="2000" alt="Photo of worksheet page ' + n + ' with handwritten answers" data-act="zoom">'; $('#photo').showModal(); }, zoom: (e, b) => b.classList.toggle('in'),
   pref(e, b) { const p = load('prefs', {}), k = b.dataset.k; p[k] = k === 'scale' ? +b.dataset.v : b.dataset.v; save('prefs', p); prefs(); $$('[data-k="' + k + '"]').forEach((x) => x.setAttribute('aria-pressed', x === b)); },
   install() { if (ask) { ask.prompt(); ask = null; } }, reset(e, b) { if (b.dataset.sure) { Object.keys(heard).forEach((k) => delete heard[k]); P.pos = {}; save('heard', heard); if (P.id) ACT.stop(); else store(); b.textContent = 'Progress cleared'; b.disabled = true; } else { b.dataset.sure = 1; b.textContent = 'Tap again to clear it'; } }
